@@ -1,0 +1,58 @@
+{
+  "approach_modules": [],
+  "depends_on": [],
+  "evidence": [
+    "design/media-review.json",
+    "evidence/tasks/media-review-fix-1/attempt-1-verify.log"
+  ],
+  "status": "done",
+  "idempotency_key": "forge-site:media-review-fix-1:v1",
+  "budget": {
+    "minutes": 15,
+    "retries": 1
+  },
+  "id": "media-review-fix-1",
+  "agent": "asset-rights",
+  "inputs": [
+    "design/directions.json",
+    "design/direction.md",
+    "design/design-system.json",
+    "design/asset-plan.json",
+    "design/media-prompts.json",
+    "assets/public/**",
+    "errors/rules/asset-rights.md"
+  ],
+  "owns_files": [
+    "design/media-review.json"
+  ],
+  "must_not_touch": [
+    "design/asset-plan.json",
+    "design/media-prompts.json",
+    "content/**",
+    "site/**",
+    "assets/**"
+  ],
+  "acceptance": [
+    "Fix: design/media-review.json: gate-lamp-set was not looked at",
+    "Fix: design/media-review.json: compare-slate was not looked at",
+    "Fix: design/media-review.json: source-chip was not looked at",
+    "Fix: design/media-review.json: track-diagram was not looked at",
+    "Fix: design/media-review.json: poster-seven was not looked at",
+    "Fix: design/media-review.json: rail-diagram-16 was not looked at",
+    "Fix: design/media-review.json: stamp-mark was not looked at",
+    "Fix: design/media-review.json: approach-strip was not looked at",
+    "Fix: design/media-review.json: poster-sixteen was not looked at",
+    "Fix: design/media-review.json: failure-track-scenes was not looked at",
+    "Fix: design/media-review.json: terminal-readout was not looked at",
+    "Fix: design/media-review.json: strike-rule was not looked at",
+    "Fix: design/media-review.json: form-panel was not looked at",
+    "Keep what is already right in the file, and change only what these findings need",
+    "Open every photo and video file the asset plan uses (source \"client\" or \"licensed\", under assets/public/) with the Read tool and look at it. For a video, open its poster image or a frame extracted from it (an image beside it, or one you extract with ffmpeg into assets/public/), never the video file itself",
+    "design/media-review.json has one item per file: the asset id, \"inspected\" (the image you opened, relative to the project folder), \"verdict\" pass or reject, and the \"issues\"",
+    "Reject AI artefacts (warped hands, melted text, extra limbs), uncanny or plastic people, blurred or low-resolution files, images that are off the B2 palette and mood, and stock pictures that would pass as the client's own work. Say exactly what is wrong; a rejected file sends the asset plan back",
+    "Read errors/rules/asset-rights.md before you start: rules learned from this agent's past mistakes. Follow every one"
+  ],
+  "verify": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\sharm\\Downloads\\forge-harness\\src\\cli\\index.mjs\" check media-review",
+  "attempts": 1,
+  "heartbeat_at": "2026-11-13T08:53:56.938Z"
+}

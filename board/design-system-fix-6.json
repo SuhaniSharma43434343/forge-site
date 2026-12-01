@@ -1,0 +1,58 @@
+{
+  "approach_modules": [],
+  "depends_on": [],
+  "evidence": [
+    "design/design-system.json",
+    "evidence/tasks/design-system-fix-6/attempt-1-verify.log"
+  ],
+  "status": "done",
+  "idempotency_key": "forge-site:design-system-fix-6:v1",
+  "budget": {
+    "minutes": 20,
+    "retries": 1
+  },
+  "id": "design-system-fix-6",
+  "agent": "creative-director",
+  "inputs": [
+    "intake/brief.json",
+    "intake/material/**",
+    "research/positioning.json",
+    "research/crux.json",
+    "research/summary.md",
+    "design/reference/design-spec.schema.json",
+    "design/direction.json",
+    "design/direction.md",
+    "design/directions.json",
+    "design/reference/methodologies/**",
+    "design/reference/craft/**",
+    "errors/rules/creative-director.md"
+  ],
+  "owns_files": [
+    "design/design-system.json"
+  ],
+  "must_not_touch": [
+    "design/directions.json",
+    "design/direction.json",
+    "site/**",
+    "content/**"
+  ],
+  "acceptance": [
+    "Fix: The operator approved the storyboard ('Yes, build it'): intake/material/storyboard-2026-11-13.html and STORYBOARD-README.md are the plan. Approach APP-03 primary with APP-02 (direction.json). Home page = the storyboard's nine scenes in order, using APP-03 patterns (object-stage, annotated-object, full-bleed, editorial-split, statement) or a patternReason, and the showcase components where they fit. Real facts only; Forge's own builds only (assets/public/showcase). Rewrite this stage from scratch for the storyboard.",
+    "Rewrite this file from scratch for the current design/direction.json and its approach. The file on disk was written for an earlier direction: keep nothing from it unless a finding above says so, and check every line against the current direction, section plan and approach",
+    "Use the direction chosen at B2 in design/directions.json without changing it: its primary, accent, bg, surface, fg and muted colours and its display and body fonts. Add a secondary colour and say where each colour may be used",
+    "Give a type hierarchy with at least five levels, each with a real size (use clamp for display), weight and line height, following the approach's typography",
+    "Define the spacing scale, section rhythm, grid (columns, gutter, max width and how sections break it), borders, shadows, radius and surface treatments",
+    "State 3 or more rules of the visual language: the specific recurring devices that make this site recognisable",
+    "Give separate desktop, tablet and mobile rules",
+    "Read design/reference/craft/awwwards.md. Display type is at least 6 times the body size on desktop, one moment of type may be poster-scale, one dominant colour with one sharp accent, and the visual-language rules name at least one device that breaks the grid",
+    "Build the identity as components in \"components\": \"navigation\" (style, desktop, mobile, scroll) and \"buttons\" (shape, primary, secondary, and states: hover, active, focus, and disabled if used). They follow design/direction.json identity; the shape says what makes these buttons this brand's",
+    "Define the \"atmosphere\", all from the B2 colours and their tints: \"surfaces\" (base, raised, sunken, and \"glass\" with its fill, blur, border and its one \"use\"), \"borders\" (subtle, strong, glow), \"radius\" (sm, md, lg: a scale, not one value), \"elevation\" (low, mid, high CSS shadows, tinted with the palette, never pure black), \"gradients\" (up to three, each a mesh, radial, linear or conic gradient whose stops are B2 colours or mixes of them, with its use), \"lighting\" (where light falls: a radial glow behind the hero, a rim light on cards), \"texture\" (grain, noise, paper or none, with an opacity up to 0.2) and \"motion\" (easeOut, easeSpring, and fast, base and slow durations). Depth comes from at least two of elevation, light, layered surfaces and texture",
+    "Ambient depth, not flat voids: \"lighting\" says where light lives on the page (a glow behind the hero, slow light washes in the brand colours, a glow that follows the pointer, a rim light on panels). Deep or dark sections get light and grain, never a flat black or grey. Glass on one or two surfaces only (the floating navigation, one panel); no random orbs and no off-brand purple",
+    "The harness writes the atmosphere as CSS custom properties (site/src/styles/atmosphere.css): --surface-1..3, --surface-glass, --glass-blur, --border-subtle, --border-glow, --gradient-<name>, --light-radial, --radius-sm|md|lg, --elevation-1..3, --ease-out, --dur-*. The builder styles the site with them",
+    "The file must match the \"designSystem\" definition in design/reference/design-spec.schema.json",
+    "Read errors/rules/creative-director.md before you start: rules learned from this agent's past mistakes. Follow every one"
+  ],
+  "verify": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\sharm\\Downloads\\forge-harness\\src\\cli\\index.mjs\" check design-system",
+  "attempts": 1,
+  "heartbeat_at": "2026-11-13T07:48:49.933Z"
+}

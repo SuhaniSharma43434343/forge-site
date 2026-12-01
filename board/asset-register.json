@@ -1,0 +1,44 @@
+{
+  "approach_modules": [],
+  "depends_on": [],
+  "evidence": [
+    "assets/register.json",
+    "assets/evidence/fonts.md",
+    "evidence/tasks/asset-register/attempt-1-verify.log"
+  ],
+  "status": "done",
+  "idempotency_key": "forge-site:asset-register:v1",
+  "budget": {
+    "minutes": 20,
+    "retries": 1
+  },
+  "id": "asset-register",
+  "agent": "asset-rights",
+  "inputs": [
+    "intake/brief.json",
+    "design/directions.json",
+    "design/asset-plan.json",
+    "assets/public/**",
+    "assets/unsplash-photos.json"
+  ],
+  "owns_files": [
+    "assets/register.json",
+    "assets/evidence/**"
+  ],
+  "must_not_touch": [
+    "site/**",
+    "content/**",
+    "design/**",
+    "assets/public/**"
+  ],
+  "acceptance": [
+    "assets/register.json is {\"assets\": [...]} with one row per image, font or file the site uses: {\"file\", \"licence\", \"source\", \"evidence\", \"status\"}",
+    "Each client or licensed asset in design/asset-plan.json has a row. The site serves files under assets/public/ from its root, so \"images/x.jpg\" is the row's file. Authored inline SVG and CSS art needs no row",
+    "Fonts from the chosen design direction are listed with their licence (they come from Fontsource under OFL-1.1 or Apache-2.0); a site with no other assets still has the fonts. The build ships them as site/dist/_astro/<family>-<subset>-<weight>-normal.<hash>.woff and .woff2, so give each font one row whose file is a glob such as \"_astro/work-sans-*.{woff,woff2}\" (lowercase family, spaces as dashes)",
+    "favicon.svg is the harness starter's own mark: {\"file\": \"favicon.svg\", \"licence\": \"harness (own work)\", \"source\": \"starters/astro-base\", \"evidence\": \"starters/astro-base/public/favicon.svg\", \"status\": \"cleared\"}",
+    "status is \"cleared\" only when the licence allows the use; anything else is \"uncertain\". Package rows already in the register keep their status: only the operator clears a licence the harness cannot verify"
+  ],
+  "verify": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\sharm\\Downloads\\forge-harness\\src\\cli\\index.mjs\" check assets",
+  "attempts": 1,
+  "heartbeat_at": "2026-11-12T14:55:30.169Z"
+}

@@ -1,0 +1,142 @@
+{
+  "business": {
+    "visitorSources": [
+      "google-search",
+      "instagram"
+    ],
+    "visitorDevice": "phone-mostly"
+  },
+  "schemaVersion": "0.1.0",
+  "project": "forge-site",
+  "projectType": "launch",
+  "client": {
+    "name": "Forge Harness",
+    "industry": "an AI website production harness that turns client briefs into verified Astro websites with human approval gates, anti-AI slop checks, TAYA growth content, and error memory",
+    "languages": [
+      "en"
+    ]
+  },
+  "tier": "L",
+  "constraints": {
+    "deviceFloor": "mid",
+    "accessibility": "WCAG 2.2 AA",
+    "hosting": "undecided"
+  },
+  "brand": {
+    "motionIntensity": 1,
+    "tone": [
+      "clear",
+      "trustworthy"
+    ],
+    "existingAssets": {
+      "logo": false,
+      "photography": false,
+      "colours": [],
+      "fonts": []
+    },
+    "avoid": []
+  },
+  "features": {
+    "interactive": [],
+    "forms": [
+      {
+        "id": "waitlist",
+        "purpose": "Waitlist sign-up",
+        "fields": [
+          "email"
+        ],
+        "destination": "form-function"
+      }
+    ]
+  },
+  "goals": [
+    {
+      "id": "sign-ups",
+      "statement": "Build a waitlist before launch day"
+    }
+  ],
+  "audience": [
+    {
+      "segment": "Early adopters",
+      "need": "Understand the product quickly and sign up",
+      "action": "Sign up"
+    }
+  ],
+  "pages": [
+    {
+      "slug": "/",
+      "title": "Home",
+      "purpose": "Tell the launch story",
+      "cta": "Join the waitlist"
+    },
+    {
+      "slug": "/features",
+      "title": "Features",
+      "purpose": "Show what the product does",
+      "cta": "Join the waitlist"
+    },
+    {
+      "slug": "/questions",
+      "title": "Questions",
+      "purpose": "Answer every question an operator asks, each answer with its source",
+      "cta": "Join the waitlist"
+    }
+  ],
+  "truths": [
+    {
+      "text": "16-phase website production pipeline (P0 to P15) with 7 human approval gates (B1 to B7)",
+      "kind": "method"
+    },
+    {
+      "text": "14 automated quality gates checking accessibility, SEO, speed, CSS states, and content parity",
+      "kind": "number"
+    },
+    {
+      "text": "Astro static starter capped at 150 KB JavaScript with 8 selectable approaches (APP-01 to APP-08)",
+      "kind": "material"
+    },
+    {
+      "text": "Built-in Anti-AI Slop checks, 6-step page hierarchy, and Remember My Error agent memory",
+      "kind": "method"
+    }
+  ],
+  "access": {},
+  "jobs": [],
+  "contentRules": [],
+  "assumptions": [
+    "constraints.deviceFloor",
+    "brand.motionIntensity",
+    "brand.tone",
+    "constraints.accessibility",
+    "features.interactive",
+    "goals",
+    "audience",
+    "pages",
+    "business.visitorSources",
+    "business.visitorDevice",
+    "access",
+    "features.forms",
+    "brand.existingAssets.logo",
+    "brand.existingAssets.photography",
+    "brand.existingAssets.colours",
+    "jobs",
+    "brand.existingAssets.fonts",
+    "constraints.hosting",
+    "contentRules",
+    "brand.avoid",
+    "client.languages",
+    "constraints.deadline",
+    "client.existingSite"
+  ],
+  "status": "ready",
+  "media": {
+    "threeD": {
+      "decision": "skipped",
+      "reason": "No answer; 3D is never added without a yes."
+    },
+    "video": {
+      "decision": "skipped",
+      "reason": "Video does not help this site."
+    }
+  }
+}

@@ -1,0 +1,115 @@
+---
+// "Questions an operator asks": the deep decision FAQ on paper. A poster-weight h2 in columns 1 to 5 with
+// the frame-counter strip beside it, ending in a frame mark that fills as the waitlist comes into view;
+// the accordion in columns 6 to 12: 56 px rows with a ledger code, a hard-square plus/minus and the
+// answer with a source chip. Rows are separated by hairlines. The production-deploy row carries the one
+// stamp allowed here (NOT APPROVED, B7, in ink), which drops once when that row opens. Every answer is
+// open without script (src/lib/motion.js, faq-open, folds them). The 'not yet decided' line is muted.
+// Props: id, eyebrow, headline, items, cta, note.
+import FrameStrip from '../../components/FrameStrip.astro';
+import Lamps from '../../components/Lamps.astro';
+import Stamp from '../../components/Stamp.astro';
+
+const { id = 'home-faq', eyebrow, headline, items = [], cta, note } = Astro.props;
+const code = (meta) => String(meta ?? '').split(' · ')[0];
+const last = items.length - 1;
+// `code` spans in the copy render as <code>; the text itself stays unbroken.
+const rich = (s) => String(s ?? '').split('`').map((t, i) => ({ t, code: i % 2 === 1 }));
+---
+<section class="section on-raised grain faq" id={id} aria-labelledby={`${id}-title`} data-archetype="split-faq-index">
+  <div class="faq__strip" data-asset="track-diagram" aria-hidden="true"><FrameStrip end /></div>
+  <div class="wrap wrap--stage faq__wrap">
+    <header class="faq__head">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 id={`${id}-title`}>{headline}</h2>
+      <div class="faq__marks" data-asset="gate-lamp-set"><Lamps size="sm" codes={false} /></div>
+    </header>
+
+    <div class="faq__body">
+      <div class="qa" data-motion="faq-open">
+        {items.map((item, i) => (
+          <div class="qa__row faq__row" data-open="true">
+            <h3 class="faq__h">
+              <button class="qa__q faq__q" type="button" id={`${id}-q-${i}`} aria-expanded="true" aria-controls={`${id}-a-${i}`}>
+                <span class="qa__code" aria-hidden="true">{code(item.meta)}</span>
+                <span class="qa__text">{item.title}</span>
+                <span class="qa__mark" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="qa__panel" id={`${id}-a-${i}`} role="region" aria-labelledby={`${id}-q-${i}`}>
+              <div class="qa__inner">
+                <p class="faq__a">{rich(item.text).map((x) => (x.code ? <code>{x.t}</code> : x.t))}</p>
+                <span class="chip" data-asset="source-chip">{item.meta}</span>
+              </div>
+            </div>
+            {i === last && (
+              <span class="faq__stamp" data-asset="stamp-mark"><Stamp variant="rejected" gate="B7" rot={4} on="open" /></span>
+            )}
+          </div>
+        ))}
+      </div>
+      <div class="faq__tail">
+        {note && <p class="faq__note">{rich(note).map((x) => (x.code ? <code>{x.t}</code> : x.t))}</p>}
+        {cta && <a class="btn btn--stage" href={cta.href} data-motion="button-press">{cta.label}</a>}
+      </div>
+    </div>
+  </div>
+  <div class="faq__fade" aria-hidden="true"></div>
+</section>
+
+<script>
+  import { onView } from '../../lib/frames.js';
+
+  // The strip's end mark fills as the final section comes into view.
+  const end = document.querySelector('[data-section="home-faq"] .frame-strip__end');
+  const next = document.getElementById('home-waitlist');
+  if (end && next) onView(next, () => end.setAttribute('data-lit', 'true'), { threshold: 0.12 });
+</script>
+
+<style>
+  .faq {
+    z-index: 1; padding-block: var(--pad-dense); overflow-x: clip;
+    background: var(--color-raised); color: var(--color-ink);
+    --grain-opacity: 0.06;
+  }
+  .faq__fade { position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: var(--s-9); pointer-events: none; background: linear-gradient(to bottom, transparent, var(--color-enamel)); }
+  .faq__stamp { --stamp-w: 150px; }
+  .faq__stamp :global(.stamp) { --stamp-w: 150px; }
+  .faq__q:hover .qa__mark { background: var(--color-ink); color: var(--color-raised); }
+  .faq__q:hover .qa__mark::before, .faq__q:hover .qa__mark::after { background: var(--color-raised); }
+  .faq__strip { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .faq__wrap { position: relative; z-index: 1; display: grid; gap: var(--s-7); }
+  .faq__head h2 { font-size: clamp(3.25rem, 1.5rem + 5vw, 6rem); line-height: 0.88; margin-bottom: var(--s-5); }
+  .faq__marks { color: var(--color-ink); }
+
+  .faq__h { margin: 0; font-size: inherit; line-height: inherit; }
+  .faq__q { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); line-height: 1.05; min-height: 56px; }
+  .faq__row { position: relative; }
+  .faq__a { margin: 0 0 var(--s-3); font-size: 1.0625rem; max-width: 62ch; }
+  .faq__stamp { position: absolute; z-index: 3; right: var(--s-3); top: calc(100% - 4px); pointer-events: none; }
+  .faq__tail .btn { border-radius: var(--radius-md); }
+  /* With reduced motion every answer stays open and readable, whatever the script folded. */
+  @media (prefers-reduced-motion: reduce) {
+    .faq .qa__panel { grid-template-rows: 1fr !important; transition: none !important; }
+    .faq .qa__inner { visibility: visible !important; overflow: visible !important; }
+  }
+  .faq__tail { margin-top: calc(var(--s-9) - var(--s-2)); display: grid; gap: var(--s-5); justify-items: start; }
+  .faq__note { margin: 0; color: var(--color-muted); font-size: 1.0625rem; max-width: 58ch; }
+
+  @media (max-width: 639px) {
+    .faq { padding-left: var(--s-3); }
+    .faq__tail { margin-top: var(--s-9); }
+  }
+  @media (min-width: 640px) {
+    .faq__a { font-size: var(--t-body); }
+    .faq__stamp { top: calc(100% - 6px); right: var(--s-5); }
+  }
+  @media (min-width: 1024px) {
+    .faq__wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .faq__head { grid-column: 1 / 6; position: sticky; top: calc(var(--nav-h) + var(--s-6)); }
+    .faq__body { grid-column: 6 / 13; }
+  }
+  .btn { border-radius: var(--radius-md); }
+  .btn:hover, .btn:focus-visible { transform: translateY(-2px); filter: brightness(1.18) saturate(1.1); }
+  .btn:active { transform: translateY(1px); filter: none; }
+</style>

@@ -1,0 +1,523 @@
+<title>Forge Film Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a storyboard binder. Each scene is a numbered panel (sketch frame left, shot sheet right) on a darkroom ground; one scroll map up top. */
+:root {
+  color-scheme: dark;
+  --ground: #120c0a;      /* darkroom black, warm */
+  --panel: #1b1310;
+  --panel-2: #241915;
+  --line: #3a2a23;
+  --ink: #f2e6da;         /* print white */
+  --dim: #b3a496;
+  --safelight: #ec6a4f;   /* primary: the red safelight */
+  --amber: #d9a441;       /* pending, in the tray */
+  --fixer: #8fb59a;       /* approved, fixed */
+  --display: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { color-scheme: light; --ground: #f3ece3; --panel: #fbf7f1; --panel-2: #efe5d9; --line: #d8c9b8; --ink: #1f1612; --dim: #6a5a4e; --safelight: #b8391f; --amber: #8a6418; --fixer: #2f6046; }
+}
+:root[data-theme="light"] { color-scheme: light; --ground: #f3ece3; --panel: #fbf7f1; --panel-2: #efe5d9; --line: #d8c9b8; --ink: #1f1612; --dim: #6a5a4e; --safelight: #b8391f; --amber: #8a6418; --fixer: #2f6046; }
+:root[data-theme="dark"] { color-scheme: dark; --ground: #120c0a; --panel: #1b1310; --panel-2: #241915; --line: #3a2a23; --ink: #f2e6da; --dim: #b3a496; --safelight: #ec6a4f; --amber: #d9a441; --fixer: #8fb59a; }
+
+* { box-sizing: border-box; }
+body { background: var(--ground); color: var(--ink); font: 16px/1.6 var(--body); }
+.wrap { max-width: 78rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.mono { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; }
+.label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+
+/* Title block */
+.title { padding-block: 3.5rem 2rem; display: grid; gap: 1.25rem; border-bottom: 1px solid var(--line); }
+.title h1 { font-size: clamp(2.4rem, 1.4rem + 4.5vw, 5.2rem); max-width: 16ch; }
+.title h1 em { font-style: normal; color: var(--safelight); }
+.title .lede { max-width: 62ch; color: var(--dim); font-size: 1.05rem; }
+.slate { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.slate div { display: grid; gap: 0.1rem; }
+.slate b { font-family: var(--display); font-weight: 500; font-size: 0.98rem; }
+
+/* Scroll map */
+.map { padding-block: 2rem; display: grid; gap: 0.9rem; }
+.map-track { overflow-x: auto; }
+.map-bar { display: flex; min-width: 46rem; height: 3.6rem; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.map-bar a { flex: var(--w) 0 0; display: grid; align-content: center; gap: 0.15rem; padding: 0 0.55rem; text-decoration: none; color: var(--ink); border-right: 1px solid var(--line); background: var(--panel); min-width: 0; }
+.map-bar a:nth-child(odd) { background: var(--panel-2); }
+.map-bar a:last-child { border-right: 0; }
+.map-bar a:hover, .map-bar a:focus-visible { background: color-mix(in oklab, var(--safelight) 22%, var(--panel)); outline: none; }
+.map-bar b { font-family: var(--display); font-weight: 500; font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-bar span { font-family: var(--mono); font-size: 0.66rem; color: var(--dim); white-space: nowrap; }
+.map-legend { color: var(--dim); font-size: 0.9rem; max-width: 70ch; }
+
+/* Scenes */
+.scene { padding-block: 2.75rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2rem 2.5rem; align-items: start; }
+.scene-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.2rem; }
+.scene-head .num { font-family: var(--mono); color: var(--safelight); font-size: 0.85rem; letter-spacing: 0.1em; }
+.scene-head h2 { font-size: clamp(1.7rem, 1.2rem + 2vw, 2.7rem); }
+.scene-head .range { margin-left: auto; }
+.frame { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1rem); display: grid; gap: 0.6rem; }
+.frame figure { margin: 0; position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 8px; overflow: hidden; background: #0a0705; border: 1px solid var(--line); }
+.frame figure svg { display: block; width: 100%; height: 100%; }
+.frame figcaption { font-size: 0.86rem; color: var(--dim); }
+.beats { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.25rem; }
+.beats figure { flex: 0 0 calc(33.333% - 0.34rem); min-width: 7.5rem; aspect-ratio: 16 / 10; }
+.beats figcaption { position: absolute; left: 0.4rem; bottom: 0.3rem; font-family: var(--mono); font-size: 0.62rem; color: #f2e6da; background: rgba(10,7,5,.72); padding: 0.1rem 0.35rem; border-radius: 3px; }
+.sheet { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--line); }
+.sheet > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; padding-block: 0.85rem; border-bottom: 1px solid var(--line); }
+.sheet dt { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); padding-top: 0.2rem; }
+.sheet dd { margin: 0; min-width: 0; }
+.sheet dd p + p, .sheet dd p + ul, .sheet dd ul + p { margin-top: 0.5rem; }
+.sheet ul { margin: 0; padding-left: 1.1rem; }
+.sheet li + li { margin-top: 0.25rem; }
+.say { font-family: var(--display); font-weight: 500; font-size: 1.15rem; line-height: 1.3; border-left: 2px solid var(--safelight); padding-left: 0.8rem; }
+.say + .say { margin-top: 0.5rem; }
+code { font-family: var(--mono); font-size: 0.85em; background: var(--panel-2); padding: 0.05em 0.35em; border-radius: 3px; }
+.tag { display: inline-block; font-family: var(--mono); font-size: 0.68rem; padding: 0.1rem 0.45rem; border-radius: 3px; border: 1px solid var(--line); color: var(--dim); margin: 0.1rem 0.25rem 0.1rem 0; }
+.tag.gate { border-color: var(--amber); color: var(--amber); }
+.tag.ok { border-color: var(--fixer); color: var(--fixer); }
+
+/* Reel frame table */
+.reel { grid-column: 1 / -1; overflow-x: auto; }
+.reel table { width: 100%; min-width: 52rem; border-collapse: collapse; font-size: 0.92rem; }
+.reel th, .reel td { text-align: left; vertical-align: top; padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--line); }
+.reel th { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); font-weight: 500; }
+.reel td:first-child { font-family: var(--display); font-weight: 700; font-size: 1.1rem; white-space: nowrap; color: var(--safelight); }
+.reel td.phase { font-family: var(--mono); font-size: 0.78rem; white-space: nowrap; }
+
+/* Production notes */
+.notes { padding-block: 3rem 4rem; border-top: 1px solid var(--line); display: grid; gap: 2rem; }
+.notes h2 { font-size: clamp(1.7rem, 1.2rem + 2vw, 2.6rem); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem 2.5rem; }
+.cols section { display: grid; gap: 0.6rem; align-content: start; }
+.cols h3 { font-size: 1.2rem; }
+.cols ul { margin: 0; padding-left: 1.1rem; }
+.cols li + li { margin-top: 0.35rem; }
+.budget { overflow-x: auto; }
+.budget table { border-collapse: collapse; min-width: 30rem; width: 100%; font-size: 0.9rem; }
+.budget td, .budget th { padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--line); text-align: left; }
+.budget th { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); font-weight: 500; }
+.budget td.n { font-variant-numeric: tabular-nums; text-align: right; font-family: var(--mono); }
+.foot { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--dim); font-size: 0.86rem; }
+a { color: var(--safelight); }
+:focus-visible { outline: 2px solid var(--safelight); outline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .scene { grid-template-columns: minmax(0, 1fr); }
+  .frame { position: static; }
+  .scene-head .range { margin-left: 0; }
+  .sheet > div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .map-bar a { transition: background-color 160ms ease-out; }
+}
+</style>
+
+<header class="wrap title">
+  <p class="label">Storyboard · forge-site · draft 1 · 13 Nov 2026</p>
+  <h1>A brief goes into the dark. A <em>website</em> comes out.</h1>
+  <p class="lede">Nine scenes, one continuous camera. The visitor starts behind a person at a desk, flies into a screen full of sites Forge has built, watches the process run frame by frame on an old film reel, and leaves holding the last approval stamp. Every site, phase, gate and number shown here is real and comes from the Forge harness and its workspace.</p>
+  <div class="slate">
+    <div><span class="label">Look</span><b>Darkroom (B2): warm black, safelight red, amber, fixer green</b></div>
+    <div><span class="label">Approach</span><b>APP-02 cinematic scroll + APP-03 3D scenes</b></div>
+    <div><span class="label">Length</span><b>About 2,350vh of scroll, 9 scenes</b></div>
+    <div><span class="label">Stack</span><b>Astro 7.3.8 · Three.js · GSAP ScrollTrigger</b></div>
+  </div>
+</header>
+
+<section class="wrap map" aria-label="Scroll map">
+  <p class="label">Scroll map (width = scroll length)</p>
+  <div class="map-track">
+    <nav class="map-bar">
+      <a href="#s1" style="--w:250"><b>1 The creator</b><span>0–250vh</span></a>
+      <a href="#s2" style="--w:200"><b>2 What Forge is</b><span>250–450</span></a>
+      <a href="#s3" style="--w:100"><b>3 Into the screen</b><span>450–550</span></a>
+      <a href="#s4" style="--w:100"><b>4 The reel opens</b><span>550–650</span></a>
+      <a href="#s5" style="--w:700"><b>5 Seven frames, seven stamps</b><span>650–1350</span></a>
+      <a href="#s6" style="--w:300"><b>6 One brief, four films</b><span>1350–1650</span></a>
+      <a href="#s7" style="--w:300"><b>7 The screening room</b><span>1650–1950</span></a>
+      <a href="#s8" style="--w:200"><b>8 The contact sheet</b><span>1950–2150</span></a>
+      <a href="#s9" style="--w:200"><b>9 The last stamp</b><span>2150–2350</span></a>
+    </nav>
+  </div>
+  <p class="map-legend">Scenes 1 to 5 run in one pinned WebGL canvas, with one camera that never cuts. Scenes 6 to 9 hand over to DOM sections with their own pinned moments. Each handover happens behind a full-frame transition (light leak, gate wipe or reel spin), so nothing ever jumps.</p>
+</section>
+
+<main class="wrap">
+
+<!-- SCENE 1 -->
+<section class="scene" id="s1" aria-labelledby="s1h">
+  <div class="scene-head"><span class="num">SCENE 01</span><h2 id="s1h">The creator</h2><span class="label range">0–250vh · pinned · WebGL</span></div>
+  <div class="frame">
+    <figure>
+      <svg viewBox="0 0 640 360" role="img" aria-label="Sketch: a person seen from behind at a desk, facing a wide monitor showing a grid of six websites; a red lamp glows at the left">
+        <defs><radialGradient id="lamp1" cx="18%" cy="30%" r="60%"><stop offset="0" stop-color="#ec6a4f" stop-opacity=".45"/><stop offset="1" stop-color="#ec6a4f" stop-opacity="0"/></radialGradient></defs>
+        <rect width="640" height="360" fill="#0d0907"/><rect width="640" height="360" fill="url(#lamp1)"/>
+        <rect x="120" y="40" width="400" height="210" rx="6" fill="#1b1310" stroke="#3a2a23"/>
+        <image href="" x="130" y="50" width="122" height="62" preserveAspectRatio="xMidYMid slice"/>
+        <image href="" x="259" y="50" width="122" height="62" preserveAspectRatio="xMidYMid slice"/>
+        <image href="" x="388" y="50" width="122" height="62" preserveAspectRatio="xMidYMid slice"/>
+        <image href="" x="130" y="118" width="122" height="62" preserveAspectRatio="xMidYMid slice"/>
+        <image href="" x="259" y="118" width="122" height="62" preserveAspectRatio="xMidYMid slice"/>
+        <image href="" x="388" y="118" width="122" height="62" preserveAspectRatio="xMidYMid slice"/>
+        <rect x="130" y="186" width="380" height="54" rx="3" fill="#241915"/>
+        <rect x="300" y="250" width="40" height="40" fill="#241915"/><rect x="40" y="288" width="560" height="14" fill="#2a1d18"/>
+        <path d="M268 360 C268 300 290 262 320 262 C350 262 372 300 372 360 Z" fill="#050302"/><circle cx="320" cy="238" r="26" fill="#050302"/>
+        <path d="M70 288 l18 -70 l26 0" stroke="#5a4136" stroke-width="4" fill="none"/><circle cx="116" cy="216" r="9" fill="#ec6a4f"/>
+        <path d="M300 30 l20 -14 l20 14" stroke="#f2e6da" stroke-opacity=".35" fill="none"/><text x="320" y="26" fill="#f2e6da" fill-opacity=".55" font-family="monospace" font-size="10" text-anchor="middle">camera dollies in</text>
+      </svg>
+    </figure>
+    <figcaption>The monitor shows real Forge builds: AeroCraft, Cold Cafe Brew (Spline and showroom), Saltline, Harbor, Cold Cafe (cinematic). The person is a silhouette seen from behind, never a face.</figcaption>
+  </div>
+  <dl class="sheet">
+    <div><dt>Visual</dt><dd><p>A dark studio at night. A person sits at a desk, seen from behind at a three-quarter angle. A wide monitor shows a 3 × 2 wall of websites Forge has built, each a live-looking screenshot that scrolls slowly inside its tile. One red safelight lamp on the desk is the only warm light; the screen throws cool light back onto the figure. There's a film-canister and a stack of printed briefs on the desk.</p></dd></div>
+    <div><dt>Camera</dt><dd><p>It opens wide and low, behind the chair (the figure in the lower third, the monitor centred). Over the scene it dollies forward about 40% of the distance to the screen, with a slight rise. The lens narrows from 35mm to 50mm, so the room falls away.</p></dd></div>
+    <div><dt>Scroll</dt><dd><ul><li>0–100vh: tiles fade up one by one (stagger 80ms), and each starts its slow internal scroll.</li><li>100–250vh: the dolly runs on scroll (scrubbed), and the lamp's glow follows the camera's parallax.</li><li>The pointer gently pans the camera (±2°, eased), so the room feels alive.</li></ul></dd></div>
+    <div><dt>Animation</dt><dd><p>Load sequence: black → the lamp switches on (a 400ms flicker) → the screen wakes → the tiles appear. There's film grain over everything (a static noise texture, 6% opacity) and a slow dust drift in the lamp's cone (60 particles).</p></dd></div>
+    <div><dt>Text</dt><dd><p class="say">Every one of these was built by Forge.</p><p>A small mono label sits under the monitor ("6 sites · built from sample briefs"), and a scroll cue ("Scroll to step inside").</p></dd></div>
+    <div><dt>Purpose</dt><dd><p>Show, don't tell: the visitor sees range (an aerospace flagship, a café, a renovator, a chocolate maker) before reading a word about the product.</p></dd></div>
+    <div><dt>Into next</dt><dd><p>The dolly keeps going. The person and the desk drop out of frame, and the space between figure and screen becomes the stage for scene 2.</p></dd></div>
+    <div><dt>Build</dt><dd><ul><li>A Three.js scene in an Astro island (<code>client:visible</code>), loaded after LCP.</li><li>The figure, desk and chair are a low-poly GLB (CC0 or commissioned, under 600 KB with Draco). The monitor is a plane whose texture is a canvas compositing the 6 screenshots (WebP, 960 px wide each, scrolled by UV offset).</li><li>The camera moves on a CatmullRom path, driven by GSAP ScrollTrigger <code>scrub: 1</code> on a 250vh pinned container.</li><li>Lighting: one RectAreaLight for the screen and one PointLight (red) for the lamp. Baked AO on the room.</li><li>Before WebGL loads, and for reduced motion, the first screen is a pre-rendered still of this exact frame (AVIF, under 120 KB) with the headline in HTML over it.</li></ul></dd></div>
+  </dl>
+</section>
+
+<!-- SCENE 2 -->
+<section class="scene" id="s2" aria-labelledby="s2h">
+  <div class="scene-head"><span class="num">SCENE 02</span><h2 id="s2h">What exactly is Forge?</h2><span class="label range">250–450vh · same canvas</span></div>
+  <div class="frame">
+    <figure>
+      <svg viewBox="0 0 640 360" role="img" aria-label="Sketch: the monitor fills most of the frame; between camera and screen, words hang in the air as projected light, one line forming letter by letter">
+        <rect width="640" height="360" fill="#0d0907"/>
+        <rect x="40" y="30" width="560" height="300" rx="8" fill="#1b1310" stroke="#3a2a23"/>
+        <image href="" x="52" y="42" width="268" height="150" preserveAspectRatio="xMidYMid slice" opacity=".55"/>
+        <image href="" x="320" y="42" width="268" height="150" preserveAspectRatio="xMidYMid slice" opacity=".55"/>
+        <image href="" x="52" y="192" width="268" height="126" preserveAspectRatio="xMidYMid slice" opacity=".35"/>
+        <image href="" x="320" y="192" width="268" height="126" preserveAspectRatio="xMidYMid slice" opacity=".35"/>
+        <rect x="40" y="30" width="560" height="300" fill="#0d0907" opacity=".35"/>
+        <text x="320" y="160" fill="#f2e6da" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="30" text-anchor="middle">Forge turns a brief</text>
+        <text x="320" y="196" fill="#f2e6da" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="30" text-anchor="middle">into a finished <tspan fill="#ec6a4f">websi</tspan></text>
+        <rect x="455" y="174" width="3" height="28" fill="#ec6a4f"/>
+        <text x="320" y="236" fill="#b3a496" font-family="monospace" font-size="11" text-anchor="middle">AI agents research · design · write · build   —   you approve at 7 gates</text>
+      </svg>
+    </figure>
+    <figcaption>The words are 3D text that catches the screen's light. They resolve from scattered particles into letters, and the screen behind keeps changing sites.</figcaption>
+  </div>
+  <dl class="sheet">
+    <div><dt>Visual</dt><dd><p>The monitor now fills about 70% of the frame. In the air between the camera and the screen, a line of type assembles from glowing dust, as if the screen were projecting it backwards into the room. Behind it, the tiles merge into one large site at a time, crossfading every 60vh: AeroCraft → Cold Cafe Brew → Saltline → Harbor.</p></dd></div>
+    <div><dt>Camera</dt><dd><p>A slow push continues to about 85% of the distance to the screen. In the middle of the scene there's a gentle rack focus: the text sharp and the screen soft, then reversed as each line completes, so the eye moves from message to proof.</p></dd></div>
+    <div><dt>Scroll</dt><dd><ul><li>250–330vh: line 1 forms (particles → glyphs).</li><li>330–400vh: line 2 forms, and line 1 drifts back and dims.</li><li>400–450vh: the gate line ticks seven small stamps on, B1 to B7.</li><li>Scrolling backwards dissolves the text back to dust (fully reversible).</li></ul></dd></div>
+    <div><dt>Animation</dt><dd><p>Each letter has a particle cloud whose target positions are sampled from the glyph's outline. The particles ease in with spring damping (about 700ms per line, staggered left to right). The screen swaps use a darkroom "develop" transition: the next site fades up from black through amber to its true colours.</p></dd></div>
+    <div><dt>Text</dt><dd><p class="say">Forge turns a brief into a finished website.</p><p class="say">AI agents research, design, write and build it.</p><p class="say">You approve it at seven gates. Nothing ships without your stamp.</p></dd></div>
+    <div><dt>Purpose</dt><dd><p>One clear answer to "what is it?", given in three short lines while the proof keeps playing behind.</p></dd></div>
+    <div><dt>Into next</dt><dd><p>The text clears, and the camera keeps pushing until the screen's edges leave the frame. Scene 3 begins on the pixels.</p></dd></div>
+    <div><dt>Build</dt><dd><ul><li>Text in three-mesh or troika-three-text for crisp SDF type. The particle targets come from TextGeometry vertices sampled into a Float32Array, rendered as Points with a small custom shader (size attenuation, additive blending).</li><li>The rack focus is a cheap DepthOfField from postprocessing (one pass, half resolution), switched off on mobile.</li><li>The real sentences are also in the HTML (visually hidden, in reading order), so screen readers, the SEO gate and the copy-parity gate read them.</li></ul></dd></div>
+  </dl>
+</section>
+
+<!-- SCENE 3 -->
+<section class="scene" id="s3" aria-labelledby="s3h">
+  <div class="scene-head"><span class="num">SCENE 03</span><h2 id="s3h">Into the screen</h2><span class="label range">450–550vh · transition</span></div>
+  <div class="frame">
+    <figure>
+      <svg viewBox="0 0 640 360" role="img" aria-label="Sketch: extreme close-up of screen pixels splitting into red, green and blue stripes, which part like curtains to reveal darkness with a faint reel shape">
+        <rect width="640" height="360" fill="#0d0907"/>
+        <g opacity=".8">
+          <rect x="0" y="0" width="200" height="360" fill="#3a1410"/><rect x="200" y="0" width="12" height="360" fill="#7a2a1e"/>
+          <rect x="440" y="0" width="200" height="360" fill="#14281d"/><rect x="428" y="0" width="12" height="360" fill="#2f6046"/>
+        </g>
+        <circle cx="320" cy="180" r="70" fill="none" stroke="#5a4136" stroke-width="2" stroke-dasharray="4 6"/>
+        <circle cx="320" cy="180" r="14" fill="none" stroke="#5a4136" stroke-width="2"/>
+        <text x="320" y="300" fill="#b3a496" font-family="monospace" font-size="11" text-anchor="middle">pixels part · darkness · a reel waits</text>
+      </svg>
+    </figure>
+    <figcaption>A macro move through the LCD. The subpixels become huge red and green stripes that slide apart like stage curtains.</figcaption>
+  </div>
+  <dl class="sheet">
+    <div><dt>Visual</dt><dd><p>The camera passes through the glass. The current site breaks into its subpixel grid, the stripes grow and part, and behind them is a dark room lit by one red safelight, with a closed film reel on a rewind bench in the centre.</p></dd></div>
+    <div><dt>Camera</dt><dd><p>A fast push (the only fast move in the film) with a slight barrel distortion during the pass-through, settling into a calm, centred shot of the reel.</p></dd></div>
+    <div><dt>Scroll</dt><dd><p>100vh of scroll maps to the pass-through (0–60%) and the settle (60–100%). Snapping is on at the end, so the visitor lands squarely on the reel.</p></dd></div>
+    <div><dt>Animation</dt><dd><p>A full-frame shader: the screen texture is sampled through a subpixel mask whose scale goes from 1× to 80×. Chromatic split, plus a light leak in safelight red. Under 1 frame of jank allowed: the shader is compiled during scene 2.</p></dd></div>
+    <div><dt>Text</dt><dd><p>None. A mono caption fades in at the end: "How a site is made".</p></dd></div>
+    <div><dt>Purpose</dt><dd><p>A bridge from "what" to "how", with one memorable piece of camera magic the visitor will talk about.</p></dd></div>
+    <div><dt>Into next</dt><dd><p>The reel sits still for a beat, then the visitor's next scroll opens it.</p></dd></div>
+    <div><dt>Build</dt><dd><ul><li>A post-processing ShaderPass with a uniform <code>progress</code> fed by the ScrollTrigger.</li><li>On mobile and without WebGL: a CSS clip-path wipe from the screen still to the reel still.</li><li>Reduced motion: a 300ms crossfade, no zoom.</li></ul></dd></div>
+  </dl>
+</section>
+
+<!-- SCENE 4 -->
+<section class="scene" id="s4" aria-labelledby="s4h">
+  <div class="scene-head"><span class="num">SCENE 04</span><h2 id="s4h">The reel opens</h2><span class="label range">550–650vh · pinned</span></div>
+  <div class="frame">
+    <figure>
+      <svg viewBox="0 0 640 360" role="img" aria-label="Sketch: an old film reel on a rewind bench; its lid lifts and a strip of film unspools to the right, perforations catching red light">
+        <rect width="640" height="360" fill="#0d0907"/>
+        <rect x="40" y="250" width="560" height="10" fill="#2a1d18"/>
+        <circle cx="200" cy="170" r="95" fill="#1b1310" stroke="#5a4136" stroke-width="3"/>
+        <g fill="#0d0907"><circle cx="200" cy="120" r="22"/><circle cx="250" cy="190" r="22"/><circle cx="150" cy="190" r="22"/></g>
+        <circle cx="200" cy="170" r="12" fill="#5a4136"/>
+        <path d="M290 150 C360 140 420 150 640 140" stroke="#3a2a23" stroke-width="56" fill="none"/>
+        <g fill="#0d0907"><rect x="320" y="122" width="8" height="6"/><rect x="350" y="121" width="8" height="6"/><rect x="380" y="120" width="8" height="6"/><rect x="410" y="119" width="8" height="6"/><rect x="440" y="118" width="8" height="6"/><rect x="470" y="117" width="8" height="6"/><rect x="500" y="117" width="8" height="6"/><rect x="530" y="116" width="8" height="6"/><rect x="560" y="116" width="8" height="6"/><rect x="590" y="115" width="8" height="6"/>
+        <rect x="320" y="158" width="8" height="6"/><rect x="350" y="157" width="8" height="6"/><rect x="380" y="156" width="8" height="6"/><rect x="410" y="155" width="8" height="6"/><rect x="440" y="154" width="8" height="6"/><rect x="470" y="153" width="8" height="6"/><rect x="500" y="153" width="8" height="6"/><rect x="530" y="152" width="8" height="6"/><rect x="560" y="152" width="8" height="6"/><rect x="590" y="151" width="8" height="6"/></g>
+        <text x="460" y="215" fill="#ec6a4f" font-family="monospace" font-size="11" text-anchor="middle">P0 ▸ leader ▸ frame 1</text>
+      </svg>
+    </figure>
+    <figcaption>A 35mm reel on a rewind bench. The strip unspools toward the right and becomes the track for scene 5.</figcaption>
+  </div>
+  <dl class="sheet">
+    <div><dt>Visual</dt><dd><p>A metal 35mm reel, scuffed, with a handwritten label ("forge-site · roll 1"). The lid lifts, the reel turns, and a strip of film pulls out across the bench, perforations catching the red light. The leader shows the countdown numbers "P0".</p></dd></div>
+    <div><dt>Camera</dt><dd><p>It starts top-down and tilts to a low three-quarter view along the strip as it unspools, ending looking down the length of the film, where the first frame waits.</p></dd></div>
+    <div><dt>Scroll</dt><dd><p>Scroll turns the reel: one revolution per 50vh, unspooling about 2 frames' length. If the visitor stops scrolling, the reel stops (it is never on autoplay).</p></dd></div>
+    <div><dt>Animation</dt><dd><p>The strip is a ribbon mesh along a path (a bezier curve updated each frame). The reel rotation matches the strip speed exactly, so the physics reads as real. A soft clatter sound plays only if the visitor turned sound on in the header (off by default).</p></dd></div>
+    <div><dt>Text</dt><dd><p class="say">Sixteen phases. Seven approvals. One reel.</p></dd></div>
+    <div><dt>Purpose</dt><dd><p>It introduces the metaphor: the process is a film you watch frame by frame, and the visitor is the one holding the reel.</p></dd></div>
+    <div><dt>Into next</dt><dd><p>The camera locks to the projector gate (the window where a frame is shown), and scene 5 plays the frames through it.</p></dd></div>
+    <div><dt>Build</dt><dd><ul><li>The reel is a GLB (about 150 KB). The film strip is a custom geometry, an instanced quad per frame with a shared perforation alpha texture.</li><li>Frames 1 to 7 are prepared as textures in advance: 7 illustrated plates, 1024 × 576 WebP, under 90 KB each.</li><li>Fallback: a CSS 3D (<code>perspective</code>) strip with the same 7 plates, advancing on scroll.</li></ul></dd></div>
+  </dl>
+</section>
+
+<!-- SCENE 5 -->
+<section class="scene" id="s5" aria-labelledby="s5h">
+  <div class="scene-head"><span class="num">SCENE 05</span><h2 id="s5h">Seven frames, seven stamps</h2><span class="label range">650–1350vh · pinned · 100vh per frame</span></div>
+  <div class="frame">
+    <figure>
+      <svg viewBox="0 0 640 360" role="img" aria-label="Sketch: a projector gate shows frame 3, Creative direction, with three direction swatches; an APPROVED B2 stamp lands on its corner; frames 2 and 4 are visible dimly on either side">
+        <rect width="640" height="360" fill="#0d0907"/>
+        <rect x="0" y="70" width="640" height="220" fill="#1b1310"/>
+        <g fill="#0d0907"><rect x="10" y="80" width="14" height="10"/><rect x="40" y="80" width="14" height="10"/><rect x="70" y="80" width="14" height="10"/><rect x="560" y="80" width="14" height="10"/><rect x="590" y="80" width="14" height="10"/><rect x="616" y="80" width="14" height="10"/><rect x="10" y="270" width="14" height="10"/><rect x="40" y="270" width="14" height="10"/><rect x="70" y="270" width="14" height="10"/><rect x="560" y="270" width="14" height="10"/><rect x="590" y="270" width="14" height="10"/><rect x="616" y="270" width="14" height="10"/></g>
+        <rect x="0" y="100" width="120" height="160" fill="#241915" opacity=".6"/><rect x="520" y="100" width="120" height="160" fill="#241915" opacity=".6"/>
+        <rect x="150" y="96" width="340" height="168" rx="4" fill="#2a1d18" stroke="#ec6a4f" stroke-opacity=".6"/>
+        <text x="170" y="124" fill="#ec6a4f" font-family="monospace" font-size="11">FRAME 3 · P3–P4</text>
+        <text x="170" y="152" fill="#f2e6da" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="20">Creative direction</text>
+        <rect x="170" y="170" width="86" height="56" fill="#f1ebdf"/><rect x="264" y="170" width="86" height="56" fill="#160f0d" stroke="#ec6a4f"/><rect x="358" y="170" width="86" height="56" fill="#f4f8fb"/>
+        <rect x="386" y="214" width="96" height="40" rx="3" fill="none" stroke="#8fb59a" stroke-width="3" transform="rotate(-8 434 234)"/>
+        <text x="434" y="240" fill="#8fb59a" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="15" text-anchor="middle" transform="rotate(-8 434 234)">APPROVED B2</text>
+      </svg>
+    </figure>
+    <div class="beats">
+      <figure><svg viewBox="0 0 160 100" role="img" aria-label="Frame 1 plate: a brief document with a red pen circling a line"><rect width="160" height="100" fill="#1b1310"/><rect x="40" y="12" width="80" height="76" fill="#f2e6da" opacity=".9"/><g stroke="#5a4136" stroke-width="3"><path d="M50 28h60M50 40h48M50 52h56M50 64h40"/></g><ellipse cx="80" cy="52" rx="34" ry="9" fill="none" stroke="#ec6a4f" stroke-width="2"/></svg><figcaption>F1 brief</figcaption></figure>
+      <figure><svg viewBox="0 0 160 100" role="img" aria-label="Frame 2 plate: a corkboard of competitor screenshots joined by red string to a source list"><rect width="160" height="100" fill="#1b1310"/><rect x="18" y="16" width="40" height="28" fill="#3a2a23"/><rect x="66" y="22" width="40" height="28" fill="#3a2a23"/><rect x="112" y="14" width="34" height="24" fill="#3a2a23"/><rect x="40" y="58" width="80" height="30" fill="#f2e6da" opacity=".85"/><path d="M38 44L60 60M86 50L80 60M128 38L104 60" stroke="#ec6a4f"/></svg><figcaption>F2 research</figcaption></figure>
+      <figure><svg viewBox="0 0 160 100" role="img" aria-label="Frame 6 plate: a loupe over a contact sheet with check marks and one red cross"><rect width="160" height="100" fill="#1b1310"/><g fill="#3a2a23"><rect x="14" y="14" width="30" height="20"/><rect x="50" y="14" width="30" height="20"/><rect x="86" y="14" width="30" height="20"/><rect x="14" y="40" width="30" height="20"/><rect x="50" y="40" width="30" height="20"/><rect x="86" y="40" width="30" height="20"/></g><circle cx="118" cy="66" r="22" fill="none" stroke="#d9a441" stroke-width="4"/><path d="M134 82l14 12" stroke="#d9a441" stroke-width="6"/><path d="M20 24l4 4 8-8M56 24l4 4 8-8M92 50l4 4 8-8" stroke="#8fb59a" stroke-width="2" fill="none"/><path d="M56 46l10 10M66 46l-10 10" stroke="#ec6a4f" stroke-width="2"/></svg><figcaption>F6 checks</figcaption></figure>
+    </div>
+    <figcaption>One frame per 100vh. Each frame is an illustrated plate, and an approval gate lands as a rubber stamp. Shown: the main frame (F3) and three of the seven plates.</figcaption>
+  </div>
+  <dl class="sheet">
+    <div><dt>Visual</dt><dd><p>The projector gate holds one frame at a time, sharp and lit by a warm projector beam. The previous and next frames sit dim at the edges. Each frame is an illustrated plate with small looping motion inside it (2–3 s loops). At a gate, the strip holds, and an "APPROVED" stamp in fixer green comes down on the frame with a thud.</p></dd></div>
+    <div><dt>Camera</dt><dd><p>Locked to the gate, with a tiny breathing drift. On each frame change the camera nudges forward 2% and back (an intermittent-movement "pull-down"), like a real projector advancing.</p></dd></div>
+    <div><dt>Scroll</dt><dd><ul><li>Each 100vh: 0–20% pull-down to the next frame; 20–80% the frame plays (its plate animates, the caption types in); 80–100% the gate stamp (if this frame has one).</li><li>A frame counter at the side reads "Frame 3 of 7 · P3–P4", and a row of seven gate boxes (B1 to B7) fills as stamps land.</li><li>Scrolling backwards lifts the stamps off (reversible); there's a "Skip the reel" link for keyboard and impatient visitors.</li></ul></dd></div>
+    <div><dt>Animation</dt><dd><p>The stamp: scale 1.4 → 1 with a slight rotation, a 120ms ink-spread mask, and a 6px camera shake. The plates use small, purposeful loops: a red pen circling a line of the brief, string pulled between research sources, three swatches sliding in, and so on (see the frame table below).</p></dd></div>
+    <div><dt>Text</dt><dd><p>One title and one sentence per frame (below), plus the gate line when a stamp lands, for example "B2 · you chose the look".</p></dd></div>
+    <div><dt>Purpose</dt><dd><p>It makes a 16-phase pipeline feel short and human. The visitor sees what happens at each stage and, above all, where they are in control.</p></dd></div>
+    <div><dt>Into next</dt><dd><p>After frame 7 the strip runs out, and the tail of the film flaps on the reel. The projector beam widens and splits into four beams: scene 6.</p></dd></div>
+    <div><dt>Build</dt><dd><ul><li>Same canvas. The frame textures swap on the instanced strip. Plates are lightweight looping sprite sheets or Lottie-free canvas drawings (no extra library).</li><li>The stamp is a decal mesh. Its HTML twin (an <code>&lt;ol&gt;</code> of the 7 stages) is always in the DOM for accessibility and is the fallback layout on mobile.</li><li>GSAP timeline per frame, nested in one master ScrollTrigger with <code>snap</code> to frame boundaries.</li></ul></dd></div>
+  </dl>
+  <div class="reel">
+    <table>
+      <thead><tr><th>Frame</th><th>Stage</th><th>Real phases</th><th>Plate (what moves)</th><th>Line on screen</th><th>Stamp</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Understanding the brief</td><td class="phase">P0 Created · P1 Intake</td><td>A printed brief; a red pen circles the goal, and margin notes mark facts "confirmed" or "to confirm".</td><td>Forge reads your brief and asks only what is missing.</td><td><span class="tag gate">B1</span> brief and estimate</td></tr>
+        <tr><td>2</td><td>Research and discovery</td><td class="phase">P2 Research</td><td>A corkboard: competitor sites pinned up, red string to a list of sources; a "Truth Doc" card slides in.</td><td>Every claim gets a source before anyone writes a word.</td><td><span class="tag">facts confirmed</span></td></tr>
+        <tr><td>3</td><td>Creative direction and design</td><td class="phase">P3 Approach · P4 Directions</td><td>Three direction swatches slide in from one brief; one lifts forward.</td><td>Three directions, rendered. You choose one.</td><td><span class="tag gate">B2</span> design direction</td></tr>
+        <tr><td>4</td><td>Content and UX planning</td><td class="phase">P5 Design system · P6 Content</td><td>A storyboard grid of sections fills in; copy lines type into each panel, and a claims ledger ticks beside them.</td><td>Every section planned for how it looks, and every line written for its place.</td><td><span class="tag gate">B3</span> copy</td></tr>
+        <tr><td>5</td><td>Website development</td><td class="phase">P7 Assets · P8 Tech plan · P9 Build · P10 Integration</td><td>Pages assemble in parallel on one foundation: three page skeletons fill with colour at once.</td><td>Pages are built in parallel on one shared foundation.</td><td><span class="tag">B4 spend · B5 integrations, at the action</span></td></tr>
+        <tr><td>6</td><td>Testing and quality checks</td><td class="phase">P11 Quality review · P12 Repair</td><td>A loupe moves over a contact sheet; 14 checks tick, and one red cross becomes a tick after a repair loop.</td><td>Fourteen checks. What fails goes back, and the agent remembers the mistake.</td><td><span class="tag ok">14 gates</span></td></tr>
+        <tr><td>7</td><td>Final website delivery</td><td class="phase">P13 Preview · P14 Deploy · P15 Handoff</td><td>A print lifts from the fixer tray and is hung to dry; a preview link appears on it.</td><td>You see the preview. Production waits for your last stamp.</td><td><span class="tag gate">B6</span> preview · <span class="tag gate">B7</span> deploy</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SCENE 6 -->
+<section class="scene" id="s6" aria-labelledby="s6h">
+  <div class="scene-head"><span class="num">SCENE 06</span><h2 id="s6h">One brief, four films</h2><span class="label range">1350–1650vh · DOM + light 3D</span></div>
+  <div class="frame">
+    <figure>
+      <svg viewBox="0 0 640 360" role="img" aria-label="Sketch: a single printed brief at the left; a projector beam leaves it and splits like a prism into four beams, each landing on a screen showing a different Cold Cafe Brew site">
+        <rect width="640" height="360" fill="#0d0907"/>
+        <rect x="30" y="140" width="70" height="90" fill="#f2e6da" opacity=".9"/><text x="65" y="246" fill="#b3a496" font-family="monospace" font-size="9" text-anchor="middle">1 brief</text>
+        <g fill="#ec6a4f" opacity=".14"><path d="M100 185 L330 20 L330 92 Z"/><path d="M100 185 L330 102 L330 174 Z"/><path d="M100 185 L330 186 L330 258 Z"/><path d="M100 185 L330 268 L330 340 Z"/></g>
+        <image href="" x="340" y="20" width="128" height="72" preserveAspectRatio="xMidYMid slice"/>
+        <image href="" x="340" y="102" width="128" height="72" preserveAspectRatio="xMidYMid slice"/>
+        <image href="" x="340" y="186" width="128" height="72" preserveAspectRatio="xMidYMid slice"/>
+        <image href="" x="340" y="268" width="128" height="72" preserveAspectRatio="xMidYMid slice"/>
+        <g fill="#b3a496" font-family="monospace" font-size="10"><text x="480" y="60">APP-01 full website</text><text x="480" y="142">APP-02 cinematic</text><text x="480" y="226">APP-03 interactive 3D</text><text x="480" y="308">APP-04 Spline</text></g>
+      </svg>
+    </figure>
+    <figcaption>True story: Forge built Cold Cafe Brew four times, with four approaches. The same business and the same facts give four different websites.</figcaption>
+  </div>
+  <dl class="sheet">
+    <div><dt>Visual</dt><dd><p>One Cold Cafe Brew brief floats at the left, lit from behind. The projector beam passes through it and splits like a prism into four beams. Each lands on its own hanging screen showing one of the four real builds: the full website (APP-01), the cinematic scroll (APP-02), the 3D showroom (APP-03) and the Spline glass (APP-04).</p></dd></div>
+    <div><dt>Camera</dt><dd><p>A lateral track from the brief to the screens (the camera moves sideways as the visitor scrolls), then a gentle arc around the four screens so they stagger in depth.</p></dd></div>
+    <div><dt>Scroll</dt><dd><ul><li>0–30%: the beam forms and splits.</li><li>30–90%: each screen comes into focus in turn, and its site scrolls itself (a recorded scroll capture or a long screenshot panned with <code>object-position</code>).</li><li>The pointer hovering a screen pauses the others and shows its approach label and one-line description.</li><li>On mobile: a vertical stack, one screen per swipe (scroll snap).</li></ul></dd></div>
+    <div><dt>Animation</dt><dd><p>The beams are additive gradient cones with drifting dust. The screens swing in on a slight pendulum and settle (spring). The labels type in, and an approach code (APP-0N) stamps on each screen's corner.</p></dd></div>
+    <div><dt>Text</dt><dd><p class="say">One brief. Four websites.</p><p>Under each screen: its approach name and one honest line, for example "APP-04 · a Spline glass the visitor can turn".</p></dd></div>
+    <div><dt>Purpose</dt><dd><p>It proves the claim no other builder makes: the same truth can be told in different forms, and the operator picks the form.</p></dd></div>
+    <div><dt>Into next</dt><dd><p>The four screens slide together into one cinema screen, the lights dim, and scene 7 begins.</p></dd></div>
+    <div><dt>Build</dt><dd><ul><li>DOM, not WebGL: four <code>&lt;figure&gt;</code>s with CSS 3D transforms, beams as CSS conic and linear gradients with <code>mix-blend-mode: screen</code>, GSAP ScrollTrigger pin (300vh).</li><li>The self-scrolling sites are pre-captured WebM loops (6–8 s, 720p, under 900 KB each, <code>preload="none"</code>, played only in view) with a poster frame. Reduced motion shows the posters.</li></ul></dd></div>
+  </dl>
+</section>
+
+<!-- SCENE 7 -->
+<section class="scene" id="s7" aria-labelledby="s7h">
+  <div class="scene-head"><span class="num">SCENE 07</span><h2 id="s7h">The screening room</h2><span class="label range">1650–1950vh · pinned · 3D accent</span></div>
+  <div class="frame">
+    <figure>
+      <svg viewBox="0 0 640 360" role="img" aria-label="Sketch: rows of cinema seats in silhouette; on the big screen the AeroCraft site; a strip of thumbnails below acts as a scrub bar">
+        <rect width="640" height="360" fill="#0d0907"/>
+        <image href="" x="110" y="30" width="420" height="200" preserveAspectRatio="xMidYMid slice"/>
+        <rect x="110" y="30" width="420" height="200" fill="none" stroke="#3a2a23" stroke-width="4"/>
+        <g fill="#050302"><path d="M0 300 Q160 270 320 272 Q480 270 640 300 V360 H0Z"/><path d="M0 330 Q160 304 320 306 Q480 304 640 330 V360 H0Z" fill="#0a0605"/></g>
+        <g><image href="" x="150" y="244" width="60" height="32" preserveAspectRatio="xMidYMid slice"/><image href="" x="220" y="244" width="60" height="32" preserveAspectRatio="xMidYMid slice"/><image href="" x="290" y="244" width="60" height="32" preserveAspectRatio="xMidYMid slice"/><image href="" x="360" y="244" width="60" height="32" preserveAspectRatio="xMidYMid slice"/><image href="" x="430" y="244" width="60" height="32" preserveAspectRatio="xMidYMid slice"/></g>
+        <rect x="148" y="242" width="64" height="36" fill="none" stroke="#ec6a4f" stroke-width="2"/>
+      </svg>
+    </figure>
+    <figcaption>A cinema screen with a filmstrip scrubber. Drag the strip or scroll to change the feature. One site per reel.</figcaption>
+  </div>
+  <dl class="sheet">
+    <div><dt>Visual</dt><dd><p>A small screening room. On the big screen, one Forge-built site plays as a feature (its own recorded scroll), with a title card first: name, type of business, approach. Below, a strip of thumbnails is the scrubber. When the Cold Cafe Spline feature plays, its 3D glass leaves the screen and floats into the room, where the visitor can turn it.</p></dd></div>
+    <div><dt>Camera</dt><dd><p>It starts from the back row looking at the screen, then pushes in slowly, ending at the screen edge. The seats silhouette the bottom of the frame.</p></dd></div>
+    <div><dt>Scroll</dt><dd><ul><li>Each 60vh changes the feature (5 features). Dragging the strip scrubs directly; arrow keys move one feature.</li><li>A "Visit the build" link appears for each feature when its preview is published (hidden until a real URL exists).</li></ul></dd></div>
+    <div><dt>Animation</dt><dd><p>Feature changes use a projector "reel change" cue: a dot in the top right, a 3-frame flicker, the new title card. The glass object (APP-04 accent) rises from the screen with a light trail and responds to the pointer (orbit ±25°).</p></dd></div>
+    <div><dt>Text</dt><dd><p class="say">Five businesses. Five films. All built by Forge from sample briefs.</p><p>Title cards: "AeroCraft · aerospace flagship · APP-01", "Saltline Chocolate · launch · …". Each card says plainly that it was built from a sample brief.</p></dd></div>
+    <div><dt>Purpose</dt><dd><p>Depth after breadth: the visitor gets time with each site and a hands-on 3D moment.</p></dd></div>
+    <div><dt>Into next</dt><dd><p>The house lights come up, and the screen goes to a white test card that becomes a contact sheet on a light table.</p></dd></div>
+    <div><dt>Build</dt><dd><ul><li>DOM screen + WebM features; the scrubber is a horizontal list of buttons (<code>role="tablist"</code>).</li><li>The glass is the Spline scene from the cold-cafe-spline build (APP-04 runtime loaded on demand, after LCP, only when that feature is active), or a Three.js GLB export of it (smaller and preferred).</li><li>Budget check: the Spline runtime is heavy; prefer the GLB in Three.js, which is already loaded for scenes 1–5.</li></ul></dd></div>
+  </dl>
+</section>
+
+<!-- SCENE 8 -->
+<section class="scene" id="s8" aria-labelledby="s8h">
+  <div class="scene-head"><span class="num">SCENE 08</span><h2 id="s8h">The contact sheet</h2><span class="label range">1950–2150vh · DOM</span></div>
+  <div class="frame">
+    <figure>
+      <svg viewBox="0 0 640 360" role="img" aria-label="Sketch: a lit light table with a contact sheet of fourteen frames; a loupe hovers over one; grease-pencil ticks on most frames and one red circle">
+        <rect width="640" height="360" fill="#0d0907"/>
+        <rect x="60" y="40" width="520" height="280" rx="6" fill="#f2e6da" opacity=".92"/>
+        <g fill="#1b1310">
+          <rect x="84" y="62" width="62" height="44"/><rect x="156" y="62" width="62" height="44"/><rect x="228" y="62" width="62" height="44"/><rect x="300" y="62" width="62" height="44"/><rect x="372" y="62" width="62" height="44"/><rect x="444" y="62" width="62" height="44"/><rect x="516" y="62" width="44" height="44"/>
+          <rect x="84" y="126" width="62" height="44"/><rect x="156" y="126" width="62" height="44"/><rect x="228" y="126" width="62" height="44"/><rect x="300" y="126" width="62" height="44"/><rect x="372" y="126" width="62" height="44"/><rect x="444" y="126" width="62" height="44"/><rect x="516" y="126" width="44" height="44"/>
+        </g>
+        <g stroke="#2f6046" stroke-width="3" fill="none"><path d="M100 84l6 6 12-12M172 84l6 6 12-12M244 84l6 6 12-12M316 84l6 6 12-12M388 84l6 6 12-12M460 84l6 6 12-12M100 148l6 6 12-12M172 148l6 6 12-12M244 148l6 6 12-12M388 148l6 6 12-12M460 148l6 6 12-12M524 148l6 6 12-12M524 84l6 6 12-12"/></g>
+        <circle cx="331" cy="148" r="30" fill="none" stroke="#b8391f" stroke-width="3"/>
+        <circle cx="350" cy="236" r="44" fill="none" stroke="#d9a441" stroke-width="6"/><path d="M380 268l30 30" stroke="#d9a441" stroke-width="10"/>
+        <text x="320" y="306" fill="#1b1310" font-family="monospace" font-size="11" text-anchor="middle">14 checks · 1 sent back for repair</text>
+      </svg>
+    </figure>
+    <figcaption>The 14 quality gates as a contact sheet on a light table. The visitor moves the loupe to read each check.</figcaption>
+  </div>
+  <dl class="sheet">
+    <div><dt>Visual</dt><dd><p>A light table glows on. On it, a contact sheet of 14 frames, one per quality gate (accessibility, performance, SEO, routes, forms, interactions, responsive, design fidelity, visual review, licences, dependencies, secrets, claims, content parity). Grease-pencil ticks mark passes. One frame is circled in red, then re-shot and ticked: the repair loop.</p></dd></div>
+    <div><dt>Camera</dt><dd><p>Top-down over the table, slightly rotated. A slow drift follows the loupe.</p></dd></div>
+    <div><dt>Scroll</dt><dd><ul><li>Scroll moves the loupe across the sheet frame by frame. Each magnified frame shows the gate's name and one real example of what it catches (for example "a clipped mobile menu", "a secret in the bundle", "a claim with no source").</li><li>The pointer or a tap can also move the loupe freely. The grid is a real list of buttons for keyboard users.</li></ul></dd></div>
+    <div><dt>Animation</dt><dd><p>The loupe magnifies through a CSS <code>clip-path</code> circle over a 2× copy of the sheet. Ticks are drawn with an SVG stroke-dash animation in grease-pencil style. The red-circle → re-shot → tick sequence plays once when frame 9 is reached.</p></dd></div>
+    <div><dt>Text</dt><dd><p class="say">Fourteen checks on every build. What fails goes back to the agent that made it, and the mistake is remembered.</p></dd></div>
+    <div><dt>Purpose</dt><dd><p>It turns "quality" from a claim into something the visitor inspects with their own eye.</p></dd></div>
+    <div><dt>Into next</dt><dd><p>The light table switches off. One print slides out from under the sheet into the red light: scene 9.</p></dd></div>
+    <div><dt>Build</dt><dd><ul><li>Pure DOM and CSS. The gate list comes from Forge's own gate registry at build time, so the names never drift from the product.</li><li>No WebGL here: this scene doubles as the low-power rest stop between heavy scenes.</li></ul></dd></div>
+  </dl>
+</section>
+
+<!-- SCENE 9 -->
+<section class="scene" id="s9" aria-labelledby="s9h">
+  <div class="scene-head"><span class="num">SCENE 09</span><h2 id="s9h">The last stamp</h2><span class="label range">2150–2350vh · DOM · waitlist</span></div>
+  <div class="frame">
+    <figure>
+      <svg viewBox="0 0 640 360" role="img" aria-label="Sketch: a print hangs on a line under red light; below, an email field and a stamp-shaped button reading Join the waitlist">
+        <rect width="640" height="360" fill="#0d0907"/>
+        <defs><radialGradient id="lamp9" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#ec6a4f" stop-opacity=".35"/><stop offset="1" stop-color="#ec6a4f" stop-opacity="0"/></radialGradient></defs>
+        <rect width="640" height="360" fill="url(#lamp9)"/>
+        <path d="M60 50 Q320 70 580 50" stroke="#5a4136" stroke-width="2" fill="none"/>
+        <rect x="250" y="58" width="140" height="100" fill="#f2e6da" opacity=".9"/><rect x="300" y="52" width="10" height="14" fill="#5a4136"/><rect x="330" y="52" width="10" height="14" fill="#5a4136"/>
+        <text x="320" y="116" fill="#1b1310" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">your site</text>
+        <rect x="170" y="210" width="300" height="44" rx="6" fill="#1b1310" stroke="#3a2a23"/><text x="186" y="237" fill="#b3a496" font-family="monospace" font-size="12">you@studio.com</text>
+        <rect x="200" y="270" width="240" height="46" rx="6" fill="none" stroke="#ec6a4f" stroke-width="3"/><text x="320" y="299" fill="#ec6a4f" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle">JOIN THE WAITLIST</text>
+      </svg>
+    </figure>
+    <figcaption>The finished print hangs to dry. The waitlist button is the seventh stamp, and pressing it stamps the print.</figcaption>
+  </div>
+  <dl class="sheet">
+    <div><dt>Visual</dt><dd><p>A print hangs on a drying line under the safelight: a site still developing, blank paper slowly gaining the image of a website. Below it, one email field and a button shaped like a rubber stamp. When the visitor joins, the stamp comes down on the print ("APPROVED · B7") and the print finishes developing.</p></dd></div>
+    <div><dt>Camera</dt><dd><p>A static, intimate close shot. A slight sway on the print (wind from the door).</p></dd></div>
+    <div><dt>Scroll</dt><dd><p>The print develops with scroll progress (0–100% of the section). The form is fully usable at any point: nothing waits on scroll.</p></dd></div>
+    <div><dt>Animation</dt><dd><p>The develop effect is a CSS filter and opacity ramp on a site screenshot. The stamp press is a scale and ink-mask animation with a small shake. Success state: "You're on the list. We'll write when Forge opens." (only after the form handler confirms).</p></dd></div>
+    <div><dt>Text</dt><dd><p class="say">AI writes it. You hold the stamp.</p><p>Above the form: "Join the waitlist", one email field, and a plain privacy line. No invented counts of people waiting.</p></dd></div>
+    <div><dt>Purpose</dt><dd><p>The single call to action, framed as the visitor's own approval, which is the product's whole promise.</p></dd></div>
+    <div><dt>Into next</dt><dd><p>The footer is a film's end credits: roll credits (phases, gates, the stack, links), scrolling up over black, with the reel's tail still turning in the corner.</p></dd></div>
+    <div><dt>Build</dt><dd><ul><li>The form uses the harness's form plugin (validation, honeypot, server action). The form gate checks it works without JavaScript.</li><li>The footer credits are DOM text: Astro 7.3.8 starter, 16 phases, 7 approvals, 14 gates, a link to the Features page.</li></ul></dd></div>
+  </dl>
+</section>
+
+</main>
+
+<section class="wrap notes" aria-labelledby="nh">
+  <h2 id="nh">Production notes</h2>
+  <div class="cols">
+    <section>
+      <h3>Stack and why</h3>
+      <ul>
+        <li><b>Astro 7.3.8</b> (Forge's starter) stays the shell: real HTML for every word, which the copy-parity, SEO and accessibility gates need.</li>
+        <li><b>Three.js</b> (vanilla, in one island) for scenes 1–5 and the glass in scene 7. React Three Fiber needs a React integration the starter does not have, so its scenes are written in plain Three.js with the same ideas.</li>
+        <li><b>GSAP + ScrollTrigger</b> for every scroll mapping, pin and snap (licence accepted by the operator on 13 Nov 2026). Optional Lenis for smooth scroll, off for reduced motion.</li>
+        <li><b>Spline</b> only if the glass cannot be exported to GLB; its runtime is loaded on demand.</li>
+        <li>Post-processing: one pass for the scene 3 shader and a half-resolution depth of field in scene 2, desktop only.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Phones, reduced motion, no WebGL</h3>
+      <ul>
+        <li>Under 768px: scenes 1–5 play as pre-rendered stills with CSS transitions (the same frames, no 3D), and the reel becomes a vertical strip with snap points.</li>
+        <li>Reduced motion: no camera moves, scrubbing or particles; each scene shows its key still and text, and transitions are 300ms crossfades.</li>
+        <li>No WebGL: the same as phones. The page is complete at rest: the first screen is an image with the headline in HTML, never a blank canvas.</li>
+        <li>Keyboard: "Skip the reel" and "Skip to the waitlist" links; the scrubber, loupe and gate list are real buttons.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Assets and rights</h3>
+      <ul>
+        <li>Site screenshots and scroll captures: Forge's own builds from sample briefs (AeroCraft, Cold Cafe Brew ×4, Saltline, Harbor). No client site appears. Each caption says "built from a sample brief".</li>
+        <li>The figure, desk, reel and room: CC0 models (Poly Haven, Poly Pizza) or commissioned, each with a licence row in <code>assets/register.json</code>.</li>
+        <li>Plate illustrations for frames 1–7: authored for the site.</li>
+        <li>Sound (opt-in only): CC0 projector and reel recordings, licence recorded.</li>
+      </ul>
+    </section>
+  </div>
+  <div class="budget">
+    <table>
+      <caption class="label" style="text-align:left;padding-bottom:.5rem">Script budget (gzip), from the approaches</caption>
+      <thead><tr><th>Item</th><th>Approach allowance</th><th style="text-align:right">KB</th></tr></thead>
+      <tbody>
+        <tr><td>Base site and interactions</td><td>APP-01</td><td class="n">150</td></tr>
+        <tr><td>GSAP + ScrollTrigger, scroll scenes</td><td>APP-02 extra</td><td class="n">60</td></tr>
+        <tr><td>Three.js, loaders and scene code (after LCP)</td><td>APP-03 extra</td><td class="n">250</td></tr>
+        <tr><td><b>Total allowed</b></td><td></td><td class="n"><b>460</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cols">
+    <section>
+      <h3>Performance rules</h3>
+      <ul>
+        <li>The first screen is HTML plus one AVIF still: LCP under 2.5 s on a phone (the performance gate).</li>
+        <li>Three.js and every 3D asset load after LCP and only on desktop-class devices; 3D assets under 3 MB in total (APP-03).</li>
+        <li>Keep Total Blocking Time under 200ms: the current build measures 1,027ms on the home page, so the heavy work must move off the main thread (shader compile during idle, workers for particle targets).</li>
+        <li>Hold 30 fps or better in every scene on a mid-range laptop; WebM plays only in view.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Decisions for the operator</h3>
+      <ul>
+        <li>The approach changes from APP-02 alone to APP-02 + APP-03: this is chosen at Forge's approach pause and changes the budget above.</li>
+        <li>The person at the desk: a CC0 figure (faster) or a commissioned one (more character).</li>
+        <li>Sound: opt-in reel sounds, or none.</li>
+        <li>The current copy run (Darkroom, the earlier brief) stops at B3; this storyboard replaces its section plan if approved.</li>
+      </ul>
+    </section>
+  </div>
+</section>
+
+<footer class="wrap foot">
+  <p>Every site, phase, gate, approach and budget named here comes from the Forge harness: <code>src/core/project.mjs</code> (phases P0–P15 and approvals), <code>registry/approaches/</code> (budgets), and the workspace builds. References used for interaction ideas only, not copied: ASCND car showcase (cinematic product presentation), Bruno Simon (3D storytelling), The Boat (scroll narrative), The Deep Sea (progressive scroll exploration).</p>
+</footer>

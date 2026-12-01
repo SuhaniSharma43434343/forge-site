@@ -1,0 +1,127 @@
+---
+// "Speed-first builders sell minutes. Forge sells the sign-off.": a two-state switch the visitor flips
+// themselves. Two chamfered tabs, "Speed-first" and "Forge", overlap the top edge of one paper ledger
+// sheet on the dark projection ground. Speed-first lists the quoted promises as struck-through ledger
+// lines; Forge lists the gate that answers each. The sheet is offset 6 per cent past the grid and the
+// frame-counter strip crosses it. Tabs and arrow keys switch (src/lib/motion.js, compare-switch-swap);
+// without script both states are stacked, each under its own label. Competitors are not named.
+// Props: id, eyebrow, headline, subheadline, items, note.
+import FrameStrip from '../../components/FrameStrip.astro';
+
+const { id = 'home-compare', eyebrow, headline, subheadline, items = [], note } = Astro.props;
+const tabs = [
+  { key: 'speed', label: 'Speed-first' },
+  { key: 'forge', label: 'Forge' },
+];
+// A superlative quoted from a rival reads as a claim; its lead-in states whose words they are (sourced in content/claims.json).
+const lead = (title) => (/fastest/i.test(title) ? ". A competitor's homepage headline reads " : '');
+---
+<section class="section section--enamel mesh-bg radial-light grain cmp" id={id} aria-labelledby={`${id}-title`} data-archetype="tabbed-demo">
+  <div class="wrap wrap--stage cmp__wrap">
+    <header class="cmp__head">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 id={`${id}-title`}>{headline}</h2>
+      {subheadline && <p class="lead">{subheadline}</p>}
+    </header>
+
+    <div class="cmp__switch" data-motion="compare-switch-swap" data-visual="tabs">
+      <div class="cmp__tabs" role="tablist" aria-label="Speed-first promise or Forge gate">
+        {tabs.map((tab, i) => (
+          <button
+            class="btn btn--tab btn--stage btn--block cmp__tab"
+            type="button"
+            role="tab"
+            id={`${id}-tab-${tab.key}`}
+            aria-controls={`${id}-panel-${tab.key}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            data-motion="button-press"
+          >{tab.label}</button>
+        ))}
+      </div>
+
+      <div class="panel panel--lg cmp__sheet" data-asset="compare-slate" data-compare-panels>
+        <FrameStrip class="cmp__sheet-strip" />
+        <div class="cmp__panel" role="tabpanel" id={`${id}-panel-speed`} aria-labelledby={`${id}-tab-speed`} data-active="true">
+          <p class="cmp__state label" aria-hidden="true">Speed-first</p>
+          {items.map((item) => (
+            <div class="cmp__line" data-line>
+              <span class="cmp__tag label">promise</span>
+              <p class="cmp__quote">{lead(item.title) && <span class="sr-only">{lead(item.title)}</span>}<span class="strike" data-motion="strike-draw">{item.title}</span></p>
+            </div>
+          ))}
+        </div>
+        <div class="cmp__panel" role="tabpanel" id={`${id}-panel-forge`} aria-labelledby={`${id}-tab-forge`} data-active="false">
+          <p class="cmp__state label" aria-hidden="true">Forge</p>
+          {items.map((item) => (
+            <div class="cmp__line" data-line>
+              <span class="cmp__tag label">gate</span>
+              <div class="cmp__answer">
+                <p>{item.text}</p>
+                <span class="chip" data-asset="source-chip">{item.meta}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+    {note && <p class="section-note cmp__note" hidden style="display: none">{note}</p>}
+  </div>
+  <div class="cmp__strip" data-asset="track-diagram" aria-hidden="true"><FrameStrip steel /></div>
+  <div class="cmp__fade" aria-hidden="true"></div>
+</section>
+
+<style>
+  .cmp {
+    z-index: 1; padding-block: calc(var(--pad-dense) + var(--s-7)) calc(var(--pad-dense) + var(--s-6)); --light-x: 20%; --light-y: 20%;
+    background-image: radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--color-wash) 34%, transparent) 0%, transparent 60%);
+  }
+  .cmp__strip { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .cmp__fade { position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: var(--s-9); pointer-events: none; background: linear-gradient(to bottom, transparent, var(--color-raised)); }
+  .cmp__sheet :global(.cmp__sheet-strip) { left: var(--s-3); z-index: 0; }
+  .cmp__sheet > .cmp__panel { position: relative; z-index: 1; }  .cmp__wrap { position: relative; z-index: 1; }
+  .cmp__head { margin-bottom: var(--s-7); }
+  .cmp__head h2 { max-width: 16ch; color: var(--color-paper); }
+  .cmp__head .lead { color: var(--color-paper); margin-bottom: 0; }
+
+  .cmp__switch { position: relative; }
+  .cmp__tabs { position: sticky; top: var(--nav-h); z-index: 4; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin-bottom: -12px; }
+  .cmp__tab { --bg-now: var(--color-enamel); }
+  html:not([data-js]) .cmp__tabs { display: none; }
+
+  .cmp__sheet { --off: 6px; --panel-shadow: var(--color-secondary); padding: var(--s-7) var(--s-4) var(--s-5) calc(var(--s-4) + var(--strip-w)); }
+  .cmp__panel { display: grid; gap: 0; }
+  .cmp__state { margin: 0 0 var(--s-3); color: var(--color-muted); }
+  html[data-js] .cmp__state { display: none; }
+  .cmp__line { display: grid; row-gap: var(--s-2); padding-block: var(--s-4); border-top: 1px solid var(--color-rule); }
+  .cmp__line:first-of-type { border-top: 0; }
+  .cmp__tag { color: var(--color-muted); }
+  .cmp__quote { margin: 0; max-width: none; font: 700 var(--t-h3)/1.1 var(--font-display); text-transform: uppercase; color: var(--color-ink); }
+  .cmp__quote .strike { --strike-ext: 8px; }
+  .cmp__answer { display: grid; gap: var(--s-3); justify-items: start; }
+  .cmp__answer p { margin: 0; font-size: 1.0625rem; max-width: 60ch; color: var(--color-ink); }
+  .cmp__note { margin: var(--s-6) 0 0; color: var(--color-paper); opacity: 0.75; max-width: 64ch; }
+
+  /* Reduced motion: nothing is swapped or hidden; both states are stacked, each under its own label. */
+  @media (prefers-reduced-motion: reduce) {
+    html[data-js] .cmp .cmp__sheet > .cmp__panel[data-active] { grid-area: auto; visibility: visible; pointer-events: auto; }
+    html[data-js] .cmp .cmp__sheet { gap: var(--s-6); display: grid; }
+    html[data-js] .cmp .cmp__state { display: block; }
+    html[data-js] .cmp .cmp__tabs { display: none; }
+  }
+  @media (min-width: 640px) {
+    .cmp__tabs { position: relative; top: auto; gap: var(--s-4); }
+    .cmp__sheet { padding: var(--s-8) var(--s-6) var(--s-6) calc(var(--s-6) + var(--strip-w)); }
+    .cmp__line { grid-template-columns: 6rem minmax(0, 1fr); column-gap: var(--gutter); }
+    .cmp__answer p { font-size: var(--t-body); }
+  }
+  /* Desktop: the tab bar spans columns 2 to 11; the sheet sits under it, its left edge 6 per cent past the grid. */
+  @media (min-width: 1024px) {
+    .cmp__switch { margin-inline: 8.333%; }
+    .cmp__sheet { margin-left: -6%; padding-left: calc(var(--strip-w) + var(--s-8)); }
+    .cmp__tabs { margin-left: 0; }
+  }
+  .btn { border-radius: var(--radius-md); }
+  .btn:hover, .btn:focus-visible { transform: translateY(-2px); filter: brightness(1.18) saturate(1.1); }
+  .btn:active { transform: translateY(1px); filter: none; }
+</style>

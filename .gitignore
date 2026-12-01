@@ -1,0 +1,11 @@
+node_modules/
+site/dist/
+site/.astro/
+site/src/generated-routes.json
+site/*.jpg
+evidence/
+assets/
+locks/
+errors/
+.env*
+.vercel/

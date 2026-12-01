@@ -1,0 +1,143 @@
+---
+// Scene 9, The last stamp: the red dark; the real hanging prints at the left (tilted 2 degrees, cropped),
+// a stamp-paper clip window overlapping them, and a centred column with the closing line, the waitlist
+// panel (site.json form "waitlist": one email field, fetch POST to its action, success only on a 2xx) and
+// the decision answers as details rows. The closing line stays one unbroken text node, so "the stamp"
+// is lit red by a text-shadow glow on the whole line instead of a span (fallback).
+// Props: id, eyebrow, headline, subheadline, body, items, note.
+import site from '../../site.json';
+import Stamp from '../../components/Stamp.astro';
+
+const {
+  id = 'home-last-stamp',
+  eyebrow = 'Gate 7 of 7',
+  headline = 'AI writes it. You hold the stamp.',
+  subheadline = '',
+  body = [],
+  items = [],
+  note = '',
+} = Astro.props;
+const form = site.forms.waitlist;
+// The brief has no destination yet, so site.json may leave the action null; the form plugin's endpoint is the contract.
+const action = form.action || '/api/form?form=waitlist';
+---
+<section class="last grain radial-light" id={id} aria-labelledby={`${id}-title`} data-archetype="custom">
+  <div class="last__photo" data-asset="stamp-mark">
+    <img src="/media/photo/prints-drying-8114086.jpg" width="1600" height="1067" alt="Prints hanging to dry under a red safelight" loading="lazy" decoding="async" />
+    <video class="last__clip" data-last-clip muted playsinline preload="none" data-poster="/media/posters/stamp-paper-3838403.jpg" aria-label="A stamp coming down on paper"><source src="/media/video/stamp-paper-3838403.mp4" type="video/mp4" /></video>
+  </div>
+
+  <div class="last__col">
+    <p class="last__eyebrow">{eyebrow}</p>
+    <h2 id={`${id}-title`} data-motion="reveal-lines"><span data-line>{headline}</span></h2>
+    {subheadline && <p class="lead">{subheadline}</p>}
+    {body.map((p) => <p class="last__body">{p}</p>)}
+
+    <div class="last__panel panel panel--lg" data-asset="form-panel" data-stamp-card>
+      <form class="last__form" data-motion="form-stamp-land" method="post" action={action} data-forge-form="waitlist" novalidate>
+        {form.fields.map((f) => (
+          <div class="last__field">
+            <label for={`waitlist-${f.name}`}>{f.label}</label>
+            <input id={`waitlist-${f.name}`} name={f.name} type={f.type} required={f.required} autocomplete={f.autocomplete} />
+          </div>
+        ))}
+        <button class="btn btn--stage last__btn" type="submit" data-motion="button-press" data-magnetic>{form.submitLabel}</button>
+        <p class="form-status last__status" role="status" aria-live="polite"></p>
+      </form>
+      <Stamp gate={7} class="last__stamp" on="manual" rot={5} />
+    </div>
+
+    {note && <p class="last__note">{note}</p>}
+  </div>
+
+  <!-- Hand fix, 2026-11-14 (operator: "better faq section ... side by side"): the questions sit in their
+       own full-width block, question on the left and the answer on the right, every answer visible. -->
+  {items.length > 0 && (
+    <div class="last__faq">
+      <p class="last__faq-label">Questions people ask first</p>
+      <div class="last__qa" data-motion="faq-open">
+        {items.map((it) => (
+          <details class="last__row">
+            <summary>{it.title}</summary>
+            <div class="last__ans"><p>{it.text}</p>{it.meta && <p class="last__meta">{it.meta}</p>}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  )}
+</section>
+
+<script>
+  const fail = 'That email does not look right. Check it and try again.';
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-forge-form="waitlist"]')) {
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const show = (state: string, text: string) => { status.dataset.state = state; status.textContent = (state === 'error' ? '⚠ ' : state === 'success' ? '✓ ' : '') + text; };
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = form.querySelector<HTMLInputElement>('input[name="email"]')!;
+      if (!email.value.trim() || !email.checkValidity()) { show('error', fail); email.focus(); return; }
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      button.disabled = true;
+      show('sending', 'Sending…');
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        show('success', 'Stamped. Your email is on the waitlist.');
+        const clip = document.querySelector<HTMLVideoElement>('[data-last-clip]');
+        clip?.play().catch(() => {});
+        form.closest('.last__panel')?.classList.add('is-stamped');
+      } catch {
+        show('error', fail);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .last { position: relative; overflow: clip; padding-block: var(--s-9); background: var(--color-paper); color: var(--color-ink); scroll-margin-top: 6.5rem; display: grid; gap: var(--s-7); }
+  .last::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 20% 55%, rgba(236, 106, 79, 0.28), transparent 60%), radial-gradient(100% 100% at 50% 50%, transparent 50%, rgba(10, 6, 5, 0.75)); }
+  .last__photo { position: relative; order: 2; margin-left: -8vw; transform: rotate(-2deg); }
+  /* The whole frame, so the line, the pegs and both print edges read (visual review, 2026-11-16). */
+  .last__photo > img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 20%; display: block; filter: saturate(1.1) brightness(1.05) contrast(1.05); border-radius: var(--radius-sm); box-shadow: var(--elevation-3); }
+  .last__clip { position: absolute; right: 6%; bottom: -8%; width: 38%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 62%; transform: scale(1.001); border: 2px solid var(--color-ink); border-radius: var(--radius-sm); box-shadow: var(--elevation-3); clip-path: inset(0 round 2px); }
+  .last__col { position: relative; z-index: 1; width: min(100% - 2 * var(--margin), 36rem); margin-inline: auto; display: grid; gap: var(--s-4); }
+  .last__eyebrow { font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); margin: 0; }
+  .last__col h2 { font: 700 var(--t-display)/0.98 var(--font-display); letter-spacing: -0.03em; margin: 0; }
+  .last__body { margin: 0; color: var(--color-muted); }
+  .last__panel { position: relative; padding: var(--s-5); border-radius: var(--radius-lg); border: 1px solid var(--color-rule-strong); }
+  .last__field { display: grid; gap: var(--s-2); margin-bottom: var(--s-4); }
+  .last__field label { font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; }
+  .last__field input { min-height: 52px; padding: 0 var(--s-4); font: 400 1.0625rem var(--font-body); color: var(--color-ink); background: var(--color-sunken); border: 1px solid var(--color-rule-strong); border-radius: var(--radius-sm); }
+  .last__field input:focus { outline: 3px solid var(--color-signal); outline-offset: 2px; }
+  .last__btn { width: 100%; min-height: 52px; transition: transform var(--dur-base) var(--ease-out), filter var(--dur-base); }
+  .last__btn:hover, .last__btn:focus-visible { transform: translateY(-3px) rotate(-0.6deg); filter: brightness(1.12); }
+  .last__status { min-height: 1.5em; margin: var(--s-3) 0 0; }
+  .last__status[data-state='success'] { color: var(--color-stamp); }
+  .last__status[data-state='error'] { color: var(--color-ink); }
+  :global(.last__stamp) { position: absolute; right: -10px; top: -28px; width: 120px; height: auto; color: var(--color-stamp); display: none; }
+  /* Off the panel until a real submit (visual review, 2026-11-14): a global .stamp rule had shown it on the empty form. */
+  [data-stamp-card]:not(.is-stamped) :global(.stamp.last__stamp) { display: none; }
+  .is-stamped :global(.last__stamp) { display: block; }
+  .last__faq { order: 3; position: relative; z-index: 1; grid-column: 1 / -1; width: min(100% - 2 * var(--margin), 76rem); margin: var(--s-6) auto 0; }
+  .last__faq-label { margin: 0 0 var(--s-4); font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); }
+  .last__qa { margin: 0; border-top: 2px solid var(--color-signal); }
+  /* Collapsed hairline rows, per the plan (visual review, 2026-11-16). */
+  .last__row { border-bottom: 1px solid var(--color-rule); }
+  .last__row summary { display: flex; justify-content: space-between; gap: var(--s-5); align-items: baseline; min-height: 48px; padding-block: var(--s-5); cursor: pointer; list-style: none; }
+  .last__row summary::-webkit-details-marker { display: none; }
+  .last__row summary::after { content: "+"; flex: none; font: 700 1.5rem/1 var(--font-display); color: var(--color-signal); transition: rotate var(--dur-base) var(--ease-out); }
+  .last__row[open] summary::after { rotate: 45deg; }
+  .last__row summary:hover { color: var(--color-signal); }
+  .last__row summary:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+  .last__ans { padding-bottom: var(--s-5); }
+  .last__row summary { font: 700 clamp(1.15rem, 1rem + 0.5vw, 1.4rem)/1.3 var(--font-display); }
+  .last__row .last__ans p { margin: 0; color: var(--color-ink); font-size: 1.0625rem; line-height: 1.6; max-width: 62ch; }
+  .last__row .last__meta { margin-top: var(--s-2); font: 700 var(--t-label)/1.3 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
+  
+  .last__note { color: var(--color-muted); margin: 0; font-size: 1rem; }
+  @media (min-width: 1024px) { .last { grid-template-columns: 6fr 5fr; align-items: center; padding-right: 5vw; } .last__photo { order: 0; } .last__col { margin-inline: 0; width: auto; } }
+  @media (max-width: 639px) { .last__col { order: 1; } .last__col h2 { font-size: 2.5rem; } .last__photo { margin-left: -16px; margin-right: -32px; } }
+</style>

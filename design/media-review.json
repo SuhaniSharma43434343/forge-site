@@ -1,0 +1,162 @@
+{
+  "items": [
+    {
+      "asset": "gate-lamp-set",
+      "inspected": "assets/public/media/posters/creator-desk-8888780.jpg",
+      "verdict": "pass",
+      "issues": [
+        "Real footage, sharp, natural anatomy, no AI artefacts. Warm amber room with a red lamp on the left, close to the B2 mood.",
+        "The monitor is a small beige CRT, not a large lit screen, and a green lamp sits on the right. The darkroom grade must crush the green; the showcase wall will cover the monitor area.",
+        "Poster is a bright, evenly lit room. The vignette must pull the lower-left third to near black for the headline."
+      ]
+    },
+    {
+      "asset": "compare-slate",
+      "inspected": "assets/public/showcase/cold-cafe-showroom-home.jpg",
+      "verdict": "pass",
+      "issues": [
+        "Genuine screenshot of a Forge sample-brief build, crisp at 1440 px, dark and warm so it sits on the palette without recolouring.",
+        "The 3D glass cuts through the headline between 'great-grandmother' and 'would pour' by design. Do not crop in a way that hides that overlap and makes the headline read as broken.",
+        "Must carry the caption 'Built by Forge from a sample brief. Not a client site.'"
+      ]
+    },
+    {
+      "asset": "source-chip",
+      "inspected": "assets/public/showcase/harbor-home.jpg",
+      "verdict": "pass",
+      "issues": [
+        "Genuine screenshot, sharp, no artefacts. It is a light cream page, off the dark darkroom palette, which is acceptable only because build screenshots are evidence and are never recoloured.",
+        "The page contains a stock kitchen photo captioned 'The Munjoy Hill kitchen, finished in 5 weeks' and a placeholder phone number and .example email. Those are sample-brief content. Keep the 'built from a sample brief, not a client site' note beside it so it never reads as a Forge result, and crop so the kitchen caption is not offered as a claim."
+      ]
+    },
+    {
+      "asset": "track-diagram",
+      "inspected": "assets/public/media/posters/projector-mechanism-856593.jpg",
+      "verdict": "pass",
+      "issues": [
+        "Real projector footage, film strip and a bright lit gate are visible, which is what the scene needs. No artefacts.",
+        "The frame is bright, grey and white with a white wall, well off the dark palette. It only works with the planned heavy darkening, red light-leak and vignette (about 30 percent brightness on the Features hero).",
+        "Slightly soft and compressed at 1280x720. Keep it behind masks and grain, not as a sharp hero."
+      ]
+    },
+    {
+      "asset": "poster-seven",
+      "inspected": "assets/public/media/photo/film-reel-34084909.jpg",
+      "verdict": "pass",
+      "issues": [
+        "Real 2000x1333 photograph: a metal film reel with film strip, shallow depth of field, sharp where it matters, no artefacts.",
+        "Colour is teal and amber, not the warm black and red of B2; the planned duotone toward #160F0D and #D9A441 is required.",
+        "The background is a bright blurred window and brown room, not 'against a dark background' as the plan's alt says. The alt text should be corrected when the plan is next revised."
+      ]
+    },
+    {
+      "asset": "rail-diagram-16",
+      "inspected": "assets/public/media/posters/reel-winding-4292567.jpg",
+      "verdict": "pass",
+      "issues": [
+        "Real footage of a spinning reel hub, monochrome and dark, close to the palette. Motion blur is genuine, not a focus failure.",
+        "The poster shows the reel face, not film strip passing over a spool as the plan's alt describes. The footage reads as a turning reel; it is a dark, mostly grey frame that takes the red wash well."
+      ]
+    },
+    {
+      "asset": "stamp-mark",
+      "inspected": "assets/public/media/posters/stamp-paper-3838403.jpg",
+      "verdict": "pass",
+      "issues": [
+        "Real overhead footage, sharp, hands and fingers are anatomically correct, no artefacts.",
+        "The mood is a bright, cosy craft table: kraft cards on a wood desk, off the dark darkroom mood. The warm tones will take the grade, but it must be cropped tight on the hand and one card.",
+        "Baked-in words are visible in the frame ('i love you', 'goodbye', 'sorry', 'thank you', 'yes', 'no'). They must be cropped or masked out of the plate so they cannot read as site copy; APPROVED and PENDING stay HTML."
+      ]
+    },
+    {
+      "asset": "approach-strip",
+      "inspected": "assets/public/showcase/cold-cafe-brew-home.jpg",
+      "verdict": "pass",
+      "issues": [
+        "Genuine screenshot of the APP-01 build, sharp and legible. A light cream page, off the dark palette, acceptable as unrecoloured evidence.",
+        "The coffee photo inside the build is stock and the page states a price (₹120) and a family-recipe story. Both are sample-brief content; keep the 'built from a sample brief' caption beside it so it is not read as a client result."
+      ]
+    },
+    {
+      "asset": "poster-sixteen",
+      "inspected": "assets/public/media/photo/negatives-loupe-29751956.jpg",
+      "verdict": "pass",
+      "issues": [
+        "Real 2000x2667 high-contrast black and white photo: film strips on a light table with a loupe. Sharp, no artefacts, the black field matches the palette.",
+        "The loupe has the visible brand 'CARSON 10X' and the film edge reads 'FUJI 100 ACROS II'. Crop or let the grade bury them so a third-party brand is not a feature of the page.",
+        "It is a light table, not a plain table, and the white slab is stark; the warm duotone to #F2E6DA is needed."
+      ]
+    },
+    {
+      "asset": "failure-track-scenes",
+      "inspected": "assets/public/media/posters/darkroom-developing-10276358.jpg",
+      "verdict": "pass",
+      "issues": [
+        "Real footage of a person in red safelight, natural skin and hair, no uncanny features. Strongly on the safelight-red mood.",
+        "The poster is a face close-up, not the hands and tray the plan crops to, so the hands crop cannot be confirmed from the poster. The first frame is also a flat, saturated red; keep it as shot with no second tint, as planned."
+      ]
+    },
+    {
+      "asset": "terminal-readout",
+      "inspected": "assets/public/media/posters/lighttable-negatives-10276474.jpg",
+      "verdict": "pass",
+      "issues": [
+        "Real footage, sharp, natural face and hands, a negative strip held up to the light. No artefacts.",
+        "Cool grey background, not the warm black of B2. It is darkened to about 35 percent with a red wash behind the terminal, and the plan's treatment covers it. The sharp use on the contact-sheet slab needs the red rim light to sit on the palette."
+      ]
+    },
+    {
+      "asset": "strike-rule",
+      "inspected": "assets/public/media/photo/cinema-seats-7991436.jpg",
+      "verdict": "pass",
+      "issues": [
+        "Real 2000x1333 photo of empty cinema seats with red rim light on near-black. On palette and mood, sharp, no artefacts.",
+        "Very dark overall; at the planned 40 percent opacity it will nearly vanish. Treat it as texture, not content."
+      ]
+    },
+    {
+      "asset": "form-panel",
+      "inspected": "assets/public/media/photo/prints-drying-8114086.jpg",
+      "verdict": "pass",
+      "issues": [
+        "Real 2000x1333 photo in true red safelight, matching B2. Natural film grain, no artefacts.",
+        "The two sheets on the line are blank red paper with no image on them, so they read as 'prints' only because of the clothes pegs; the plan's CSS ramp that develops a build screenshot into one print supplies the picture.",
+        "Left side is out-of-focus red glow, which is fine for the cropped left edge."
+      ]
+    },
+    {
+      "asset": "questions-reel",
+      "inspected": "assets/public/media/posters/projector-mechanism-856593.jpg",
+      "verdict": "pass",
+      "issues": [
+        "Real footage of a film projector: platter, rollers and the lit gate, sharp, no AI artefacts.",
+        "The frame is bright grey-white; it must be dimmed to about 28 percent and masked into the warm black, as the treatment says, or it fights the headline."
+      ]
+    },
+    {
+      "asset": "questions-faces",
+      "inspected": "assets/public/media/posters/creator-desk-8888780.jpg",
+      "verdict": "pass",
+      "issues": [
+        "Real still: a person at a desk seen from behind, red lamp at the left, green lamp at the right, no AI artefacts.",
+        "The person fills only the centre of a wide room, so a round portrait of the whole frame reads as a room, not a person: crop in on the figure for the operator avatar. The Forge avatar crops in on the projector gate."
+      ]
+    },
+    {
+      "asset": "questions-room",
+      "inspected": "assets/public/media/posters/cinema-empty-7988642.jpg",
+      "verdict": "pass",
+      "issues": [
+        "Real still of an empty cinema with the screen glowing and red seats, dark and on palette, no AI artefacts."
+      ]
+    },
+    {
+      "asset": "questions-prints",
+      "inspected": "assets/public/media/photo/prints-drying-8114086.jpg",
+      "verdict": "pass",
+      "issues": [
+        "Real photograph of two blank prints on a line under red safelight, no AI artefacts. Heavily red; it is the safelight colour of the palette, so no grade is needed."
+      ]
+    }
+  ]
+}

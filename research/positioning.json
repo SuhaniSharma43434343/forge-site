@@ -1,0 +1,112 @@
+{
+  "business": "Forge Harness is an AI website production harness that turns client briefs into verified Astro websites with human approval gates, anti-AI slop checks, TAYA growth content and error memory (brief). It runs as a command-line tool (`forge`) with Claude Code or Cursor: agents write the plan, copy, design and code, automated gates verify the work, and the operator approves each important step (getting-started, readme).",
+  "audienceInsights": [
+    "The brief's one audience is early adopters who need to understand the product quickly and sign up; this segment is a recommendation recorded as an assumption, to be refined (brief, facts).",
+    "The person who uses Forge is 'the operator': the person running the commands and answering for the client. Copy should speak to that role, not to the end client of a website (getting-started).",
+    "Forge needs Node.js 22, Git and a signed-in Claude Code or Cursor, so early adopters are people comfortable at a terminal (readme).",
+    "Competing AI builders sell speed ('Get online in 30 seconds', 'In minutes'); the honest gap they leave is verification and sign-off, which is where Forge differs (durable, relume).",
+    "Visitor sources (Google search, Instagram) and 'phone-mostly' devices are recommendations whose stated reason is 'a local business'; that reasoning does not fit a developer tool, so treat them as unconfirmed (facts) (assumption)."
+  ],
+  "objectives": [
+    "Build a waitlist before launch day: one email field, sent through the form plugin (brief).",
+    "Tell the launch story on Home and show what the product does on Features, each page ending in 'Join the waitlist' (brief).",
+    "Make the four truths understandable in seconds, leading with human approval gates and verified quality (brief).",
+    "Meet WCAG 2.2 AA and a mid-range device floor with subtle motion (brief, facts: assumptions)."
+  ],
+  "positioning": "The AI website harness that will not ship what it cannot verify: every phase ends at a human approval gate, every claim needs a source, and 14 automated quality gates check the site before the operator signs it off. The site rests on the first truth, the 16-phase pipeline with 7 human approval gates (B1 to B7), and uses the other three as proof of it.",
+  "differentiators": [
+    "16-phase website production pipeline (P0 to P15) with 7 human approval gates (B1 to B7) (brief).",
+    "14 automated quality gates checking accessibility, SEO, speed, CSS states and content parity (brief).",
+    "Astro static starter capped at 150 KB JavaScript with 8 selectable approaches (APP-01 to APP-08) (brief).",
+    "Built-in Anti-AI Slop checks, 6-step page hierarchy and Remember My Error agent memory (brief).",
+    "Every factual claim on a site needs a source; a builder saying 'fixed' closes nothing until QA re-tests it with fresh evidence (getting-started).",
+    "An append-only ledger records everything, and only the operator can record approvals (getting-started).",
+    "`forge demo` replays a finished sample project with no model or paid API (readme)."
+  ],
+  "onliness": {
+    "statement": "Only Forge turns a client brief into a verified Astro website through a 16-phase pipeline with 7 human approval gates (B1 to B7), for operators who want AI to do the work but keep the sign-off.",
+    "source": "brief"
+  },
+  "boundaries": {
+    "whatItIs": [
+      { "text": "An AI website production harness that turns client briefs into verified Astro websites", "source": "brief" },
+      { "text": "A command-line tool run with Claude Code, or from Cursor in step mode", "source": "readme" },
+      { "text": "A 16-phase pipeline (P0 to P15) with 7 human approval gates (B1 to B7)", "source": "brief" },
+      { "text": "14 automated quality gates and a QA repair loop that re-tests every fix", "source": "brief" },
+      { "text": "An Astro static starter capped at 150 KB JavaScript, with 8 selectable approaches (APP-01 to APP-08)", "source": "brief" },
+      { "text": "Anti-AI Slop checks, a 6-step page hierarchy, TAYA growth content and Remember My Error agent memory", "source": "brief" },
+      { "text": "Deploys to a Vercel preview, and to production only after the operator's final approval (B7)", "source": "getting-started" }
+    ],
+    "whatItIsNot": [
+      { "text": "Not a one-click, no-approval site generator: nothing important happens without the operator approving it", "source": "getting-started" },
+      { "text": "Not a guarantee that no invented sentence slips through: the claims gate cannot catch every one, so the operator reads the copy at B3", "source": "getting-started" },
+      { "text": "Not free of model costs: real runs need a signed-in Claude Code, and B4 does not cover model calls", "source": "readme" },
+      { "text": "Not a hosted visual editor or drag-and-drop builder; it produces a static Astro site in a project folder", "source": "getting-started" },
+      { "text": "Not yet released under a licence: the licence has not been chosen", "source": "readme" },
+      { "text": "Not a hard spending cap on every command: `forge design run --max-usd` is checked only between tasks, and QA repair takes no limit", "source": "getting-started" }
+    ]
+  },
+  "personas": [
+    {
+      "segment": "Early adopters",
+      "wants": [
+        "Understand the product quickly (brief)",
+        "AI speed on client websites without losing control of what ships (assumption)"
+      ],
+      "needs": [
+        "A plain explanation of the pipeline, the approval gates and the quality gates (brief)",
+        "Honest limits: requirements, what still needs a human, and costs (readme, getting-started)",
+        "A way to see it working before committing, such as the no-spend demo (readme)"
+      ],
+      "desiredAction": "Join the waitlist with their email",
+      "source": "brief"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Relume",
+      "url": "https://www.relume.ai/",
+      "observation": "Headline 'Fastest AI website builder for simple marketing sites'. Prompt or old site in, sitemap then wireframes out, exported to Figma, Webflow or React or published on their hosting. Heavy social proof ('1m+' freelancers and agencies, '2 million websites', logo wall), demo projects to clone, and an eight-question FAQ that covers pricing and comparisons.",
+      "learn": "Show the process as visible stages (sitemap, then wireframe) and let the visitor try an example; an FAQ that answers pricing and 'how is this different' openly is a They Ask, You Answer pattern worth matching.",
+      "avoid": "Leading on speed and scale numbers. Forge has no user counts or logos yet, and its claim is verification, not speed; borrowed-scale proof would be invented.",
+      "visual": "Text fetch only: hero with an upload area and three action buttons, a logo strip directly under it, alternating feature blocks (Publish, Export, The Engine), demo cards, FAQ, and a closing CTA repeating the hero controls. No screenshot taken."
+    },
+    {
+      "name": "Durable",
+      "url": "https://durable.com/",
+      "observation": "Headline 'The complete AI business builder', sub 'Get online in 30 seconds'. Aimed at small service businesses (industry carousel), sells an all-in-one platform, compares $396/month of tools against a $25/month plan, and stacks ratings and volume claims. The page text shows inconsistent figures ('10M+' and '11M+' sites, '0+ Businesses').",
+      "learn": "A direct cost comparison answers the pricing question before it is asked; a short FAQ near the end catches remaining doubts.",
+      "avoid": "Generic promise copy and inconsistent numbers on the page: exactly the unsourced-claim failure Forge's claims gate exists to stop. Do not chase 'fastest'.",
+      "visual": "Text fetch only: announcement bar, hero with trust badges, rotating industry slides, feature grid, a chat mock-up of the AI assistant, stats and testimonials, cost comparison, FAQ, tool link list, closing CTA. No screenshot taken."
+    }
+  ],
+  "references": [
+    {
+      "name": "Linear",
+      "url": "https://linear.app/",
+      "whatToLearn": "A calm, near-black, almost achromatic page with one accent colour and large, tightly tracked headlines; product UI shown as the hero proof. For Forge, the terminal output and the B1 to B7 approval timeline can play the role Linear's product UI plays.",
+      "avoid": "Copying the dark-mode look wholesale; the brief's tone is clear and trustworthy, and contrast must meet WCAG 2.2 AA.",
+      "visual": "From third-party analyses, not a live visit: dark-first canvas, Inter-style sans with negative letter-spacing at display sizes, a mono face for code, one indigo-violet accent."
+    },
+    {
+      "name": "Astro",
+      "url": "https://astro.build/",
+      "whatToLearn": "A one-line category statement ('The web framework for content-driven websites') followed by proof about shipping less JavaScript. Forge can borrow the shape: one-line category, then the 150 KB JavaScript cap as the first proof point.",
+      "avoid": "Restating Astro's own performance claims as Forge's; only the 150 KB cap belongs to Forge.",
+      "visual": "Not seen directly (fetch failed); only the tagline and docs positioning were confirmed through search."
+    },
+    {
+      "name": "Stripe",
+      "url": "https://stripe.com/",
+      "whatToLearn": "One live, specific proof element on the homepage (Stripe's GDP counter) instead of a wall of vague claims. Forge's equivalent is a real, sourced count: 7 approval gates, 14 quality gates, 16 phases.",
+      "avoid": "The animated WebGL gradient: costly on a mid-range device floor and against the motion intensity of 1.",
+      "visual": "From third-party analyses, not a live visit: signature blue-purple animated mesh gradient, dense product sections, a large live counter as proof."
+    }
+  ],
+  "researchLimits": "Web fetch reached relume.ai and durable.com as text only; linear.app, astro.build, stripe.com and lovable.dev failed DNS lookup from this machine, so those references rest on search results and third-party design analyses, cited in research/sources.json. No browser screenshots were taken (the contract does not include research/screenshots/). Competitor figures quoted above are their own marketing claims, not verified. No Forge user numbers, testimonials, pricing or launch date exist in the client material.",
+  "visualNotes": [
+    "Both competitors put social proof directly under the hero; Forge has none yet, so that slot should carry the sourced gate counts instead.",
+    "Both competitors end with an FAQ and a repeated CTA; Forge's Home and Features both end on 'Join the waitlist' (brief).",
+    "The strongest references (Linear, Stripe) show one concrete product artefact rather than abstract illustration."
+  ]
+}

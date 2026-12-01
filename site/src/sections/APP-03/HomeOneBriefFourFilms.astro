@@ -1,0 +1,133 @@
+---
+// Scene 6, One brief and four films: a tilted printed brief sheet with a cropped coffee clip window at the
+// left, the projector beam splitting into four, and four hanging real screenshots (APP-03 largest, in the
+// middle), each with a tracked approach chip overlapping its frame. Hover or focus pans a screen and dims
+// the others (tape-strip-drag lifts plates; the pan is CSS).
+// Props: id, eyebrow, headline, subheadline, items, note.
+const {
+  id = 'home-one-brief-four-films',
+  eyebrow = 'Choose the form',
+  headline = 'One brief. Four websites.',
+  subheadline = '',
+  items = [],
+  note = '',
+} = Astro.props;
+const shots = {
+  'APP-01': 'cold-cafe-brew-home',
+  'APP-02': 'cold-cafe-cinematic-home',
+  'APP-03': 'cold-cafe-showroom-home',
+  'APP-04': 'cold-cafe-spline-home',
+};
+---
+<section class="films radial-light" id={id} aria-labelledby={`${id}-title`} data-archetype="asymmetric-feature-gallery">
+  <div class="films__beams" aria-hidden="true"></div>
+  <div class="wrap films__head">
+    <p class="films__eyebrow">{eyebrow}</p>
+    <h2 id={`${id}-title`} data-motion="reveal-lines"><span data-line>{headline}</span></h2>
+    {subheadline && <p class="lead films__lead">{subheadline}</p>}
+  </div>
+
+  <div class="wrap films__stage" data-films-stage>
+    <svg class="films__rays" aria-hidden="true"><defs><linearGradient id="films-ray" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f2e6da" stop-opacity="0.22" /><stop offset="1" stop-color="#f2e6da" stop-opacity="0.02" /></linearGradient></defs></svg>
+    <aside class="films__sheet" data-asset="approach-strip">
+      <span class="sr-only" data-asset="compare-slate"></span>
+      <video data-inview-video muted loop playsinline preload="none" data-poster="/media/posters/iced-coffee-15689264.jpg" aria-label="Iced coffee, the subject of the sample brief"><source src="/media/video/iced-coffee-15689264.mp4" type="video/mp4" /></video>
+      <p class="films__cap">{note}</p>
+    </aside>
+
+    <ul class="films__screens" data-motion="tape-strip-drag">
+      {items.map((it, i) => (
+        <li class={`screen ${it.title === 'APP-03' ? 'screen--main' : ''}`} data-plate tabindex="0" data-i={i}>
+          <div class="screen__frame" style={`background-image:url(/showcase/${shots[it.title] ?? shots['APP-01']}-thumb.jpg)`}>
+            <img src={`/showcase/${shots[it.title] ?? shots['APP-01']}.jpg`} width="1440" height="2400" alt={`${it.text}, a Forge build from a sample brief`} loading="lazy" decoding="async" />
+          </div>
+          <span class="screen__chip">{it.title}</span>
+          <p class="screen__name">{it.text}</p>
+          <p class="screen__meta">{it.meta}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { warmImages } from '../../lib/warm.js';
+  warmImages(document.querySelector('.films'));
+  // tape-strip-drag (scroll): vertical scroll slides the screens sideways under the fixed sheet.
+  const row = document.querySelector<HTMLElement>('.films__screens[data-motion="tape-strip-drag"]');
+  if (row && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const r = row.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, 1 - (r.top + r.height / 2) / innerHeight));
+      row.style.setProperty('--slide', p.toFixed(3));
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+  // The projector's beam: from the sheet's right edge, four soft beams to the four screens, measured from the
+  // real layout so they always land on the frames (visual review, 2026-11-14). Wide screens only.
+  const stage = document.querySelector<HTMLElement>('[data-films-stage]');
+  const svg = stage?.querySelector<SVGSVGElement>('.films__rays');
+  if (stage && svg) {
+    const draw = () => {
+      svg.querySelectorAll('polygon').forEach((p) => p.remove());
+      if (!matchMedia('(min-width: 1024px)').matches) return;
+      const s = stage.getBoundingClientRect();
+      const sheet = stage.querySelector('.films__sheet')!.getBoundingClientRect();
+      const x0 = sheet.right - s.left - 8, y0 = sheet.top - s.top + sheet.height * 0.42;
+      svg.setAttribute('viewBox', `0 0 ${s.width} ${s.height}`);
+      for (const f of stage.querySelectorAll('.screen__frame')) {
+        const r = f.getBoundingClientRect();
+        const x1 = r.left - s.left + 4, top = r.top - s.top + 6, bot = r.bottom - s.top - 6;
+        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        poly.setAttribute('points', `${x0},${y0 - 6} ${x0},${y0 + 6} ${x1},${bot} ${x1},${top}`);
+        poly.setAttribute('fill', 'url(#films-ray)');
+        svg.appendChild(poly);
+      }
+    };
+    requestAnimationFrame(draw);
+    addEventListener('resize', draw);
+    addEventListener('load', draw);
+  }
+</script>
+
+<style>
+  .films__screens[data-motion="tape-strip-drag"] > .screen { translate: calc((0.5 - var(--slide, 0.5)) * 36px) 0; }
+  .films { position: relative; overflow: clip; padding-block: var(--s-9); background: var(--color-sunken); color: var(--color-ink); scroll-margin-top: 6.5rem; }
+  .films__beams { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 10% 90%, rgba(236, 106, 79, 0.2), transparent 55%); }
+  .films__eyebrow { font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); margin: 0 0 var(--s-3); }
+  .films__head h2 { font: 700 var(--t-h2)/1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 var(--s-4); }
+  .films__lead { color: var(--color-muted); margin: 0 0 var(--s-6); }
+  .films__stage { position: relative; display: grid; gap: var(--s-6); }
+  .films__sheet { transform: rotate(-3deg); padding: var(--s-4); background: #e9ddcf; color: var(--color-paper); border-radius: 3px; box-shadow: var(--elevation-3); max-width: 300px; }
+  /* Cropped tight on the jar, so the tote bag behind it stays out of frame (visual review, 2026-11-14). */
+  .films__sheet video { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; object-position: 22% 50%; display: block; filter: contrast(1.1) sepia(0.2); }
+  .films__rays { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
+  .films__sheet, .films__screens { position: relative; z-index: 1; }
+  .films__cap { font: 700 var(--t-caption)/1.4 var(--font-body); margin: var(--s-3) 0 0; }
+  .films__screens { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-6); }
+  .screen { container-type: inline-size; position: relative; transition: opacity var(--dur-base), transform var(--dur-base) var(--ease-out); outline-offset: 4px; }
+  .screen__frame { aspect-ratio: 16 / 10; overflow: clip; border: 2px solid var(--color-rule-strong); border-radius: var(--radius-sm); background: var(--color-paper) center top / cover no-repeat; box-shadow: var(--elevation-3); }
+  .screen__frame img { width: 100%; height: auto; display: block; transition: transform 6s linear; }
+  .screen:hover .screen__frame img, .screen:focus-visible .screen__frame img { transform: translateY(calc(-100% + 100cqh)); transform: translateY(-55%); }
+  .screen__chip { position: absolute; z-index: 2; left: 12px; top: calc(62.5cqw - 14px); padding: 6px 10px; font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; background: var(--color-signal); color: var(--color-on-primary); border-radius: 2px; }
+  .screen__name { font: 700 var(--t-h3)/1.1 var(--font-display); margin: var(--s-5) 0 var(--s-1); }
+  .screen__meta { font: 400 var(--t-caption)/1.4 var(--font-body); color: var(--color-muted); margin: 0; }
+  .films__screens:hover .screen:not(:hover), .films__screens:focus-within .screen:not(:focus-within) { opacity: 0.45; }
+  @media (min-width: 1024px) {
+    .films__stage { grid-template-columns: 4fr 8fr; align-items: center; }
+    /* All four in one staggered row inside the first view, APP-03 the largest (visual review, 2026-11-14). */
+    .films__screens { grid-template-columns: repeat(4, 1fr); column-gap: var(--s-5); margin-right: -6vw; align-items: start; }
+    .screen:nth-child(1) { grid-column: 1; grid-row: 1; transform: translateY(70px); }
+    .screen:nth-child(2) { grid-column: 2; grid-row: 1; transform: translateY(-10px); }
+    .screen:nth-child(3) { grid-column: 3; grid-row: 1; transform: scale(1.22); z-index: 2; }
+    .screen:nth-child(4) { grid-column: 4; grid-row: 1; transform: translateY(50px); }
+    .screen__name { font-size: clamp(1.1rem, 0.8rem + 0.8vw, 1.6rem); }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) { .films__screens { grid-template-columns: 1fr 1fr; } }
+  /* Below desktop the focal build, APP-03, comes first after the brief (visual review, 2026-11-16). */
+  @media (max-width: 1023px) { .screen--main { order: -1; } }
+  @media (prefers-reduced-motion: reduce) { .screen__frame img { transition: none; } }
+</style>

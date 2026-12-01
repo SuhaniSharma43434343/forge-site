@@ -1,0 +1,61 @@
+{
+  "id": "repair-3-design",
+  "agent": "builder",
+  "approach_modules": [
+    "APP-01",
+    "APP-02",
+    "APP-06"
+  ],
+  "inputs": [
+    "reports/defects.json",
+    "design/direction.md",
+    "design/design-system.json",
+    "design/section-plan.json",
+    "design/motion-plan.json",
+    "design/asset-plan.json",
+    "content/copy.json",
+    "evidence/qa/review-4/visual-review.json"
+  ],
+  "owns_files": [
+    "site/src/sections/**",
+    "site/src/styles/**",
+    "site/src/components/**",
+    "site/src/layouts/**",
+    "site/src/lib/**",
+    "site/public/**",
+    "site/package.json",
+    "assets/register.json"
+  ],
+  "must_not_touch": [
+    "evidence/**",
+    "reports/**",
+    "intake/**",
+    "content/pages/**",
+    "board/**",
+    "project.json",
+    "ledger.jsonl",
+    "design/**",
+    "content/**",
+    "site/src/content/**"
+  ],
+  "depends_on": [],
+  "acceptance": [
+    "D-009 fixed: The plan says 'The poster '16' ... about 18 rem is anchored bottom right, cropped by the right viewport edge and the section's bottom edge so the 6 loses a third of its width' and 'h1 ... overlapping the poster by about 80 px'. At 1440x900 only the top sliver of the 16 shows in the bottom-right corner (about 85 percent is cut off), and the h1 ends near x=730 so it never meets it. The scale contrast the plan wants is lost. A faint rectangle with a circle and diagonals floats top right with no label or relation to anything; it reads as an unfinished or misplaced drawing (a pitch or an envelope), not the track-diagram or gate-lamp-set asset. Fix: lift the 16 so about two thirds of both digits show and let the h1 overlap its left shoulder; remove the stray rectangle or redraw it as the strip ending in the seven frame marks, labelled and tied to the first lit frame. (features-hero)",
+    "D-010 fixed: The plan says 'A sprocket-tick hairline crosses the full width at the vertical middle, passing behind the sheet and in front of the ground.' On desktop it is drawn straight through the second line of the 'You want' body copy ('and the code, while you keep the sign-off.'), so the key promise looks struck out, which is also the visual language the site uses for rejected claims. The plan also says the statement 'sits over the sheet's left edge, overlapping it by about 80 px' and that the sheet is 'cropped by the right viewport edge and by the section's bottom edge'; here the statement ends at x=675 while the sheet starts at x=735, so nothing overlaps, and the sheet is not cropped at the bottom. The poster 7 behind the sheet shows only as a taupe sliver at the top right corner, and the held stamp is a few plain boxes that barely read as a rubber stamp. Fix: place the hairline behind the text layer or move it into the gap between the statement and the first line; push the statement 80 px onto the sheet; enlarge the 7 so it reads; give the held stamp a handle, a pad and a shadow. (home-operator-wants)",
+    "Fix what the specification says should be there, and do not change the specification or the copy. Look at the evidence screenshots first"
+  ],
+  "verify": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\sharm\\Downloads\\forge-harness\\src\\cli\\index.mjs\" check site-build",
+  "budget": {
+    "minutes": 45,
+    "retries": 1
+  },
+  "idempotency_key": "forge-site:repair:3:design",
+  "status": "blocked",
+  "evidence": [
+    "site/src/sections/APP-02/FeaturesHero.astro",
+    "site/src/sections/APP-02/HomeOperatorWants.astro"
+  ],
+  "attempts": 2,
+  "heartbeat_at": "2026-11-12T22:55:17.310Z",
+  "blocked_reason": "Superseded: written for the design before the storyboard; the operator approved the storyboard and the plans were rewritten"
+}

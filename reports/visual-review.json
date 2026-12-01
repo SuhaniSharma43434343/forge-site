@@ -1,0 +1,63 @@
+{
+  "buildHash": "ae70d488967d7f7f",
+  "verdict": "pass",
+  "approachPreserved": true,
+  "scores": {
+    "distinctiveness": 4,
+    "composition": 4,
+    "typography": 4,
+    "contentFit": 4,
+    "specFidelity": 3.5
+  },
+  "findings": [
+    {
+      "id": "one-brief-screens-too-small-not-cropped",
+      "severity": "moderate",
+      "section": "home-one-brief-four-films",
+      "message": "The four screens are small, about 200 to 240 px wide on a 1440 px frame, and all four sit fully inside the viewport. The plan's visual mid layer says 'The four hanging screens of the real builds, staggered in depth, the outer two cropped by the viewport', and the hierarchy puts '1 the large APP-03 screen and the splitting beam' first. Here APP-03 is only slightly larger than its neighbours and the polaroid of the brief is the biggest object in the frame, so the four builds read as thumbnails at the end of a beam rather than hanging screens. The beam, the chips overlapping the screen edges and the stagger are right. Fix: scale the screens up so APP-03 is clearly the largest (about 35 to 40 percent of the width), let APP-01 and APP-04 be cropped by the left and right edges, and keep the chips on the lower edges.",
+      "evidence": "evidence/visual/home-desktop-home-one-brief-four-films.jpg"
+    },
+    {
+      "id": "screening-room-screen-small-no-seats",
+      "severity": "moderate",
+      "section": "home-screening-room",
+      "message": "The earlier collision is fixed: the intro sentence is clear and the title card now sits at the screen's upper-left corner. Two parts of the composition are still short of the plan, 'A cinema from the back row: a screen at about 70 percent of the width shows the chosen real build' and 'Dark seat silhouettes cut across the bottom'. The screen is about 58 percent of the width (840 of 1440 px). No seat silhouette crosses the bottom of the frame; the seats are only faint specks in the dim background, so the room reads as a framed screenshot on a dark page and not as a back-row view. The title card overlaps the screen by only about 25 px and mostly hangs outside it. Fix: widen the screen to about 70 percent, lay the real seat photograph as a dark silhouette band across the bottom edge, overlapping the screen's lower edge, and pull the title card about 60 px further onto the screenshot.",
+      "evidence": "evidence/visual/home-desktop-home-screening-room.jpg"
+    },
+    {
+      "id": "questions-open-cinema-reads-as-specks",
+      "severity": "moderate",
+      "section": "questions-open",
+      "message": "The empty-cinema still is dimmed so far that only its small orange seat lights survive. They float over the heading as scattered blobs, one sitting on the 'YET' of the eyebrow, and the room cannot be read as a cinema. The plan says 'the real still of an empty cinema fills the section behind, dimmed to warm black, its screen glowing at the top', and the operator ruled 'dont add random patterns'. There is no screen glow at the top, so what is left looks like a random dot pattern. The amber-ruled ledger is now its own shape, different from the dialogue threads, which fixes the earlier repetition. Fix: grade the still so the screen glow at the top and the rows of seats are legible at low strength, then fade it to warm black behind the heading and ledger. If the still cannot be read, mask out the seat-light highlights instead of showing them as specks.",
+      "evidence": "evidence/visual/questions-desktop-questions-open.jpg"
+    },
+    {
+      "id": "seven-frames-gate-lights-ahead",
+      "severity": "moderate",
+      "section": "home-seven-frames",
+      "message": "With frame 3 (B3) active, the navigation shows B1, B2 and B3 green, B4 and B5 amber, and B6 and B7 already green. The navigation behaviour says 'Gate lights: each turns from amber to green only when its own stamp lands', and the lights should 'reverse when the visitor scrolls back'. B6 and B7 should still be amber at frame 3. In the screenshots taken before this section (what-forge-is, reel-opens) all seven are amber, so the lights are ticking ahead of the stamps. The projector gate now paints its plate and stamp at desktop, which fixes the earlier empty gate. Fix: drive each light from its own frame's stamp state (the frame reached, or on a phone the item read), not from the section having been entered or the last frame having been measured.",
+      "evidence": "evidence/visual/home-desktop-home-seven-frames.jpg"
+    },
+    {
+      "id": "contact-sheet-loupe-label-above",
+      "severity": "minor",
+      "section": "home-contact-sheet",
+      "message": "The loupe readout '6 · Interactions' sits above the ring, overlapping the sheet's top edge. The plan says the loupe 'follows the pointer or focus, magnifying the real frame, its label below the ring'. The 'Illustration of the repair loop' caption is now present, which fixes the earlier finding. The fourteen frames also reuse the same six screenshots several times (Harbor three times, the Cold Cafe hero four times), which flattens the contact sheet a little. Fix: place the readout under the ring. Where more real captures exist, vary the crops so that neighbouring frames differ.",
+      "evidence": "evidence/visual/home-desktop-home-contact-sheet.jpg"
+    },
+    {
+      "id": "features-hero-display-scale",
+      "severity": "minor",
+      "section": "features-hero",
+      "message": "The h1 now runs over the plate's left edge, as the plan asks ('with the h1 running over its left edge so that whole words of it sit on the plate'), but it is about 90 px against a 20 px sentence. The art direction asks that 'The display is at least 6 times the body size on desktop using clamp', and the plan sets the h1 'at display size'. Fix: raise the h1 clamp ceiling to about 120 px at 1440 px so the opening has the scale contrast of the Home stage.",
+      "evidence": "evidence/visual/features-desktop-features-hero.jpg"
+    },
+    {
+      "id": "repair-terminal-raw-table-pipes",
+      "severity": "minor",
+      "section": "features-repair-memory",
+      "message": "The Repair tab prints its gate rows as raw markdown table lines ('| content-parity | pass | 0 |'). It is honest output, but in the terminal the pipes read as unformatted. The plan says 'the command and its real captured output'. Fix: keep the real values but set them in aligned columns, which is still the real output and needs no invented text, or show the CLI's own table form if the CLI prints one.",
+      "evidence": "evidence/visual/features-desktop-features-repair-memory.jpg"
+    }
+  ]
+}

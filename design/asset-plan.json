@@ -1,0 +1,175 @@
+{
+  "treatment": "Real media only, as the operator asked on 2026-11-13: every visual anchor is a real video, a real photograph or a real screenshot of a Forge sample-brief build, plus the fonts. No drawn SVG, CSS art, generated image or model file stands in for a visual. Scenes 1 to 5 of Home are one WebGL stage (Three.js, desktop-class devices only) built from these same files used as textures on planes in space: the creator-desk footage is the room plane, the six build screenshots in assets/public/showcase/ are the monitor plane, the projector-mechanism and reel-winding footage are the pass-through and the reel planes, and the photographs are the frame plates. The plain video or poster is the first paint and the plate on phones, tablets, reduced motion, save-data and no WebGL. Files live in assets/public/media/ (Pexels License, commercial use, credited in the footer anyway; provenance in assets/evidence/media.md) and assets/public/showcase/ (Forge's own builds from sample briefs; provenance in assets/evidence/showcase.md). Everything is graded in the darkroom grade of design/direction.json so stock reads as one film: warm black #160F0D shadows, one safelight-red #EC6A4F wash from the lamp side, amber #D9A441 only in highlights, 4 to 8 percent film grain, a vignette and slightly crushed blacks, all done with CSS filters, masks and overlay layers over the untouched file. Each photograph also carries a frame treatment (sprocket-edge border, shaped crop or light leak) so none reads as stock. Build screenshots are evidence and are never recoloured: only the room's vignette and 4 to 6 percent grain sit on them, and a plain note says they were built from sample briefs and none is a client site. Stock photographs and footage show only a kind of scene (a desk, a darkroom, a cinema, a stamp on paper); their alt text describes what is visible and never names the client, says 'our' or 'finished', or stands for one of the client's jobs. Videos are muted, playsinline and looped, preload none below the first screen, played only while in view, each with its poster from assets/public/media/posters/; reduced motion, save-data and weak connections show the poster. Fonts are Familjen Grotesk (display) and Instrument Sans (body), Fontsource open-licence (OFL), subset to Latin, woff2, font-display swap; the terminal uses the system monospace stack, so no third family is loaded.",
+  "assets": [
+    {
+      "id": "gate-lamp-set",
+      "kind": "video",
+      "description": "Scene 1 hero footage and the room plane of the WebGL stage: a person seen from behind at a desk facing a lit monitor, a red lamp glowing beside them (2048x1080, 27.6 s). Muted loop behind the HTML headline, cropped so the figure sits lower centre-right and the monitor bleeds past the right edge, with the lower-left third left in shadow for the headline. The six showcase screenshots are laid on the monitor plane. Poster media/posters/creator-desk-8888780.jpg is the first paint.",
+      "source": "licensed",
+      "file": "media/video/creator-desk-8888780.mp4",
+      "licence": "Pexels License (MART PRODUCTION), https://www.pexels.com/video/back-view-of-a-man-using-a-computer-8888780/, recorded in assets/evidence/media.md.",
+      "alt": "A person seen from behind sitting at a desk in a dark room, facing a lit computer monitor, with a red lamp glowing beside them.",
+      "treatment": "Darkroom grade: warm black crush, red lamp wash from the lower left, 4 to 8 percent grain, strong vignette so the lower-left third falls to near black under the headline. The monitor's cool spill stays as the one cool light on the page."
+    },
+    {
+      "id": "compare-slate",
+      "kind": "photo",
+      "description": "The monitor plane's screen: a real full-page screenshot of a Forge sample-brief build (the Cold Cafe showroom home page), shown in a browser frame, tiled with the other five files in assets/public/showcase/ (aerocraft-home, saltline-home, harbor-home, cold-cafe-brew-home, cold-cafe-cinematic-home, cold-cafe-spline-home) as the 3 x 2 wall in scene 1, enlarged to fill the monitor in scene 2 and split into stripes in scene 3. Always captioned as built from a sample brief.",
+      "source": "client",
+      "file": "showcase/cold-cafe-showroom-home.jpg",
+      "licence": "Forge's own sample-brief build, no third-party rights beyond the stock photographs inside it; recorded in assets/evidence/showcase.md.",
+      "alt": "Screenshot of the home page of a sample website built by Forge from a sample brief for a cold coffee brand.",
+      "treatment": "Never recoloured. A browser-frame mask with a thin top-edge highlight, dimmed behind type in scene 2, 4 to 6 percent grain and the room's vignette on top; edges cropped by the viewport."
+    },
+    {
+      "id": "source-chip",
+      "kind": "photo",
+      "description": "A second real build screenshot (the Harbor home page, a sample-brief build) used where a section needs a single readable page rather than the wall: the monitor plane's lead tile in scene 1, a frame plate for gate B2 in the seven-frame reel, and the Features pipeline panel plate.",
+      "source": "client",
+      "file": "showcase/harbor-home.jpg",
+      "licence": "Forge's own sample-brief build; recorded in assets/evidence/showcase.md.",
+      "alt": "Screenshot of the home page of a sample harbour-themed website built by Forge from a sample brief.",
+      "treatment": "Not recoloured. A sprocket-edge border as a thin 1 px frame, a vignette and 4 to 6 percent grain; dimmed when inactive, never hidden."
+    },
+    {
+      "id": "track-diagram",
+      "kind": "video",
+      "description": "Scene 3 pass-through footage and the pass-through plane of the WebGL stage: a running film projector mechanism (reels, gate and a cone of light). It fills the frame behind the parting stripe mask, the mechanism low and off-axis in the right third. Also the plate behind the Features repair-and-memory section. Poster media/posters/projector-mechanism-856593.jpg.",
+      "source": "licensed",
+      "file": "media/video/projector-mechanism-856593.mp4",
+      "licence": "Pexels License, recorded in assets/evidence/media.md.",
+      "alt": "A film projector mechanism running in a dark room, its reels turning and a cone of light leaving the gate.",
+      "treatment": "Darkroom grade with the projector's warm white cone at 18 to 30 percent, a narrow red light leak across it, 4 to 8 percent grain and a vignette."
+    },
+    {
+      "id": "rail-diagram-16",
+      "kind": "video",
+      "description": "Scene 4 footage and the reel plane of the WebGL stage: a film reel winding, with film running in a long diagonal toward the upper right. In Home the reel sits in the lower left third, cropped by the left and bottom edges and scrubbed by scroll; in Features it runs as a dim full-width band at about 30 percent strength behind the pipeline rail. Poster media/posters/reel-winding-4292567.jpg.",
+      "source": "licensed",
+      "file": "media/video/reel-winding-4292567.mp4",
+      "licence": "Pexels License, recorded in assets/evidence/media.md.",
+      "alt": "A film reel winding in a dark room, the strip of film running diagonally across the frame.",
+      "treatment": "Darkroom grade, projector beam from the upper right, very faint red wash at the lower left, 4 to 8 percent grain; dimmed to about 30 percent as a band in Features."
+    },
+    {
+      "id": "poster-seven",
+      "kind": "photo",
+      "description": "A sharp still of a film reel, laid as a second plate over the reel footage in scene 4 so the object seems to lift out of the film, its reel overlapping the footage's reel by about 80 px; also the plate beside the approaches in Features.",
+      "source": "licensed",
+      "file": "media/photo/film-reel-34084909.jpg",
+      "licence": "Pexels License, recorded in assets/evidence/media.md.",
+      "alt": "A film reel wound with film, photographed up close on a dark surface.",
+      "treatment": "Duotone toward warm black and safelight red, a sprocket-hole edge mask on one side, a light leak at the upper right and 4 to 6 percent grain."
+    },
+    {
+      "id": "form-panel",
+      "kind": "photo",
+      "description": "Photograph of prints hanging on a line to dry in red light. It is the B1 frame plate of the seven-frame reel, the hanging prints beside the waitlist panel in the last scene (hung in the left half, tilted 2 degrees, cropped by the left edge and a lower corner), the board photograph in the Features gates section and the plate in the Features pipeline panel.",
+      "source": "licensed",
+      "file": "media/photo/prints-drying-8114086.jpg",
+      "licence": "Pexels License, recorded in assets/evidence/media.md.",
+      "alt": "Photographic prints hanging on a line to dry under a red light in a darkroom.",
+      "treatment": "Warm-black and safelight-red duotone, a shaped crop with a sprocket-edge border, a 2 degree tilt in the last scene, a vignette and 4 to 8 percent grain."
+    },
+    {
+      "id": "poster-sixteen",
+      "kind": "photo",
+      "description": "Close photograph of negatives read under a loupe. It is the B3 frame plate of the seven-frame reel, the magnified view inside the loupe on the contact sheet, and the small round loupe crop beside the circled chip in the Features gates board.",
+      "source": "licensed",
+      "file": "media/photo/negatives-loupe-29751956.jpg",
+      "licence": "Pexels License, recorded in assets/evidence/media.md.",
+      "alt": "A photographer's loupe resting on a strip of film negatives, magnifying a single frame.",
+      "treatment": "Round lens mask with an amber rim for the loupe, a light leak at one corner, mild desaturation toward warm black, 4 to 6 percent grain."
+    },
+    {
+      "id": "terminal-readout",
+      "kind": "video",
+      "description": "Footage of negatives on a lit light table. It is the bounded, slightly rotated warm print-white slab of the contact sheet (rotated 2 to 3 degrees, cropped by both side edges) and the B4 frame in the seven-frame reel. Poster media/posters/lighttable-negatives-10276474.jpg.",
+      "source": "licensed",
+      "file": "media/video/lighttable-negatives-10276474.mp4",
+      "licence": "Pexels License, recorded in assets/evidence/media.md.",
+      "alt": "Strips of film negatives laid on a glowing light table, seen from above.",
+      "treatment": "Soft light falloff and a rim light along the slab edge, held inside the dark ground (never a full-width white section), grain at 4 to 8 percent."
+    },
+    {
+      "id": "failure-track-scenes",
+      "kind": "video",
+      "description": "Darkroom footage of a print developing under red safelight. It is the B7 frame in the seven-frame reel and the background of the Features hero behind the cropped poster 14 (muted, looped, graded to warm black). Poster media/posters/darkroom-developing-10276358.jpg.",
+      "source": "licensed",
+      "file": "media/video/darkroom-developing-10276358.mp4",
+      "licence": "Pexels License, recorded in assets/evidence/media.md.",
+      "alt": "A photographic print developing in a tray under red safelight in a darkroom.",
+      "treatment": "Warm black grade with the safelight wash from the lower left, a faint amber wash behind the poster numeral, 4 to 8 percent grain and a vignette."
+    },
+    {
+      "id": "approach-strip",
+      "kind": "photo",
+      "description": "A real build screenshot (the Saltline home page, a sample-brief build) used as one of the hanging screens in the one-brief-four-films scene, as a thumbnail on the filmstrip scrubber in the screening room and as the plate beside the approaches in Features. It sits with the sibling files cold-cafe-brew-home, cold-cafe-cinematic-home and cold-cafe-spline-home, which the builder tiles the same way.",
+      "source": "client",
+      "file": "showcase/saltline-home.jpg",
+      "licence": "Forge's own sample-brief build; recorded in assets/evidence/showcase.md.",
+      "alt": "Screenshot of the home page of a sample coastal website built by Forge from a sample brief.",
+      "treatment": "Not recoloured. Hung at a staggered depth with a vignette, 4 to 6 percent grain and a tracked-capital approach chip overlapping the lower edge by 12 px."
+    },
+    {
+      "id": "strike-rule",
+      "kind": "video",
+      "description": "Footage of an empty cinema seen from the back row. It is the room of the screening-room scene, with the seat photograph along the lower fifth of the frame, and the quiet plate behind the Features questions section. Poster media/posters/cinema-empty-7988642.jpg.",
+      "source": "licensed",
+      "file": "media/video/cinema-empty-7988642.mp4",
+      "licence": "Pexels License, recorded in assets/evidence/media.md.",
+      "alt": "An empty cinema auditorium seen from the back row, rows of seats facing a blank screen.",
+      "treatment": "Graded dark, the screen area replaced by the chosen build's screenshot, the projector cone crossing from the rear, 4 to 8 percent grain and a vignette."
+    },
+    {
+      "id": "stamp-mark",
+      "kind": "video",
+      "description": "Footage of a rubber stamp coming down on paper. It plays once in a small window overlapping the hanging-prints photograph by about 60 px when the waitlist form is submitted, and is the quiet plate of the Features waitlist. Poster media/posters/stamp-paper-3838403.jpg.",
+      "source": "licensed",
+      "file": "media/video/stamp-paper-3838403.mp4",
+      "licence": "Pexels License, recorded in assets/evidence/media.md.",
+      "alt": "A hand pressing a rubber stamp onto a sheet of paper.",
+      "treatment": "Darkroom grade with CSS filters only, a square-cornered window with a thin frame, 4 to 6 percent grain; the poster is the still under reduced motion."
+    },
+    {
+      "id": "questions-reel",
+      "kind": "video",
+      "source": "licensed",
+      "file": "media/video/projector-mechanism-856593.mp4",
+      "licence": "Pexels License (Pixabay uploader), https://www.pexels.com/video/mechanism-of-a-projector-856593/, recorded in assets/evidence/media.md.",
+      "alt": "A film projector mechanism turning, close up.",
+      "treatment": "Dimmed to about 28 percent and masked into the warm black on its left and bottom edges.",
+      "description": "The questions page opening: the real projector mechanism, the machine that answers, as a dim band at the right of the headline."
+    },
+    {
+      "id": "questions-faces",
+      "kind": "photo",
+      "source": "licensed",
+      "file": "media/posters/creator-desk-8888780.jpg",
+      "licence": "Pexels License (MART PRODUCTION), https://www.pexels.com/video/back-view-of-a-man-using-a-computer-8888780/, a still of the licensed clip, recorded in assets/evidence/media.md.",
+      "alt": "",
+      "treatment": "Round 48 px portraits: the person at a computer from behind for the operator, and a still of the projector mechanism for Forge.",
+      "description": "The two speakers of the question desk dialogue."
+    },
+    {
+      "id": "questions-room",
+      "kind": "photo",
+      "source": "licensed",
+      "file": "media/posters/cinema-empty-7988642.jpg",
+      "licence": "Pexels License (Tima Miroshnichenko), https://www.pexels.com/video/an-empty-movie-theater-7988642/, a still of the licensed clip, recorded in assets/evidence/media.md.",
+      "alt": "An empty cinema with its screen glowing",
+      "treatment": "A framed plate beside the open questions, warm black around it.",
+      "description": "An empty cinema before anyone has seen the film: the questions nobody can answer yet."
+    },
+    {
+      "id": "questions-prints",
+      "kind": "photo",
+      "source": "licensed",
+      "file": "media/photo/prints-drying-8114086.jpg",
+      "licence": "Pexels License (Annushka Ahuja), https://www.pexels.com/photo/photographs-on-a-line-in-a-darkroom-8114086/, recorded in assets/evidence/media.md.",
+      "alt": "Photographs hanging to dry on a line in a red-lit darkroom",
+      "treatment": "A framed plate beside the closing line.",
+      "description": "The closing join section of the questions page."
+    }
+  ]
+}

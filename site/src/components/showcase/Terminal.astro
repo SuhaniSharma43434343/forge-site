@@ -1,0 +1,93 @@
+---
+// A terminal window that types its commands when it scrolls into view and prints their output line by
+// line. Every line is in the HTML from the start (so the copy can be checked and read without
+// JavaScript); the script only reveals it. Reduced motion shows everything at once.
+// Props: title, lines: [{ text, kind?: "cmd" | "out" | "ok" | "warn" | "fail" | "dim", prompt?: "$" }],
+// speed (ms per character, default 28), loop (boolean: retype after a pause), label (screen-reader name).
+const { title = 'terminal', lines = [], speed = 28, loop = false, label } = Astro.props;
+---
+<figure class="term" data-terminal data-speed={speed} data-loop={loop ? '' : undefined} data-visual="terminal" role="group" aria-label={label ?? title}>
+  <div class="term__bar">
+    <span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term__title">{title}</span>
+  </div>
+  <div class="term__body">
+    {lines.map((l) => (
+      <div class={`term__line term__line--${l.kind ?? 'out'}`} style={`--n:${String(l.text).length}`}>
+        {(l.kind ?? 'out') === 'cmd' && <span class="term__prompt" aria-hidden="true">{l.prompt ?? '$'}</span>}
+        <span class="term__text">{l.text}</span>
+      </div>
+    ))}
+    <span class="term__cursor" aria-hidden="true"></span>
+  </div>
+</figure>
+
+<style>
+  /* The terminal readout: a carbon panel with a 2 px manila border, a 1 px manila top rim light, a hard 6 px
+     taupe offset block and a 28 px title strip with three square markers (no round traffic lights). The
+     only monospace on the site: the system stack, no font file. Manila text throughout. */
+  .term { --mono: var(--font-mono, ui-monospace, Menlo, Consolas, monospace);
+    margin: 0 6px 6px 0; position: relative; isolation: isolate; border-radius: var(--radius-md, 6px); background: var(--gradient-enamel-sheen, none), var(--color-enamel, #1B1714); color: var(--color-paper, #F1EBDF);
+    border: 2px solid var(--color-paper, #F1EBDF);
+    box-shadow: inset 0 1px 0 rgba(241, 235, 223, 0.35), 6px 6px 0 var(--color-secondary, #8B7F6E);
+    overflow: hidden; font-family: var(--mono); font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem); line-height: 1.7; text-align: left; }
+  .term::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--grain-paper); background-size: 96px 96px; opacity: var(--grain-opacity, 0.06); }
+  .term__bar { display: flex; align-items: center; gap: 0.75rem; height: 28px; padding: 0 0.75rem; background: var(--color-secondary, #8B7F6E); color: var(--color-ink, #1B1714); }
+  .term__dots { display: inline-flex; gap: 6px; }
+  .term__dots i { width: 10px; height: 10px; border-radius: 0; background: var(--color-ink, #1B1714); }
+  .term__title { font-family: var(--font-display); font-weight: 700; font-size: 0.9375rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink, #1B1714); }
+  .term__body { position: relative; padding: 1.1rem 1.25rem 1.4rem; min-height: 12rem; }
+  .term__line { display: flex; gap: 0.6ch; white-space: pre-wrap; overflow-wrap: anywhere; }
+  /* On carbon, red and green text are not used: states are told by a mark, not a colour. */
+  .term__prompt { color: var(--color-paper, #F1EBDF); flex: none; }
+  .term__line--cmd .term__text { color: var(--color-paper, #F1EBDF); font-weight: 700; }
+  .term__line--out .term__text { color: var(--color-paper, #F1EBDF); }
+  .term__line--dim .term__text { color: var(--color-paper, #F1EBDF); opacity: 0.8; }
+  .term__line--ok .term__text { color: var(--color-paper, #F1EBDF); }
+  .term__line--ok .term__text::before { content: "✓ "; }
+  .term__line--warn .term__text { color: var(--color-paper, #F1EBDF); }
+  .term__line--warn .term__text::before { content: "! "; }
+  .term__line--fail .term__text { color: var(--color-paper, #F1EBDF); font-weight: 700; }
+  .term__line--fail .term__text::before { content: "✗ "; }
+  .term__cursor { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: -0.2em; background: var(--color-paper, #F1EBDF); animation: term-blink 1.05s steps(1) infinite; }
+  /* Only once the script runs are unrevealed lines hidden, so without JavaScript every line shows. */
+  .term[data-ready] .term__line:not(.is-shown) { display: none; }
+  .term[data-ready] .term__line.is-typing .term__text { display: inline-block; white-space: nowrap; overflow: hidden; width: 0; animation: term-type calc(var(--n) * var(--speed, 28ms)) steps(var(--n)) forwards; }
+  .term[data-ready] .term__line.is-fresh { animation: term-in 260ms var(--ease-out, ease-out); }
+  .term__cursor { margin-left: 0.2ch; }
+  @keyframes term-type { to { width: calc(var(--n) * 1ch); } }
+  @keyframes term-in { from { opacity: 0; transform: translateY(4px); } }
+  @keyframes term-blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .term__cursor { animation: none; } }
+</style>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  for (const term of document.querySelectorAll<HTMLElement>('[data-terminal]')) {
+    if (reduce) continue;
+    const speed = Number(term.dataset.speed) || 28;
+    term.style.setProperty('--speed', `${speed}ms`);
+    const lines = [...term.querySelectorAll<HTMLElement>('.term__line')];
+    const cursor = term.querySelector<HTMLElement>('.term__cursor');
+    term.setAttribute('data-ready', '');
+    const play = async () => {
+      for (const l of lines) l.classList.remove('is-shown', 'is-typing', 'is-fresh');
+      for (const l of lines) {
+        l.classList.add('is-shown');
+        if (l.classList.contains('term__line--cmd')) {
+          l.classList.add('is-typing');
+          await wait((Number(getComputedStyle(l).getPropertyValue('--n')) || 10) * speed + 380);
+          l.classList.remove('is-typing');
+        } else {
+          l.classList.add('is-fresh');
+          await wait(l.classList.contains('term__line--dim') ? 120 : 260);
+        }
+        l.after(cursor!);
+      }
+      if (term.hasAttribute('data-loop')) { await wait(4200); play(); }
+    };
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); play(); } }, { threshold: 0.35 });
+    io.observe(term);
+  }
+</script>

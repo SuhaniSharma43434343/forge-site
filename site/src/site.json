@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Forge Harness",
+  "description": "Build a waitlist before launch day",
+  "lang": "en",
+  "url": null,
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Features",
+      "href": "/features"
+    }
+  ],
+  "forms": {
+    "waitlist": {
+      "purpose": "Waitlist sign-up",
+      "destination": "form-function",
+      "action": null,
+      "page": "/",
+      "submitLabel": "Join the waitlist",
+      "fields": [
+        {
+          "name": "email",
+          "label": "Email",
+          "type": "email",
+          "required": true,
+          "autocomplete": "email"
+        }
+      ]
+    }
+  },
+  "approaches": [
+    "APP-01",
+    "APP-06"
+  ]
+}

@@ -1,0 +1,38 @@
+---
+// features-questions. Redesigned by hand (operator, 2026-11-14: "a person and a robot/harness explaining those
+// one by one ... for detailed faqs need to create a separate page"): five questions as a conversation between
+// the operator and Forge, then a link to /questions, which holds every question.
+import Dialogue from '../../components/Dialogue.astro';
+const { id = 'features-questions', eyebrow, headline = '', subheadline, speakers, items = [], link, cta } = Astro.props;
+---
+<section class="fq" id={id} aria-labelledby={`${id}-title`} data-archetype="split-faq-index">
+  <div class="wrap fq__grid">
+    <header class="fq__head">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 id={`${id}-title`}>{headline}</h2>
+      {subheadline && <p class="fq__sub">{subheadline}</p>}
+      <p class="fq__links">
+        {link && <a class="fq__more" href={link.href}>{link.label} <span aria-hidden="true">→</span></a>}
+        {cta && <a class="btn" href={cta.href} data-motion="button-press" data-magnetic>{cta.label}</a>}
+      </p>
+    </header>
+    <div class="fq__thread" data-motion="faq-open" data-asset="strike-rule">
+      <Dialogue speakers={speakers} items={items} idPrefix={`${id}-a`} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .fq { position: relative; background: radial-gradient(50% 60% at 10% 20%, rgba(217, 164, 65, 0.08), transparent 70%), var(--color-paper, #140d0b); color: var(--color-ink); padding-block: var(--s-9); }
+  .fq__grid { display: grid; gap: var(--s-7); }
+  .fq__head { display: grid; gap: var(--s-4); align-content: start; }
+  .fq__head h2 { margin: 0; max-width: 16ch; }
+  .fq__sub { margin: 0; color: var(--color-muted); max-width: 40ch; font-size: 1.0625rem; }
+  .fq__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5); margin: var(--s-3) 0 0; }
+  .fq__more { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--color-ink); font: 700 var(--t-button)/1 var(--font-display); text-decoration: underline; text-decoration-color: var(--color-signal); text-underline-offset: 0.35em; }
+  .fq__more:hover { color: var(--color-signal); }
+  @media (min-width: 1024px) {
+    .fq__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+    .fq__head { position: sticky; top: calc(var(--nav-h) + var(--s-6)); align-self: start; }
+  }
+</style>

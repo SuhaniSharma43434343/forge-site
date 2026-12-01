@@ -1,0 +1,145 @@
+---
+// Scene 5, Seven frames and seven stamps. Re-executed by hand (2026-11-14, operator: "need better
+// execution"): a projector gate pinned on the left shows the current frame large, a real image for each
+// approval, with its stamp (or the amber PENDING tag); the seven approvals run down the right as a clean
+// list. Scrolling the list, or choosing an item, changes the frame in the gate. On a phone each item
+// carries its own image. Every word stays in the HTML; nothing is hidden from reduced motion.
+// Props: id, eyebrow, headline, subheadline, items, note.
+import Stamp from '../../components/Stamp.astro';
+
+const {
+  id = 'home-seven-frames',
+  eyebrow = 'Seven frames, seven stamps',
+  headline = 'At the end of every frame, a human.',
+  subheadline = '',
+  items = [],
+  note = '',
+} = Astro.props;
+const plates = [
+  ['/media/posters/stamp-paper-3838403.jpg', 'A stamp coming down on paper'],
+  ['/showcase/cold-cafe-cinematic-home.jpg', 'A design direction, built for Cold Cafe Brew'],
+  ['/media/photo/negatives-loupe-29751956.jpg', 'Every line read under the loupe'],
+  ['/media/photo/film-reel-34084909.jpg', 'A film reel: paid material waits for its own approval'],
+  ['/media/posters/projector-mechanism-856593.jpg', 'A projector mechanism: integrations wait for theirs'],
+  ['/media/posters/cinema-empty-7988642.jpg', 'An empty cinema: the preview, before anyone else sees it'],
+  ['/showcase/aerocraft-home.jpg', 'A Forge build from a sample brief, live'],
+];
+// Screenshots read from their top; photographs from their subject, lower in the frame (visual review, 2026-11-16:
+// the negatives photo read from its black top looked like an empty gate).
+const pos = (src = '') => (src.startsWith('/showcase/') ? 'top' : '50% 72%');
+const pending = (m = '') => /PENDING/.test(m);
+---
+<section class="frames grain radial-light" id={id} aria-labelledby={`${id}-title`} data-archetype="pipeline-stepper" data-frames>
+  <div class="wrap frames__head">
+    <p class="frames__eyebrow">{eyebrow}</p>
+    <h2 id={`${id}-title`} data-motion="reveal-lines"><span data-line>{headline}</span></h2>
+    {subheadline && <p class="lead frames__lead">{subheadline}</p>}
+  </div>
+
+  <div class="wrap frames__layout">
+    <div class="frames__gate" data-asset="form-panel" aria-hidden="true">
+      <div class="frames__gate-in">
+        {items.map((it, i) => (
+          <figure class:list={['frames__plate', { 'is-on': i === 0 }]} data-i={i}>
+            <img src={plates[i]?.[0]} width="1440" height="900" alt="" loading="lazy" decoding="async" style={`object-position:${pos(plates[i]?.[0])}`} />
+            <figcaption class="frames__counter">Frame {i + 1} of 7 <span>B{i + 1}</span></figcaption>
+            {pending(it.meta)
+              ? <span class="frames__pending">Pending</span>
+              : <Stamp gate={i + 1} rot={-6} class="frames__stamp" on="view" />}
+          </figure>
+        ))}
+      </div>
+      <p class="frames__beam" aria-hidden="true"></p>
+    </div>
+
+    <ol class="frames__list" data-motion="rail-stamp-on-reach" data-asset="poster-sixteen" aria-label="The seven approvals">
+      {items.map((it, i) => (
+        <li class:list={['frames__item', { 'is-on': i === 0 }]} id={`${id}-frame-${i + 1}`} data-i={i}>
+          <img class="frames__thumb" src={plates[i]?.[0]} width="1440" height="900" alt={plates[i]?.[1] ?? ''} loading="lazy" decoding="async" style={`object-position:${pos(plates[i]?.[0])}`} />
+          <button type="button" class="frames__pick" data-i={i}>
+            <span class="frames__num">{`B${i + 1} · `}</span><span class="frames__title">{it.title.replace(/^B\d\s*·\s*/, '')}</span>
+          </button>
+          <p class="frames__text">{it.text}</p>
+          <p class:list={['frames__meta', { 'is-pending': pending(it.meta) }]}>{it.meta}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="wrap">
+    {note && <p class="frames__note" data-asset="source-chip">{note}</p>}
+    <span class="sr-only" data-asset="terminal-readout"></span>
+    <span class="sr-only" data-asset="failure-track-scenes"></span>
+  </div>
+</section>
+
+<script>
+  import { lightLamp } from '../../lib/frames.js';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-frames]')) {
+    const plates = [...root.querySelectorAll<HTMLElement>('.frames__plate')];
+    const rows = [...root.querySelectorAll<HTMLElement>('.frames__item')];
+    let current = 0;
+    const show = (i: number) => {
+      if (i === current) return;
+      current = i;
+      plates.forEach((p, k) => p.classList.toggle('is-on', k === i));
+      rows.forEach((r, k) => r.classList.toggle('is-on', k === i));
+    };
+    root.querySelectorAll<HTMLButtonElement>('.frames__pick').forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.i))));
+    // The row nearest the middle of the screen chooses the frame.
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) {
+        const el = e.target as HTMLElement;
+        show(Number(el.dataset.i));
+        // An approved frame lights its own gate in the navigation; a pending one (B4, B5) never does.
+        if (!el.querySelector('.frames__meta.is-pending')) lightLamp(Number(el.dataset.i) + 1);
+      }
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    rows.forEach((r) => io.observe(r));
+  }
+</script>
+
+<style>
+  .frames { position: relative; overflow: clip; padding-block: var(--s-9); background: var(--color-paper); color: var(--color-ink); scroll-margin-top: 6.5rem; }
+  .frames__eyebrow { font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); margin: 0 0 var(--s-3); }
+  .frames__head h2 { font: 700 var(--t-h2)/1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 var(--s-4); max-width: 16ch; }
+  .frames__lead { color: var(--color-muted); margin: 0 0 var(--s-7); max-width: 52ch; }
+  .frames__layout { display: grid; gap: var(--s-7); align-items: start; }
+
+  /* The projector gate: one frame at a time, in a film rebate, lit from behind. */
+  /* Centred in the pinned column, so the scene is never half empty (visual review, 2026-11-14). */
+  .frames__gate { position: sticky; top: max(calc(var(--nav-h) + var(--s-5)), calc(50svh - 17vw)); }
+  .frames__gate-in { position: relative; aspect-ratio: 16 / 10; padding: 16px 12px; background-color: #0b0705; background-image: radial-gradient(circle, #e9ddcf 2px, transparent 2.4px), radial-gradient(circle, #e9ddcf 2px, transparent 2.4px); background-size: 16px 10px, 16px 10px; background-repeat: repeat-x; background-position: 0 3px, 0 calc(100% - 3px); border-radius: 4px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.85), 0 0 90px -20px rgba(242, 230, 218, 0.25); }
+  .frames__plate { position: absolute; inset: 16px 12px; margin: 0; opacity: 0; transition: opacity 420ms var(--ease-out); overflow: hidden; }
+  .frames__plate.is-on { opacity: 1; }
+  .frames__plate img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  /* The frame counter at its large size, tilted, in Familjen Grotesk 700 with tabular figures (the plan). */
+  .frames__counter { position: absolute; left: -14px; bottom: -22px; padding: 10px 16px 12px; transform: rotate(-4deg); background: rgba(11, 7, 5, 0.92); border: 1px solid var(--color-rule-strong); font: 700 clamp(1.4rem, 1rem + 1.2vw, 2.2rem)/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: var(--color-ink); box-shadow: 0 16px 30px -14px rgba(0, 0, 0, 0.9); }
+  .frames__counter span { margin-left: 10px; color: var(--color-amber); }
+  .frames__plate { overflow: visible; }
+  .frames__plate img { border-radius: 2px; }
+  :global(.frames__stamp) { position: absolute; right: 18px; bottom: 14px; width: clamp(110px, 22%, 170px); height: auto; color: var(--color-stamp); }
+  .frames__pending { position: absolute; right: 18px; bottom: 18px; padding: 8px 14px; border-radius: 3px; background: var(--color-amber); color: #1b1310; font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; transform: rotate(-4deg); }
+
+  /* The list: seven approvals, the current one marked. */
+  .frames__list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .frames__item { padding: var(--s-5) 0 var(--s-5) var(--s-5); border-left: 2px solid var(--color-rule); transition: border-color var(--dur-base), background var(--dur-base); }
+  .frames__item.is-on { border-left-color: var(--color-signal); background: linear-gradient(90deg, rgba(236, 106, 79, 0.08), transparent 60%); }
+  .frames__thumb { display: none; }
+  .frames__pick { all: unset; cursor: pointer; display: flex; align-items: baseline; gap: var(--s-3); }
+  .frames__pick:focus-visible { outline: 3px solid var(--color-signal); outline-offset: 4px; }
+  .frames__num { white-space: nowrap; font: 700 1.1rem/1 var(--font-display); color: var(--color-amber); font-variant-numeric: tabular-nums; }
+  .frames__title { font: 700 var(--t-h3)/1.15 var(--font-display); }
+  .frames__text { margin: var(--s-2) 0 var(--s-2); font-size: 1.0625rem; color: var(--color-ink); max-width: 46ch; }
+  .frames__meta { margin: 0; font: 700 var(--t-label)/1.3 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-stamp, #8fb59a); }
+  .frames__meta.is-pending { color: var(--color-amber); }
+  .frames__note { color: var(--color-muted); max-width: 52ch; margin: var(--s-6) 0 0; }
+
+  @media (min-width: 1024px) { .frames__layout { grid-template-columns: 7fr 5fr; column-gap: var(--s-8); } }
+  @media (max-width: 1023px) {
+    .frames__gate { display: none; }
+    .frames__thumb { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: var(--radius-sm); margin-bottom: var(--s-3); }
+    .frames__item { padding-left: var(--s-4); }
+  }
+  @media (prefers-reduced-motion: reduce) { .frames__plate { transition: none; } }
+</style>

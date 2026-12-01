@@ -1,0 +1,26 @@
+---
+// The frame-counter strip: the site's shared axis, a 2 px line with sprocket-hole ticks every 24 px
+// down the left edge of a section on every screen size (design-system visualLanguage "the track").
+// Put it first inside a .section (which is position: relative); it is absolutely positioned at the
+// section's left edge, --strip-w wide (12 px phone, 32 px tablet, 56 px desktop), and the content
+// margin already clears it. It draws once as the section scrolls in (CSS scroll timeline where the
+// browser has one, otherwise motion.js), and is a finished line without script or under reduced motion.
+// Decorative, so aria-hidden: say the phase or gate in text.
+// Props:
+//   steel    taupe instead of the section's text colour (the strip on carbon at reduced emphasis)
+//   end      finish in a 16 px square frame mark at the bottom; lit makes it stamp green
+//   lit      the end mark is passed
+//   count    a frame count riding on the strip in slate type, e.g. "P0" (decorative)
+//   draw     false to keep it still
+//   class    extra classes (a negative inset lets it cross the section edge)
+const { steel = false, end = false, lit = false, count, draw = true, class: extra = '' } = Astro.props;
+---
+<div
+  class:list={['frame-strip', steel && 'frame-strip--steel', extra]}
+  aria-hidden="true"
+  data-motion={draw ? 'track-draw' : undefined}
+  data-scrub-css={draw ? '' : undefined}
+>
+  {end && <span class="frame-strip__end" data-lit={lit ? 'true' : 'false'}></span>}
+  {count && <span class="frame-strip__count">{count}</span>}
+</div>

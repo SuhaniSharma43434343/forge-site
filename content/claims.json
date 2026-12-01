@@ -1,0 +1,200 @@
+{
+  "claims": [
+    {
+      "text": "Forge Harness is an AI website production harness that turns client briefs into verified Astro websites with human approval gates, anti-AI slop checks, TAYA growth content, and error memory",
+      "source": "brief"
+    },
+    {
+      "text": "16-phase website production pipeline (P0 to P15) with 7 human approval gates (B1 to B7)",
+      "source": "brief"
+    },
+    {
+      "text": "14 automated quality gates checking accessibility, SEO, speed, CSS states, and content parity",
+      "source": "brief"
+    },
+    {
+      "text": "Astro static starter capped at 150 KB JavaScript with 8 selectable approaches (APP-01 to APP-08)",
+      "source": "brief"
+    },
+    {
+      "text": "Built-in Anti-AI Slop checks, 6-step page hierarchy, and Remember My Error agent memory",
+      "source": "brief"
+    },
+    {
+      "text": "The primary call to action on every page is Join the waitlist, with an email-only field, sent through the form plugin",
+      "source": "brief"
+    },
+    {
+      "text": "Agents write the plan, copy, design and code; automated gates verify every claim; nothing important happens without the operator approving it",
+      "source": "getting-started"
+    },
+    {
+      "text": "AI agents research, design, write and build the site: forge run works phase after phase through research, design directions, copy and build",
+      "source": "getting-started"
+    },
+    {
+      "text": "Intake asks the client's questions in rounds and ends in a brief, plan and estimate",
+      "source": "getting-started"
+    },
+    {
+      "text": "The operator is the person running the commands and answering for the client",
+      "source": "getting-started"
+    },
+    {
+      "text": "Approvals: B1 the brief, plan and estimate; B2 the design direction; B3 the written copy, locked word for word; B4 paid assets and plugins that spend money, and model calls are not covered by B4; B5 integrations (forms endpoint, deploy tokens); B6 the preview; B7 production deploy",
+      "source": "getting-started"
+    },
+    {
+      "text": "Nobody but the operator can record approvals B1 to B7, and every one lands in the ledger; the ledger decides whether one was given",
+      "source": "getting-started"
+    },
+    {
+      "text": "Each project keeps an append-only ledger of everything that happened",
+      "source": "getting-started"
+    },
+    {
+      "text": "The site deploys to a Vercel preview, and to production only after the operator's final approval (B7)",
+      "source": "getting-started"
+    },
+    {
+      "text": "forge deploy <project> --production needs B7",
+      "source": "readme"
+    },
+    {
+      "text": "Facts need a source: the claims gate looks for specifics such as prices, times and years that have no source in content/claims.json; by default one unsourced claim fails it; it cannot catch every invented sentence, so the operator reads the copy at B3",
+      "source": "getting-started"
+    },
+    {
+      "text": "A builder saying 'fixed' closes nothing; only the QA Verifier's next review with fresh evidence does",
+      "source": "getting-started"
+    },
+    {
+      "text": "forge qa <project> --repair reviews the built site with every gate, hands the defects to the builder, re-tests what was fixed, and runs one full regression review before it says 'passed'",
+      "source": "getting-started"
+    },
+    {
+      "text": "reports/qa-report.md holds what was tested, every defect with evidence and how to reproduce it, and anything that could not be checked",
+      "source": "getting-started"
+    },
+    {
+      "text": "Secrets stay out: .env is never read by agents, a pre-commit scan guards every project repository, and the secrets gate scans the built site",
+      "source": "getting-started"
+    },
+    {
+      "text": "forge scan reports files holding something that looks like a credential, and any .env file",
+      "source": "readme"
+    },
+    {
+      "text": "forge design run --max-usd is checked only between tasks, so a run can go over it, and forge design qa and forge qa --repair take no limit; scripts/design-e2e.mjs enforces a hard limit, kept in a file",
+      "source": "getting-started"
+    },
+    {
+      "text": "forge resume <project> requeues tasks left hanging by an interruption and frees their locks; forge status <project> shows the phase, approvals, open tasks and blockers",
+      "source": "getting-started"
+    },
+    {
+      "text": "forge run <project> --advance works phase after phase, stopping only where one of the operator's approvals is due",
+      "source": "getting-started"
+    },
+    {
+      "text": "forge demo replays a finished sample project to a local preview, with no model or paid API",
+      "source": "readme"
+    },
+    {
+      "text": "forge doctor checks Node, npm, Git, Claude Code, the config, .env and the workspace",
+      "source": "readme"
+    },
+    {
+      "text": "Requirements: Node.js 22 or later, npm 10 or later, and Git 2.40 or later",
+      "source": "readme"
+    },
+    {
+      "text": "Claude Code, signed in, is needed for real-model runs; forge run starts one headless claude -p session per task, limited to read and edit tools, with a guard hook checking every write against the task's contract",
+      "source": "readme"
+    },
+    {
+      "text": "Cursor without Claude Code works in step mode with forge task: next, check, submit, abandon",
+      "source": "readme"
+    },
+    {
+      "text": "The approaches include APP-01 the starter website, APP-02 Cinematic Scroll, APP-03 Interactive 3D, APP-04 Spline, APP-05 Shader, APP-06 Game-Like, APP-07 composite and APP-08 Frame Animation",
+      "source": "readme"
+    },
+    {
+      "text": "Remember My Error: forge errors shows the rules agents learned from past mistakes",
+      "source": "readme"
+    },
+    {
+      "text": "Forge is a multi-agent harness: the agents directory holds the 8 agent roles",
+      "source": "readme"
+    },
+    {
+      "text": "The licence has not been chosen yet; it is still to come before a release",
+      "source": "readme"
+    },
+    {
+      "text": "Forge is a command-line tool that produces a static Astro site in a project folder, run with Claude Code or from Cursor in step mode",
+      "source": "readme"
+    },
+    {
+      "text": "Forge is not a hosted visual editor or drag-and-drop builder",
+      "source": "getting-started"
+    },
+    {
+      "text": "Real runs need a signed-in Claude Code, and B4 does not cover model calls",
+      "source": "readme"
+    },
+    {
+      "text": "Competing AI website builders sell speed ('Get online in 30 seconds', 'In minutes'); the gap they leave is verification and sign-off",
+      "source": "durable"
+    },
+    {
+      "text": "Forge keeps sample briefs, one per project type, and the sites on this page were built by Forge from sample briefs",
+      "source": "readme"
+    },
+    {
+      "text": "The operator-approved storyboard: one Cold Cafe Brew sample brief was built four times with four approaches, APP-01, APP-02, APP-03 and APP-04",
+      "source": "prompt"
+    },
+    {
+      "text": "The client material has no price, launch date, waitlist benefit, privacy notice, contact address, testimonials or user numbers, and names no client sites or measured results from real projects",
+      "source": "brief"
+    },
+    {
+      "text": "The 16 phases are P0 Created, P1 Intake, P2 Research, P3 Approach selection, P4 Creative directions, P5 UX and design system, P6 Content, P7 Assets and licensing, P8 Technical plan, P9 Build, P10 Integration tests, P11 Quality review, P12 Repair, P13 Preview report, P14 Production deploy, P15 Handoff",
+      "source": "forge-code"
+    },
+    {
+      "text": "A project cannot leave P1 without B1, P4 without B2, P6 without B3, P13 without B6 or P14 without B7; B4 and B5 are checked at the moment Forge would spend money or use a credential",
+      "source": "forge-code"
+    },
+    {
+      "text": "The repair loop runs at most 3 times unless the operator raises the cap for that run (forge qa --repair --max-loops N)",
+      "source": "forge-code"
+    },
+    {
+      "text": "Sample builds by approach: APP-01 Cold Cafe Brew and Harbor Home Renovations; APP-02 Cold Cafe Brew (cinematic) and Saltline Chocolate; APP-03 Cold Cafe Brew (showroom) and this website; APP-04 Cold Cafe Brew (Spline); APP-07 AeroCraft (built 2026-11-13); APP-05, APP-06 and APP-08 have no build",
+      "source": "forge-code"
+    },
+    {
+      "text": "forge new <project> creates workspace/<project>/ with its state file and ledger",
+      "source": "readme"
+    },
+    {
+      "text": "This website: research sources listed in research/sources.json; approach APP-03 with APP-02; design-system colours and Familjen Grotesk; licence register rows; board tasks build-foundation, build-page-home and build-page-features; build output Complete!; gate results forms 2, routes 2, interactions 16 states, secrets 133 files scanned with 0 findings",
+      "source": "forge-code"
+    },
+    {
+      "text": "Terminal output captured on 2026-11-14 from forge qa (reports/qa-log.md review 1), forge errors, forge design release and forge status for forge-site",
+      "source": "forge-code"
+    },
+    {
+      "text": "forge report <project> writes reports/final-report.md from the ledger",
+      "source": "readme"
+    },
+    {
+      "text": "The 14 gates and what each checks, from the header of each file in src/gates and src/qa/visual.mjs; performance budgets LCP 2.5 s, TBT 200 ms, score 90",
+      "source": "forge-code"
+    }
+  ]
+}

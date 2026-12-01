@@ -1,0 +1,60 @@
+{
+  "approach_modules": [],
+  "depends_on": [],
+  "evidence": [
+    "content/copy.json",
+    "content/claims.json",
+    "evidence/tasks/copy-fix-1/attempt-1-verify.log"
+  ],
+  "status": "done",
+  "idempotency_key": "forge-site:copy-fix-1:v1",
+  "budget": {
+    "minutes": 30,
+    "retries": 1
+  },
+  "id": "copy-fix-1",
+  "agent": "content-ux",
+  "inputs": [
+    "intake/brief.json",
+    "intake/material/**",
+    "research/positioning.json",
+    "research/crux.json",
+    "research/summary.md",
+    "design/reference/design-spec.schema.json",
+    "research/sources.json",
+    "design/direction.md",
+    "design/section-plan.json",
+    "design/reference/craft/**",
+    "errors/rules/content-ux.md"
+  ],
+  "owns_files": [
+    "content/copy.json",
+    "content/claims.json"
+  ],
+  "must_not_touch": [
+    "site/**",
+    "intake/**",
+    "research/**",
+    "design/**",
+    "content/pages/**"
+  ],
+  "acceptance": [
+    "Fix: content/copy.json: section home-reel has no copy",
+    "Keep what is already right in the file, and change only what these findings need",
+    "Write the real copy for every section in design/section-plan.json, in plan order, for Forge Harness: eyebrow, headline, subheadline, body paragraphs, items and call-to-action labels as the section needs. Also the brand story, voice, navigation and footer",
+    "Each brief page has its title, a description and its call to action: / \"Join the waitlist\", /features \"Join the waitlist\"",
+    "A headline says something, in this business's own voice; \"Our services\" fails. Write the way a good copywriter writes for this approach (see the direction). Use specifics from the brief and client material. Avoid stock phrases and do not open headlines the same way",
+    "A stock or licensed photo is never described as this client's own work: captions and alt text say what it shows, not which job it came from",
+    "Write each section for its funnel stage in design/section-plan.json, using the facts sorted in research/crux.json. A gap stays a gap: no invented proof, testimonials or figures",
+    "Where an audience in intake/brief.json names its action, the call to action that serves it uses that action in plain words",
+    "State only facts found in the brief, client material or research. Every number, year, time, price, duration, process step, guarantee or award goes in content/claims.json as {\"claims\": [{\"text\", \"source\"}]}, with a source id from research/sources.json — quote the source line as you write, not afterwards. If a section needs a fact you do not have (an ingredient, a method, an opening day), write around it rather than inventing it",
+    "Read design/reference/craft/awwwards.md. Headlines use the owner's own facts and say something only this business can say. Short sentences, plain English, no stock phrases",
+    "What is true here that no competitor can claim, from the owner: 16-phase website production pipeline (P0 to P15) with 7 human approval gates (B1 to B7); 14 automated quality gates checking accessibility, SEO, speed, CSS states, and content parity; Astro static starter capped at 150 KB JavaScript with 8 selectable approaches (APP-01 to APP-08); Built-in Anti-AI Slop checks, 6-step page hierarchy, and Remember My Error agent memory. Use them in the headlines and proof lines, and register each as a claim with the owner as its source",
+    "Write each section for its hierarchy step. Step 6 sections are deep decision FAQs: at least five real buyer questions from research/crux.json buyerQuestions (price, compatibility, edge cases), each answered in full in 25 words or more, then the call to action. An unanswered buyer question is not answered by guessing: leave it out and keep it as a gap",
+    "The file must match the \"siteCopy\" definition in design/reference/design-spec.schema.json",
+    "Read errors/rules/content-ux.md before you start: rules learned from this agent's past mistakes. Follow every one"
+  ],
+  "verify": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\sharm\\Downloads\\forge-harness\\src\\cli\\index.mjs\" check copy",
+  "attempts": 1,
+  "heartbeat_at": "2026-11-12T19:17:11.879Z"
+}

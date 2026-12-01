@@ -1,0 +1,125 @@
+---
+// Features hero (features-hero), archetype custom: a full-bleed dark frame. The poster 16 (steel, grain
+// on the glyphs, aria-hidden) is cropped by the right and bottom edges; the h1 sits on top of its left
+// shoulder; the frame-counter strip runs down the left edge and ends in the first of seven frame marks
+// (lit). Layers: back = projection ground, projector wash, grain; mid = poster 16 and the strip;
+// front = eyebrow, h1, lead, Join bar, frame-mark row. Props (src/copy.json): id, eyebrow, headline,
+// subheadline, cta { label, href }, note.
+import PosterNumber from '../../components/PosterNumber.astro';
+
+const { id = 'features-hero', eyebrow, headline = '', subheadline, cta, note } = Astro.props;
+const gates = [1, 2, 3, 4, 5, 6, 7];
+---
+<section
+  class="section section--enamel section--crop section--screen mesh-bg radial-light grain ft-hero"
+  id={id}
+  aria-labelledby={`${id}-title`}
+  data-archetype="custom"
+>
+  <!-- The hero strip is already inside its view timeline at scroll 0, so a scroll timeline would never move it:
+       it draws down on load (motion.js sets data-state="in"), and its ticks settle back as the hero scrolls away. -->
+  <div class="ft-hero__strip" data-asset="track-diagram">
+    <div class="frame-strip frame-strip--steel ft-hero__draw" aria-hidden="true" data-motion="track-draw">
+      <span class="frame-strip__end" data-lit="true"></span>
+    </div>
+  </div>
+
+  <div class="ft-hero__poster" data-asset="poster-sixteen" aria-hidden="true">
+    <PosterNumber value="16" />
+    <span class="poster ft-hero__grain">16</span>
+  </div>
+
+  <div class="wrap wrap--stage ft-hero__inner">
+    {eyebrow && <p class="label ft-hero__eyebrow">{eyebrow}</p>}
+    <h1 id={`${id}-title`} class="ft-hero__title" data-motion="reveal-lines"><span data-line>{headline}</span></h1>
+    {subheadline && <p class="lead ft-hero__lead">{subheadline}</p>}
+    {cta && <a class="btn btn--stage ft-hero__cta" href={cta.href} data-motion="button-press">{cta.label}</a>}
+
+    <svg class="ft-hero__tie" data-visual="strip-to-frame" viewBox="0 0 320 24" width="320" height="24" focusable="false" aria-hidden="true">
+      <path d="M0 12 H300" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 8" fill="none" />
+      <rect x="296" y="4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" />
+      <circle cx="304" cy="12" r="3" fill="var(--color-signal, #B8321A)" />
+    </svg>
+    <ol class="lamps lamps--md ft-hero__lamps" data-asset="gate-lamp-set" aria-label="Approval gates, B1 to B7">
+      {gates.map((n) => (
+        <li class="lamp" data-lit={n === 1 ? 'true' : 'false'}>
+          <span class="lamp__box" aria-hidden="true"></span>
+          <span class="lamp__code">B{n}</span>
+          <span class="sr-only lamp__state">{n === 1 ? 'passed' : 'pending'}</span>
+        </li>
+      ))}
+    </ol>
+    {note && <p class="sr-only">{note}</p>}
+  </div>
+</section>
+
+<style>
+  /* Buttons take the atmosphere's mid radius and sink 2 px on hover. */
+  :global(html body a.btn), :global(html body button.btn), :global(html body .button),
+  :global(html body header :is(a[href], button)), :global(html body main :is(a[href], button):not(.qa__q)) { border-radius: var(--radius-md) !important; }
+  :global(.btn[data-motion="button-press"]) { transition: translate var(--dur-fast) var(--ease-out); }
+  :global(.btn[data-motion="button-press"]:hover) { translate: 2px 2px; }
+  @media (prefers-reduced-motion: reduce) { :global(.btn[data-motion="button-press"]) { transition: none; } }
+
+  .ft-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    --light-x: 78%;
+    --light-y: 70%;
+    --light-size: 50%;
+    padding-bottom: calc(var(--s-10) + var(--s-6));
+  }
+  .ft-hero__strip { position: absolute; inset-block: 0; left: 0; width: var(--strip-w); z-index: 0; pointer-events: none; }
+  .ft-hero__draw { transform-origin: top center; }
+  /* On scroll the strip's own weight eases off as the hero leaves; a visible change, transform-free. */
+  @supports (animation-timeline: view()) {
+    html[data-motion="on"] .ft-hero__draw { animation: ft-hero-ease linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; }
+    @keyframes ft-hero-ease { to { opacity: 0.25; } }
+  }
+  .ft-hero__poster {
+    position: absolute;
+    z-index: 0;
+    right: calc(var(--t-poster) * -0.22);
+    bottom: calc(var(--t-poster) * 0.04);
+    display: grid;
+    font-size: var(--t-poster);
+    pointer-events: none;
+  }
+  .ft-hero__poster > * { grid-area: 1 / 1; }
+  /* Grain on the glyphs only: a second copy of the numeral filled with the noise tile. */
+  .ft-hero__grain {
+    color: transparent;
+    text-shadow: none;
+    background: var(--grain-ink) 0 0 / 150px 150px;
+    -webkit-background-clip: text;
+    background-clip: text;
+    opacity: 0.55;
+  }
+  .ft-hero__inner { position: relative; z-index: 1; padding-left: var(--s-5); }
+  .ft-hero__eyebrow { margin-bottom: var(--s-5); }
+  .ft-hero__title { margin: 0 0 var(--s-6); max-width: 100%; }
+  .ft-hero__lead { margin-bottom: var(--s-6); }
+  .ft-hero__cta { width: 100%; }
+  .ft-hero__lamps { margin-top: var(--s-3); }
+  .ft-hero__tie { display: block; margin-top: var(--s-6); max-width: 100%; height: auto; color: var(--color-muted, currentColor); opacity: 0.8; }
+
+  @media (min-width: 640px) {
+    .ft-hero { padding-bottom: var(--s-10); }
+    .ft-hero__inner { padding-left: var(--s-6); }
+    .ft-hero__title { max-width: 88%; }
+    .ft-hero__lead { max-width: 34rem; }
+    .ft-hero__cta { width: auto; min-width: 16rem; }
+  }
+  @media (min-width: 1024px) {
+    .ft-hero__inner { padding-left: 0; }
+    .ft-hero__title { max-width: 75%; }
+    .ft-hero__lead { max-width: 40rem; }
+    .ft-hero__poster { font-size: clamp(22rem, 40vw, 40rem); right: -0.12em; bottom: 0.12em; }
+    .ft-hero__poster :global(.poster) { font-size: inherit; }
+  }
+  @media (max-width: 639px) {
+    .ft-hero { padding-bottom: calc(var(--s-9) + var(--s-5)); }
+    .ft-hero__lamps { --lamp: 12px; --lamp-gap: 6px; }
+  }
+</style>

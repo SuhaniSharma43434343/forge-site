@@ -1,0 +1,150 @@
+---
+// "Watch a finished project run, with no AI spend": proof the client can honestly give. A terminal panel
+// on the dark projection ground (2 px ink border, hard 6 px offset block, grain) shows the command
+// `forge demo`, the phase labels P0 to P15 as they would stream past (labels only, no timings) and the
+// seven frame marks. The panel hangs 48 px into the dark section below (16 px on a phone); a rotated
+// "no AI spend" label stamps its top-left corner. The h2 sits above the panel. No testimonials, logos or
+// screenshots. On entry the labels stream in and the marks fill one by one; without script, or with
+// reduced motion, everything is already there. The marks here are this panel's own, not the page's gate count.
+// Props: id, eyebrow, headline, subheadline, body, items [command, label], cta, note.
+import FrameStrip from '../../components/FrameStrip.astro';
+
+const { id = 'home-demo-proof', eyebrow, headline, subheadline, body = [], items = [], cta, note } = Astro.props;
+const [command, spend] = items;
+const phases = Array.from({ length: 16 }, (_, i) => `P${i}`);
+const gates = [1, 2, 3, 4, 5, 6, 7];
+// `code` spans in the copy render as <code>; the text itself stays unbroken.
+const rich = (s) => String(s ?? '').split('`').map((t, i) => ({ t, code: i % 2 === 1 }));
+// "Secondary link: Skip to the plain version." -> the part after the colon is the link.
+const [notePre, ...noteRest] = String(note ?? '').split(': ');
+const noteLink = noteRest.join(': ');
+---
+<section class="section section--paper radial-light grain demo" id={id} aria-labelledby={`${id}-title`} data-archetype="terminal-hero">
+  <div class="demo__strip" data-asset="track-diagram" aria-hidden="true"><FrameStrip /></div>
+  <div class="wrap wrap--stage demo__wrap">
+    <header class="demo__head">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 id={`${id}-title`}>{headline}</h2>
+      {subheadline && <p class="lead">{rich(subheadline).map((x) => (x.code ? <code>{x.t}</code> : x.t))}</p>}
+    </header>
+
+    <div class="demo__grid">
+      <div class="demo__host">
+        {spend && <span class="label-stamp demo__stamp" style="--stamp-rot: -4deg" data-asset="stamp-mark" data-motion="stamp-drop">{spend.title}</span>}
+        <div class="panel panel--enamel panel--offset panel--flush terminal demo__panel" data-asset="terminal-readout" data-visual="terminal" data-demo-panel>
+          <div class="terminal__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="terminal__body">
+            {command && (
+              <p class="demo__cmd"><span aria-hidden="true">$ </span>{command.title}<span class="terminal__cursor" aria-hidden="true"></span></p>
+            )}
+            {command && <p class="demo__out">{command.text}</p>}
+            <ol class="demo__phases" aria-label="Phases P0 to P15">
+              {phases.map((label, i) => <li class:list={[i > 1 && i < 15 && 'demo__ph--extra']}>{label}</li>)}
+            </ol>
+            {spend && <p class="demo__out">{spend.text}</p>}
+            <div class="demo__marks" data-asset="gate-lamp-set" data-motion="lamp-light">
+              <ol class="lamps lamps--md" aria-label="Approval gates, B1 to B7">
+                {gates.map((n) => (
+                  <li class="lamp" data-lit="false">
+                    <span class="lamp__box" aria-hidden="true"></span>
+                    <span class="lamp__code">B{n}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <p class="demo__sources">
+              {items.map((item) => <span class="chip" data-asset="source-chip">{item.meta}</span>)}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="demo__side">
+        {body.map((line) => <p class="demo__body">{rich(line).map((x) => (x.code ? <code>{x.t}</code> : x.t))}</p>)}
+        {noteLink ? <p class="section-note demo__note">{notePre}: <a href="#home-is-and-is-not">{noteLink}</a></p> : note ? <p class="section-note demo__note">{note}</p> : null}
+        {cta && <a class="btn btn--block demo__cta" href={cta.href} data-motion="button-press">{cta.label}</a>}
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { onView } from '../../lib/frames.js';
+
+  const panel = document.querySelector('[data-demo-panel]');
+  const motionOn = document.documentElement.dataset.motion === 'on' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (panel && motionOn) {
+    const phases = [...panel.querySelectorAll('.demo__phases li')];
+    const marks = [...panel.querySelectorAll('.lamp')];
+    phases.forEach((li, i) => li.style.setProperty('--i', String(i)));
+    panel.dataset.stream = 'pending';
+    onView(panel, () => {
+      panel.dataset.stream = 'run';
+      // The frame marks fill one by one once the labels are streaming.
+      marks.forEach((mark, i) => setTimeout(() => (mark.dataset.lit = 'true'), 500 + i * 140));
+    }, { threshold: 0.4 });
+  } else if (panel) {
+    panel.querySelectorAll('.lamp').forEach((mark) => (mark.dataset.lit = 'true'));
+  }
+</script>
+
+<style>
+  .demo { z-index: 4; padding-block: var(--pad-dense) 0; background: var(--color-sunken); --light-x: 70%; --light-y: 55%; }
+  .terminal__cursor { animation: demo-blink 1.05s steps(1) infinite; margin-left: 0.4ch; }
+  @keyframes demo-blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .terminal__cursor { animation: none; } }
+  .demo__phases li { padding: 2px 8px; box-shadow: inset 0 0 0 1px var(--color-secondary); font-size: 0.9375rem; }
+  .demo__strip { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .demo__wrap { position: relative; z-index: 1; }
+  .demo__head { margin-bottom: var(--s-8); }
+  .demo__head h2 { max-width: 16ch; }
+  .demo__head .lead { color: var(--muted-now); margin-bottom: 0; max-width: 56ch; }
+
+  .demo__grid { display: grid; gap: var(--s-6); }
+  .demo__host { position: relative; margin-bottom: calc(var(--s-4) * -1); }
+  .demo__head h2, .demo__head .lead { position: relative; z-index: 1; }
+  .demo__stamp { position: absolute; z-index: 4; top: -20px; left: -12px; --stamp-rot: -4deg; }
+  .demo__panel { --off: 6px; --stamp-rot: 0deg; border-radius: var(--radius-md); }
+  /* The panel is not chamfered, so ::after carries its film grain. */
+  .demo__panel::after {
+    display: block; content: ""; position: absolute; inset: 0; width: auto; height: auto; z-index: 0;
+    background: var(--grain-paper) 0 0 / 180px 180px; border: 0; transform: none;
+    opacity: var(--grain-opacity); pointer-events: none;
+  }
+  .demo__panel > .terminal__body { position: relative; z-index: 1; }
+  .demo__cmd { margin: 0; font-size: 1.1rem; letter-spacing: 0.08em; text-transform: none; color: var(--color-paper); }
+  .demo__out { margin: 0 0 var(--s-3); max-width: none; color: var(--color-paper); opacity: 0.85; letter-spacing: 0.08em; text-transform: none; }
+  .demo__phases { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); margin: var(--s-3) 0 var(--s-4); padding: 0; list-style: none; color: var(--color-paper); }
+  .demo__phases li { opacity: 1; transition: opacity 120ms var(--ease-out); transition-delay: calc(var(--i, 0) * 45ms); }
+  [data-stream="pending"] .demo__phases li { opacity: 0; }
+  [data-stream="run"] .demo__phases li { opacity: 1; }
+  .demo__marks { margin: var(--s-4) 0; }
+  .demo__sources { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; }
+  .demo__side { display: grid; gap: var(--s-4); align-content: start; }
+  .demo__body { margin: 0; font-size: 1.0625rem; }
+  .demo__note { margin: 0; color: var(--muted-now); }
+  .demo__cta { text-align: center; padding-inline: var(--s-4); }
+
+  @media (max-width: 639px) {
+    .demo__ph--extra { display: none; }
+    .demo__marks { --lamp: 12px; }
+    .demo__marks :global(.lamps) { --lamp: 12px; --lamp-gap: 6px; }
+    .demo__panel .terminal__body { padding: var(--s-4); }
+    .demo__host { margin-bottom: calc(var(--s-4) * -1); }
+    .demo { padding-bottom: 0; }
+  }
+  @media (min-width: 640px) {
+    .demo__host { margin-bottom: calc(var(--s-6) * -1); }
+    .demo__stamp { left: -20px; top: -22px; }
+  }
+  @media (min-width: 1024px) {
+    .demo__head { max-width: 58%; margin-left: 16.667%; }
+    .demo__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .demo__host { grid-column: 2 / 11; margin-bottom: calc(var(--s-7) * -1); }
+    .demo__side { grid-column: 11 / 13; }
+    .demo__stamp { left: -32px; }
+  }
+  .btn { border-radius: var(--radius-md); }
+  .btn:hover, .btn:focus-visible { transform: translateY(-2px); filter: brightness(1.18) saturate(1.1); }
+  .btn:active { transform: translateY(1px); filter: none; }
+</style>

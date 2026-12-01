@@ -1,0 +1,103 @@
+---
+// Features, what the gates catch (features-what-gates-catch), archetype status-matrix: a raised manila
+// sheet that rises 48 px over the carbon section above and is offset 6 per cent past the grid on the
+// right. On it the h2 (with the track under its first line) and the showcase GateMatrix as four wide
+// status rows G1 to G4: light, code, the 'what goes wrong' title, and the 'what stops it' line beside it.
+// A band of light sweeps the board once on entry and each light turns from waiting to stopped in order
+// (the matrix script); the final state is in the HTML. The last row's hairline runs 48 px out of the
+// sheet into the next section. Sources sit beneath the board as chips.
+// Layers: back = sunken manila, grain; mid = the sheet and board; front = h2, codes, titles, lines, scan.
+// Props (src/copy.json): id, eyebrow, headline, items [{ title, text, meta }].
+import GateMatrix from '../../components/showcase/GateMatrix.astro';
+import Lamps from '../../components/Lamps.astro';
+import Track from '../../components/Track.astro';
+
+const { id = 'features-what-gates-catch', eyebrow, headline = '', items = [] } = Astro.props;
+// Each item is one check: the title is the label, "what stops it" is the detail. Every one is stopped.
+const checks = items.map((item, i) => ({ id: `g${i + 1}`, label: item.title, status: 'pass', detail: item.text.replace(/`/g, '') }));
+---
+<section class="section section--alt grain ft-wg" id={id} aria-labelledby={`${id}-title`} data-archetype="status-matrix">
+  <div class="ft-wg__sheet">
+    <div class="ft-wg__head">
+      {eyebrow && <p class="label">{eyebrow}</p>}
+      <div class="ft-wg__title">
+        <h2 id={`${id}-title`}>{headline}</h2>
+        <div class="ft-wg__track" data-asset="track-diagram"><Track steel /></div>
+      </div>
+      <div class="ft-wg__lamps" data-asset="gate-lamp-set" data-motion="lamp-light"><Lamps size="sm" codes={false} /></div>
+    </div>
+
+    <div class="ft-wg__board" data-asset="gate-lamp-set">
+      <GateMatrix checks={checks} label="What each gate stops" />
+    </div>
+
+    <ul class="ft-wg__sources">
+      {items.map((item) => <li><span class="chip" data-asset="source-chip">{item.meta}</span></li>)}
+    </ul>
+    <span class="ft-wg__break" aria-hidden="true"></span>
+  </div>
+</section>
+
+<style>
+  .ft-wg { overflow-x: clip; z-index: 2;padding-top: 0; padding-bottom: var(--pad-dense); }
+  .ft-wg__sheet {
+    position: relative;
+    width: min(100% - 2 * var(--margin), var(--stage-max));
+    margin: calc(var(--s-7) * -1) auto 0;
+    padding: var(--s-6) var(--s-5) var(--s-6);
+    background: var(--surface-1);
+    border-radius: var(--radius-lg);
+    box-shadow: inset 0 0 0 1px var(--border-subtle), inset 0 1px 0 rgba(255, 255, 255, 0.7), var(--elevation-3);
+  }
+  .ft-wg__head { margin-bottom: var(--s-6); }
+  .ft-wg__title { position: relative; margin-top: var(--s-3); }
+  .ft-wg__title h2 { position: relative; z-index: 1; margin: 0; max-width: 20ch; }
+  .ft-wg__track { position: absolute; z-index: 0; left: 0; right: 0; top: calc(var(--t-h2) * 0.82); color: var(--color-secondary); pointer-events: none; }
+  .ft-wg__lamps { margin-top: var(--s-5); }
+
+  /* The matrix is the board: wide ruled rows instead of a grid of small chips. */
+  .ft-wg__board :global(.gates) { padding: 0; border: 0; box-shadow: none; background: transparent; overflow: visible; }
+  .ft-wg__board :global(.gates__head) { margin-bottom: var(--s-3); }
+  .ft-wg__board :global(.gates__grid) { grid-template-columns: minmax(0, 1fr); gap: 0; counter-reset: g; border-top: 1px solid var(--color-rule); }
+  .ft-wg__board :global(.gate) {
+    counter-increment: g;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'light label' 'light state' 'detail detail';
+    padding: var(--s-5) 0;
+    border: 0; border-bottom: 1px solid var(--color-rule); border-radius: 0; background: transparent;
+    column-gap: var(--s-4); row-gap: var(--s-2);
+  }
+  .ft-wg__board :global(.gate:hover) { box-shadow: none; background: var(--surface-2); }
+  .ft-wg__board :global(.gate__light) { width: 1.25rem; height: 1.25rem; align-self: start; margin-top: 0.3em; }
+  .ft-wg__board :global(.gate__label) { font: 700 var(--t-h3)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0; }
+  .ft-wg__board :global(.gate__label)::before { content: "G" counter(g); display: block; margin-bottom: var(--s-2); font: 700 var(--t-label)/1.2 var(--font-display); letter-spacing: 0.14em; color: var(--color-muted); }
+  /* The state word reads 'stopped' for this board, not the matrix's default 'passed'. */
+  .ft-wg__board :global(.gate__state) { font-size: 0; }
+  .ft-wg__board :global(.gate__state)::before { content: "Stopped"; font-size: var(--t-label); color: var(--c); }
+  .ft-wg__board :global(.gate__detail) { margin-top: var(--s-2); font-size: var(--t-body); line-height: 1.5; color: var(--color-ink); max-width: 62ch; }
+
+  .ft-wg__sources { display: flex; flex-wrap: wrap; gap: var(--s-3); margin: var(--s-5) 0 0; padding: 0; list-style: none; }
+  .ft-wg__break { position: absolute; z-index: 3; left: var(--s-5); bottom: calc(var(--s-7) * -1); width: 4px; height: calc(var(--s-7) + var(--s-5)); background: var(--color-secondary); pointer-events: none; }
+
+  @media (min-width: 640px) {
+    .ft-wg__sheet { padding: var(--s-7) var(--s-7) var(--s-6); }
+  }
+  @media (min-width: 1024px) {
+    .ft-wg { padding-bottom: var(--pad-dense); }
+    /* Offset 6 per cent past the grid on the right. */
+    .ft-wg__sheet { width: auto; margin-left: var(--margin); margin-right: calc(var(--margin) - 6vw); padding: var(--s-8) var(--s-8) var(--s-7); }
+    .ft-wg__title h2 { max-width: 66%; }
+    .ft-wg__board :global(.gate) {
+      grid-template-columns: 2.25rem minmax(0, 5fr) minmax(0, 6fr);
+      grid-template-areas: 'light label detail' 'light state detail';
+      column-gap: var(--gutter);
+      align-items: start;
+    }
+    .ft-wg__board :global(.gate__detail) { margin-top: 0; padding-left: var(--s-4); border-left: 2px solid var(--color-secondary); }
+  }
+  @media (max-width: 639px) {
+    .ft-wg__sheet { margin-top: calc(var(--s-5) * -1); }
+    .ft-wg__track { display: none; }
+    .ft-wg__board :global(.gate__label) { font-size: var(--t-lead); }
+  }
+</style>

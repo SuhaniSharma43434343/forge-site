@@ -1,0 +1,237 @@
+{
+  "project": "forge-site",
+  "schemaVersion": "0.1.0",
+  "status": "chosen",
+  "directions": [
+    {
+      "id": "dir-darkroom",
+      "name": "Darkroom, grid",
+      "rationale": "A photographic darkroom: warm black, the red safelight, amber developer trays. Familjen Grotesk with Instrument Sans for a clear, trustworthy tone; a grid layout built around \"Build a waitlist before launch day\".",
+      "typography": {
+        "display": {
+          "family": "Familjen Grotesk",
+          "category": "sans",
+          "source": "fontsource",
+          "licence": "OFL-1.1",
+          "weights": [
+            400,
+            700
+          ]
+        },
+        "body": {
+          "family": "Instrument Sans",
+          "category": "sans",
+          "source": "fontsource",
+          "licence": "OFL-1.1",
+          "weights": [
+            400,
+            700
+          ]
+        },
+        "scaleRatio": 1.2
+      },
+      "colour": {
+        "mode": "dark",
+        "tokens": {
+          "bg": "#160F0D",
+          "fg": "#F2E6DA",
+          "primary": "#EC6A4F",
+          "accent": "#D9A441",
+          "muted": "#B3A496"
+        },
+        "contrast": [
+          {
+            "fg": "fg",
+            "bg": "bg",
+            "ratio": 15.44,
+            "use": "body"
+          },
+          {
+            "fg": "muted",
+            "bg": "bg",
+            "ratio": 7.82,
+            "use": "body"
+          },
+          {
+            "fg": "fg",
+            "bg": "surface",
+            "ratio": 14.26,
+            "use": "body"
+          },
+          {
+            "fg": "primary",
+            "bg": "bg",
+            "ratio": 6.08,
+            "use": "ui"
+          }
+        ]
+      },
+      "motionIntensity": 1,
+      "layout": "grid",
+      "approaches": [
+        "APP-01",
+        "APP-02",
+        "APP-06"
+      ],
+      "renders": {
+        "desktop": "design/renders/dir-darkroom-desktop.png",
+        "mobile": "design/renders/dir-darkroom-mobile.png"
+      }
+    },
+    {
+      "id": "dir-coastal",
+      "name": "Coastal, split",
+      "rationale": "Archivo with Lora for a clear, trustworthy tone; a split layout built around \"Build a waitlist before launch day\".",
+      "typography": {
+        "display": {
+          "family": "Archivo",
+          "category": "sans",
+          "source": "fontsource",
+          "licence": "OFL-1.1",
+          "weights": [
+            400,
+            800
+          ]
+        },
+        "body": {
+          "family": "Lora",
+          "category": "serif",
+          "source": "fontsource",
+          "licence": "OFL-1.1",
+          "weights": [
+            400,
+            700
+          ]
+        },
+        "scaleRatio": 1.333
+      },
+      "colour": {
+        "mode": "light",
+        "tokens": {
+          "bg": "#F4F8FB",
+          "fg": "#0F1C26",
+          "primary": "#0B5C8A",
+          "accent": "#B03A48",
+          "muted": "#4E5D69"
+        },
+        "contrast": [
+          {
+            "fg": "fg",
+            "bg": "bg",
+            "ratio": 16.19,
+            "use": "body"
+          },
+          {
+            "fg": "muted",
+            "bg": "bg",
+            "ratio": 6.36,
+            "use": "body"
+          },
+          {
+            "fg": "fg",
+            "bg": "surface",
+            "ratio": 14.95,
+            "use": "body"
+          },
+          {
+            "fg": "primary",
+            "bg": "bg",
+            "ratio": 6.75,
+            "use": "ui"
+          }
+        ]
+      },
+      "motionIntensity": 1,
+      "layout": "split",
+      "approaches": [
+        "APP-01",
+        "APP-02",
+        "APP-06"
+      ],
+      "renders": {
+        "desktop": "design/renders/dir-coastal-desktop.png",
+        "mobile": "design/renders/dir-coastal-mobile.png"
+      }
+    },
+    {
+      "id": "dir-forest",
+      "name": "Forest, immersive",
+      "rationale": "IBM Plex Sans with Lora for a clear, trustworthy tone; a immersive layout built around \"Build a waitlist before launch day\".",
+      "typography": {
+        "display": {
+          "family": "IBM Plex Sans",
+          "category": "sans",
+          "source": "fontsource",
+          "licence": "OFL-1.1",
+          "weights": [
+            400,
+            700
+          ]
+        },
+        "body": {
+          "family": "Lora",
+          "category": "serif",
+          "source": "fontsource",
+          "licence": "OFL-1.1",
+          "weights": [
+            400,
+            700
+          ]
+        },
+        "scaleRatio": 1.333
+      },
+      "colour": {
+        "mode": "light",
+        "tokens": {
+          "bg": "#F5F8F4",
+          "fg": "#14201A",
+          "primary": "#1E5B3C",
+          "accent": "#A04A1C",
+          "muted": "#56635B"
+        },
+        "contrast": [
+          {
+            "fg": "fg",
+            "bg": "bg",
+            "ratio": 15.68,
+            "use": "body"
+          },
+          {
+            "fg": "muted",
+            "bg": "bg",
+            "ratio": 5.89,
+            "use": "body"
+          },
+          {
+            "fg": "fg",
+            "bg": "surface",
+            "ratio": 14.48,
+            "use": "body"
+          },
+          {
+            "fg": "primary",
+            "bg": "bg",
+            "ratio": 7.5,
+            "use": "ui"
+          }
+        ]
+      },
+      "motionIntensity": 0,
+      "layout": "immersive",
+      "approaches": [
+        "APP-01",
+        "APP-02",
+        "APP-06"
+      ],
+      "renders": {
+        "desktop": "design/renders/dir-forest-desktop.png",
+        "mobile": "design/renders/dir-forest-mobile.png"
+      }
+    }
+  ],
+  "chosen": "dir-darkroom",
+  "approval": {
+    "code": "B2",
+    "ledgerSeq": 845
+  }
+}

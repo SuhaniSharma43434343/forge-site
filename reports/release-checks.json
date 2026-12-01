@@ -1,0 +1,200 @@
+{
+  "project": "forge-site",
+  "ranAt": "2026-11-16T07:57:49.988Z",
+  "releasable": false,
+  "summary": {
+    "passed": [
+      "content-parity",
+      "claims",
+      "licences",
+      "secrets",
+      "dependencies",
+      "routes",
+      "accessibility",
+      "forms",
+      "interactions",
+      "responsive",
+      "performance",
+      "design-fidelity"
+    ],
+    "failed": [
+      "visual-review"
+    ],
+    "blocked": [
+      "seo"
+    ],
+    "not-applicable": []
+  },
+  "rows": [
+    {
+      "gate": "content-parity",
+      "outcome": "passed",
+      "findings": [],
+      "metrics": {
+        "blocks": 347,
+        "matched": 347,
+        "parity": 1
+      },
+      "evidence": "evidence/gates/content-parity.json"
+    },
+    {
+      "gate": "claims",
+      "outcome": "passed",
+      "findings": [],
+      "metrics": {
+        "claimsChecked": 0,
+        "unsourced": 0,
+        "registered": 49
+      },
+      "evidence": "evidence/gates/claims.json"
+    },
+    {
+      "gate": "licences",
+      "outcome": "passed",
+      "findings": [],
+      "metrics": {
+        "assets": 56,
+        "cleared": 56
+      },
+      "evidence": "evidence/gates/licences.json"
+    },
+    {
+      "gate": "secrets",
+      "outcome": "passed",
+      "findings": [],
+      "metrics": {
+        "filesScanned": 148
+      },
+      "evidence": "evidence/gates/secrets.json"
+    },
+    {
+      "gate": "seo",
+      "outcome": "blocked",
+      "reason": "The operator has not given a site URL, so canonical URLs cannot be set",
+      "findings": [
+        "canonical-missing [site/dist/index.html]: / has no canonical URL (set site.url in src/site.json)",
+        "canonical-missing [site/dist/features/index.html]: /features has no canonical URL (set site.url in src/site.json)",
+        "canonical-missing [site/dist/questions/index.html]: /questions has no canonical URL (set site.url in src/site.json)"
+      ],
+      "metrics": {
+        "pages": 3
+      },
+      "evidence": "evidence/gates/seo.json"
+    },
+    {
+      "gate": "dependencies",
+      "outcome": "passed",
+      "findings": [],
+      "metrics": {
+        "packages": 264
+      },
+      "evidence": "evidence/gates/dependencies.json"
+    },
+    {
+      "gate": "routes",
+      "outcome": "passed",
+      "findings": [],
+      "metrics": {
+        "routes": 3,
+        "links": 5,
+        "linksChecked": 0,
+        "consoleErrors": 0
+      },
+      "evidence": "evidence/gates/routes.json"
+    },
+    {
+      "gate": "accessibility",
+      "outcome": "passed",
+      "findings": [],
+      "metrics": {
+        "pages": 3,
+        "passes": 4,
+        "violations": 0
+      },
+      "evidence": "evidence/gates/accessibility.json"
+    },
+    {
+      "gate": "forms",
+      "outcome": "passed",
+      "findings": [],
+      "metrics": {
+        "forms": 2
+      },
+      "evidence": "evidence/gates/forms.json"
+    },
+    {
+      "gate": "interactions",
+      "outcome": "passed",
+      "findings": [],
+      "metrics": {
+        "toggles": 7,
+        "details": 11,
+        "tabs": 2,
+        "dialogs": 0,
+        "carousels": 0,
+        "navChecks": 3,
+        "states": 20
+      },
+      "evidence": "evidence/gates/interactions.json"
+    },
+    {
+      "gate": "responsive",
+      "outcome": "passed",
+      "findings": [],
+      "metrics": {
+        "pages": 3,
+        "widths": 6
+      },
+      "evidence": "evidence/gates/responsive.json"
+    },
+    {
+      "gate": "performance",
+      "outcome": "passed",
+      "findings": [],
+      "metrics": {
+        "jsBytes": 12509,
+        "pages": 3,
+        "/ score": 0.97,
+        "/ lcp": 2481.754,
+        "/ cls": 0,
+        "/ tbt": 0,
+        "/ fcp": 1658.748,
+        "/features score": 0.97,
+        "/features lcp": 2482.594,
+        "/features cls": 0,
+        "/features tbt": 0,
+        "/features fcp": 1284.492,
+        "/questions score": 0.99,
+        "/questions lcp": 1878.226,
+        "/questions cls": 0,
+        "/questions tbt": 0,
+        "/questions fcp": 1129.839
+      },
+      "evidence": "evidence/gates/performance.json"
+    },
+    {
+      "gate": "design-fidelity",
+      "outcome": "passed",
+      "findings": [],
+      "metrics": {
+        "sections": 20,
+        "cardShare": 0.05,
+        "visualShare": 1,
+        "signal_pinned": false,
+        "signal_webgl": true,
+        "signal_canvas": true,
+        "signal_game": false
+      },
+      "evidence": "evidence/gates/design-fidelity.json"
+    },
+    {
+      "gate": "visual-review",
+      "outcome": "failed",
+      "findings": [
+        "stale-visual-review: The visual review is of build ae70d488967d7f7f, but the site is now 6bfc77171f209e2f"
+      ],
+      "metrics": {},
+      "evidence": "evidence/gates/visual-review.json"
+    }
+  ]
+}

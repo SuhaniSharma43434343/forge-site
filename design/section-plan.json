@@ -1,0 +1,877 @@
+{
+  "chrome": {
+    "navigation": {
+      "archetype": "floating-glass-pill",
+      "composition": "A slim floating bar centred 16 px below the top edge, 64 px tall, no wider than 1100 px, radius 999 px, a raised warm-black surface (#1f1815 at 72 percent) with a 14 px blur, a 1 px border at 12 percent of the text colour and a bright 1 px top edge. It is the one glass surface in the page chrome, and the footage, the photographs and the lit screens flow beneath it as the page moves. Left to right: the FORGE wordmark in Familjen Grotesk 700 capitals with tight tracking, 28 px tall, with a small safelight-red (#EC6A4F) filled square before it like a lit lamp (the same lamp as the desk in scene 1), aligned to the first grid column and the left edge of the first headline; Home, Features and Questions as plain tabs with 48 px hit areas and a 2 px red underline on the current page; a row of seven 10 px round gate lights (B1 to B7), amber (#D9A441) while pending and fixer green (#8FB59A) once passed, each with an accessible name such as 'Gate B3, passed' and a tick inside the green ones so status is never colour alone; and at the right the red Join the waitlist button, 8 px radius, warm-black text. While scenes 1 to 5 of Home are pinned, a small outlined 'Skip the reel' link sits beside the gate lights.",
+      "mobile": "A 56 px pill on 16 px side margins: the 24 px wordmark with its lamp square, the seven gate lights at 8 px, the red Join the waitlist button and a Menu button of at least 44 px that replaces the Home, Features and Questions tabs. Menu opens a full-width dark panel (#1f1815, no texture) with 56 px tap rows, Join first in red, then Home, Features and Questions. Focus is trapped while it is open; it closes on Escape, on a second tap of Menu or on choosing a link, and focus returns to Menu. The Skip the reel link is not shown on a phone, because the pins are off there.",
+      "behaviour": "On scroll: fixed and never hidden. After 80 px it condenses to the wordmark, the gate lights and the Join button, dropping the Home, Features and Questions tabs on desktop, in a short width and opacity ease-out (instant under reduced motion). The gate lights tick from amber to green as the stamps land in the seven-frame scene of Home, reverse when the visitor scrolls back, and stay green on Features once passed. On open (phone): the panel slides down with an ease-out. On hover: tabs draw the red underline, and the Join button leans up to 4 px toward the pointer while a conic light runs once along its border; nothing depends on hover. Focus draws a 3 px #F2E6DA outline with a 3 px gap on every tab, light and button. A skip link to the waitlist is the first tab stop. Between pages the View Transitions API carries the bar so it never blinks. Gate lights: each turns from amber to green only when its own stamp lands (or, on a phone, when its approved frame is read); B4 and B5 stay amber and pending, because on this site they wait for paid assets and integrations. The state carries across pages for the visit."
+    },
+    "footer": {
+      "archetype": "custom",
+      "composition": "The footer is the end credits of the film, on the same warm-black ground, so the page ends as one dark canvas. After the stamp lands in the last scene, credit lines roll up in print-white type over black. In the lower-right corner a real clip of the film reel winding (video/reel-winding-4292567.mp4, muted, graded in the darkroom red and black) is cropped by the viewport edge and plays only while in view, with its poster as the still. At the top of the credits sit the FORGE wordmark with its red lamp square at the navigation's scale and aligned to the first column, and the lamp square overlaps the credits' 1 px top hairline by 4 px so the line seems to hang from it. Below, real facts only, set as credit lines in muted #B3A496 with the labels in tracked capitals: the Astro static starter, 16 phases (P0 to P15), 7 approvals (B1 to B7), 14 quality gates, a multi-agent harness; then the links Home, Features and Join the waitlist (the last an underlined red text link); then one 13 px line for the contact and legal text exactly as content/copy.json gives it (no contact address yet and the waitlist form is the way in; the licence has not been chosen yet; the privacy notice and data controller for waitlist emails to come); then one 13 px media-credit line for the footage, and photographs as assets/evidence/media.md records them (Pexels, free for commercial use, credited anyway). The very last credit is the FORGE wordmark set large and cropped by the bottom edge of the viewport, drawn here once and nowhere else. No system-status claim, no social icons, no invented legal text.",
+      "mobile": "The credits do not scroll: they are a static stacked list on 16 px margins. Wordmark with its lamp square, the facts as short lines, the three links as 48 px tap rows, the contact and legal line, the media-credit line, and the large wordmark cropped by the bottom edge. The reel clip is its poster photograph, still.",
+      "behaviour": "On scroll into view, the credits roll up once and stop, with the reel clip playing; scrolling back reverses nothing. Under reduced motion and on a phone the credits are static and the reel is its poster. Link hover brightens the text to #F2E6DA with a 1 px underline; focus shows the 3 px outline with a 3 px gap. No sound, no autoplay with audio."
+    }
+  },
+  "pages": [
+    {
+      "slug": "/",
+      "flow": "primary",
+      "sections": [
+        {
+          "id": "home-stage",
+          "purpose": "Scene 1, The creator, the awareness hook for a visitor arriving on a phone from Google or Instagram. Proof before explanation: real footage of a person seen from behind at a desk under a red lamp, facing a wide monitor that shows a wall of real sites Forge built, with the headline over the dark lower left and the Join the waitlist button in the thumb zone. It is step 1 (what Forge is), shown by evidence rather than a claim. The wall is only Forge's own builds from sample briefs, and the note under the buttons says so in the copy's words: 'Built by Forge from sample briefs. None is a client site.' The note states no count of builds. No client site, no results, no quotes: the ourWork bucket has no client work, so the wall is planned around that gap.",
+          "pattern": "object-stage",
+          "composition": "Real desk footage, a person seen from behind, darkened on the left. On the left, the eyebrow, the headline at display size over four short lines, the lead, the red Join button and See the 7 gates. On the right, a bank of six real build screenshots in two rows of three (the Three.js stage, a CSS wall where WebGL does not run), angled toward the viewer and bleeding off the right edge. Below 1024 px the wall sits above the copy. Operator decision, 2026-11-16: this side-by-side opening is kept (\"keep it like this, it looked better\"), and there is no glow, grain or dot texture anywhere (\"remove all the ai slops\").",
+          "hierarchy": "1 the headline; 2 the bank of real builds; 3 the red Join the waitlist button; 4 the person at the desk; 5 the lead and the sample-brief caption.",
+          "background": "The footage itself, graded to warm black #160F0D with a safelight-red radial wash from the lower left at the lamp (circle at 14 percent 78 percent, 25 to 40 percent strength, fading into the ground by 60 percent), fine grain at 4 to 8 percent and a vignette. Never a flat black.",
+          "typography": "Familjen Grotesk 700 for the headline, tight tracking (about -0.03em), line height 0.98, tabular numerals; Instrument Sans 400 for the lead at 18 to 20 px; Instrument Sans 700 in tracked capitals at 13 px for the caption and the scroll cue; button labels in Familjen Grotesk 700.",
+          "assets": [
+            "gate-lamp-set",
+            "compare-slate",
+            "source-chip"
+          ],
+          "motion": [
+            "lamp-light",
+            "button-press"
+          ],
+          "responsive": {
+            "desktop": "1024 px and up: copy in the left column, the bank of builds on the right, clear of the copy at every window shape.",
+            "tablet": "640 to 1023 px: the wall across the top, the copy below it.",
+            "mobile": "Under 640 px, the first 360 px screen holds the headline at about 48 px, the cropped wall above it, a full-width 52 px Join the waitlist button in the thumb zone and the sample-brief note. The plate is the poster still as an AVIF under 120 KB with the headline in HTML over it; the footage starts only when the first screen has painted and the device allows it. No pin, no Three.js."
+          },
+          "transition": {
+            "toNext": "A dolly, not a cut: the camera pushes forward, the person and desk fall out of the bottom of the frame and the monitor grows toward 70 percent of the view, so scene 1 becomes scene 2 on the same stage.",
+            "device": "On a phone the same push is a CSS scale and translate on the poster, with the desk sliding off the bottom."
+          },
+          "funnel": "awareness",
+          "contentBucket": "about",
+          "hierarchyStep": 1,
+          "media": "video",
+          "visual": {
+            "archetype": "custom",
+            "focalPoint": "The headline on the left beside the bank of real builds on the right.",
+            "layers": {
+              "back": "The real desk footage with its red lamp, graded warm black, with the lamp's radial wash from the lower left, grain and vignette.",
+              "mid": "The person and monitor of the footage (or, on desktop, a Three.js plane textured with that footage) with the wall of six real build screenshots over the screen, bleeding past both edges.",
+              "front": "The headline overlapping the person's shadow, the Join the waitlist button, See the 7 gates, the sample-brief caption, the scroll cue and the floating navigation pill."
+            },
+            "imageTreatment": "Real footage in the darkroom grade: warm black, red safelight, 4 to 6 percent grain and a vignette, done with CSS filters and overlays and no new imagery. The six builds are real screenshots and are never recoloured, because they are evidence. The wall carries one plain note that these were built from sample briefs and none is a client site.",
+            "interaction": "Scroll dollies the camera forward and narrows the lens. The pointer pans the textured Three.js planes by about 2 degrees on desktop. Hover and tap on a tile do nothing the page depends on. The button leans toward the pointer.",
+            "transitionIn": "Black, then the lamp flickers on and the poster and the HTML headline are already there. Nothing in the first screen waits for a script or for the video to load.",
+            "mobileComposition": "The wall of six builds at the top, then the eyebrow, headline, lead and buttons below it."
+          }
+        },
+        {
+          "id": "home-what-forge-is",
+          "purpose": "Scene 2, What Forge is. One clear answer in three lines that arrive as light in the air in front of the screen, ending on the seven stamps B1 to B7 and one plain line on what Forge is not: not a one-click, no-approval generator. Step 1 continued: what it is and is not, taken from the boundaries in research/positioning.json. The ourWork gap stays unfilled: the screen still shows only the real sample-brief builds.",
+          "pattern": "statement",
+          "composition": "A real input and a real output. Left: the three lines. Right: a real Forge brief (the Cold Cafe Brew sample brief, quoted from its intake/brief.json) laid over a browser frame of the real site Forge built from it. Below, the seven approvals as one straight ledger: code, name and a fixer-green mark on a single rule. Rewritten 2026-11-14 to match the operator-directed redesign.",
+          "hierarchy": "1 the three lines; 2 the real brief laid over the real site built from it; 3 the ledger of seven approvals; 4 the not-a-one-click-generator line.",
+          "background": "The same warm black with the monitor's glow as the main light, the lamp's red wash gone to the edge, grain at 4 to 8 percent and a vignette. The screen is the light source for the type.",
+          "typography": "The three lines in Familjen Grotesk 700 at the heading 2 size, print white; the brief in Instrument Sans on print white; the ledger codes in Familjen Grotesk 700 with tabular figures, the names in Instrument Sans 700, the marks in fixer green.",
+          "assets": [
+            "compare-slate",
+            "source-chip",
+            "gate-lamp-set"
+          ],
+          "motion": [
+            "track-draw",
+            "stamp-drop"
+          ],
+          "responsive": {
+            "desktop": "1024 px and up: three lines reveal one after another from a light mask as the camera holds on the screen. The stamps drop in last. The monitor stays a live Three.js plane textured with the real build screenshots on desktop-class devices.",
+            "tablet": "640 to 1023 px: the screen of real builds at 70 percent with the three lines over it at 56 to 72 px, the stamps in one row below.",
+            "mobile": "Under 640 px: the three lines, then the brief card over the browser frame of the site, then the seven approvals as a ruled list."
+          },
+          "transition": {
+            "toNext": "The screen's edges leave the frame and the monitor's glow grows to fill it, a tone change from the warm room to the screen's own light.",
+            "device": "On a phone it is a short crossfade as the screenshot wall scales up to the full width."
+          },
+          "funnel": "awareness",
+          "contentBucket": "about",
+          "hierarchyStep": 1,
+          "media": "photo",
+          "visual": {
+            "archetype": "browser-frame-showcase",
+            "focalPoint": "The brief over the site built from it.",
+            "layers": {
+              "back": "Dark room, the screen's glow as the only light, grain and vignette.",
+              "mid": "The wide monitor at about 70 percent of the frame holding the real build screenshots in a browser frame, dimmed behind the type and cropped on three sides.",
+              "front": "The three lines, the brief card, the ledger of seven approvals and the navigation pill."
+            },
+            "imageTreatment": "A real screenshot of a Forge build in a browser frame.",
+            "interaction": "Scrolling reveals the lines one by one and scrolling back reverses them. The stamps are visible without hover. The pointer does not move body text.",
+            "transitionIn": "The dolly carries the monitor up from scene 1; each line is revealed left to right from a light mask.",
+            "mobileComposition": "Stacked: the three lines, the brief over the site, then the ledger of seven approvals as a list."
+          }
+        },
+        {
+          "id": "home-into-the-screen",
+          "purpose": "Scene 3, Into the screen. Signature moment of the Home page: the camera passes through the screen into real projector footage. It is the only fast move in the film. Step 2: the operator wants to see how a site is actually made, so the page goes inside the monitor and lands in a dark room with a running projector mechanism. A passage with no new claim: it carries only the small headline 'How a site is made', the note that the scene carries no claims and the 'Skip the reel' link, so nothing here needs a source.",
+          "pattern": "full-bleed",
+          "composition": "One fast move with a real screenshot, never drawn stripes: the Cold Cafe cinematic build fills the frame edge to edge, then splits down the middle and parts like curtains as the visitor scrolls, opening a seam onto the real projector footage graded to warm black with its warm cone at about a quarter strength. The small headline sits at the upper left and Skip the reel at the lower left of the first screen. Without scrubbing the curtains rest half open; with scrubbing they have cleared the frame completely by three quarters of the scroll, so nothing of them reaches the reel. Rewritten 2026-11-14 to match the operator-directed fix.",
+          "hierarchy": "1 the screenshot curtains parting; 2 the projector footage in the seam; 3 the projector cone; 4 the small headline; 5 the Skip the reel link.",
+          "background": "The real projector footage graded to warm black (sepia, about 32 percent brightness) with a warm cone at about a quarter strength. No stripes, no texture.",
+          "typography": "No display type. The 'How a site is made' headline is Familjen Grotesk 700 at the heading 3 size in print white. The 'Skip the reel' link is Familjen Grotesk 700 at 17 px in print white on a 1 px outlined button; there are no other labels.",
+          "assets": [
+            "track-diagram",
+            "compare-slate"
+          ],
+          "motion": [
+            "track-draw"
+          ],
+          "responsive": {
+            "desktop": "1024 px and up: the Three.js camera flies through the monitor plane while the CSS stripe mask scales up and parts over the projector footage. One beat of scroll, never a blank stretch.",
+            "tablet": "640 to 1023 px: a CSS clip-path wipe from the screenshot to the projector footage, with the stripe mask on top.",
+            "mobile": "Under 640 px: the same CSS wipe in a single short beat, stripes at a coarser scale, the projector poster cropped by the right edge. No pin and no Three.js; the footage plays only in view."
+          },
+          "transition": {
+            "toNext": "The stripes clear completely and the camera settles on the projector as the room's light comes up from it: a tone change from the screen's light to the projector's.",
+            "device": "On a phone the wipe ends on the projector poster with a short crossfade."
+          },
+          "funnel": "interest",
+          "contentBucket": "whatWeDo",
+          "hierarchyStep": 2,
+          "media": "video",
+          "visual": {
+            "archetype": "custom",
+            "focalPoint": "The real screenshot splitting down the middle and parting to show the dark projector behind it.",
+            "layers": {
+              "back": "The real projector footage, graded warm black, with its warm cone at about a quarter strength.",
+              "mid": "The projector mechanism in the right third of the footage, cropped low by the frame.",
+              "front": "The two halves of the real Cold Cafe cinematic screenshot parting left and right until they clear the frame, the small headline and the Skip the reel link."
+            },
+            "imageTreatment": "A real build screenshot cut into two halves; the projector footage in the darkroom grade.",
+            "interaction": "Scroll drives the pass-through, and scrolling back runs it in reverse. Nothing else needs a pointer.",
+            "transitionIn": "The screenshot fills the frame on arrival, then the two halves slide apart with the scroll.",
+            "mobileComposition": "The same curtains at full width, parting a little further."
+          }
+        },
+        {
+          "id": "home-reel-opens",
+          "purpose": "Scene 4, The reel opens. A real film reel winds toward the projector gate: the sixteen-phase line is about to play. Step 2, continued: the visitor wanted to see how the build runs, and here is the object that holds it. The text is the eyebrow 'The reel', the headline 'Sixteen phases. Seven approvals. One reel.' and the 16 and the 7 as two plain figures set as tabular numerals (16 phases, P0 to P15; 7 approvals, B1 to B7), both from the brief.",
+          "pattern": "object-stage",
+          "composition": "The sixteen phases as a real 35mm strip of sixteen frames, each a real image named with its phase; the approval frames carry their gate stamp. The strip runs sideways as the visitor scrolls, over the real winding-reel footage, under the h2 and the two figures 16 and 7. Rewritten 2026-11-14 to match the operator-directed redesign.",
+          "hierarchy": "1 the winding reel and the film crossing the frame; 2 the sharper reel photograph; 3 the projector beam; 4 the two numerals 16 and 7; 5 the tracked labels.",
+          "background": "The footage graded to warm black with the projector's warm white beam from the upper right at 18 to 30 percent, fading by 60 percent, the lamp's red wash very faint at the lower left, grain at 4 to 8 percent.",
+          "typography": "The numerals 16 and 7 in Familjen Grotesk 700 with tabular figures at the heading 2 size, print white; labels in Instrument Sans 700 tracked capitals at 13 px in muted #B3A496.",
+          "assets": [
+            "rail-diagram-16",
+            "poster-seven"
+          ],
+          "motion": [
+            "track-draw"
+          ],
+          "responsive": {
+            "desktop": "1024 px and up: scroll scrubs the reel footage forward and back so the reel turns exactly as fast as the visitor scrolls and stops when they stop; the reel photograph slides up from the lower left.",
+            "tablet": "640 to 1023 px: the footage plays in view over its poster, the photograph below the headline, and the numerals under it.",
+            "mobile": "Under 640 px: the reel photograph cropped by the left edge as the plate, the footage playing in view behind it only where the device allows, the two numerals stacked below. No pin."
+          },
+          "transition": {
+            "toNext": "The camera locks to the projector gate and the first held frame fills the view, a rule of light at the gate, so the winding film becomes the first held frame.",
+            "device": "On a phone the first frame slides up into place over the reel photograph."
+          },
+          "funnel": "interest",
+          "contentBucket": "whatWeDo",
+          "hierarchyStep": 2,
+          "media": "video",
+          "visual": {
+            "archetype": "scroll-drives-scene",
+            "focalPoint": "The film leaving the winding reel on a diagonal toward the lit projector gate.",
+            "layers": {
+              "back": "The real reel footage, graded warm black, with the projector's beam, grain and vignette.",
+              "mid": "The reel photograph overlapping the footage's reel at the lower left, the film running across the frame.",
+              "front": "The numerals 16 and 7 with their labels, the headline and the navigation pill."
+            },
+            "imageTreatment": "A real film reel in footage and in a photograph, in the darkroom grade with CSS filters only. No drawn art and no recolouring of any build.",
+            "interaction": "Scroll turns the reel and scrolling back winds it in. Nothing needs hover.",
+            "transitionIn": "The reel photograph rises as the stripes of the last scene clear, then the footage plays toward the gate.",
+            "mobileComposition": "A single reel photograph recomposed so the film runs from the lower left to the upper right, with the numerals below instead of beside it."
+          }
+        },
+        {
+          "id": "home-seven-frames",
+          "purpose": "Scene 5, Seven frames and seven stamps. The reel plays as seven held frames, one per approval, B1 to B7. Each frame is a real plate and ends on the human: an APPROVED stamp in fixer green lands on B1, B2, B3, B6 and B7, and the B4 and B5 frames show amber PENDING tags that name what waits (paid assets and plugins at B4, integrations at B5). Step 3, the cost of skipping the human: each hold is where an unreviewed machine would have shipped an invented fact, an unproven 'fixed' or a leaked key, which are the problems the material names. Titles and sentences are the claims for B1 to B7 from content/claims.json: the brief, plan and estimate; the design direction; the copy locked word for word; paid assets and plugins; integrations; the preview; the production deploy. No phase ranges are drawn on frames beyond the P0 to P15 range, because the material does not map phases to gates.",
+          "pattern": "annotated-object",
+          "composition": "A projector gate pinned on the left shows the current approval large, a real image for each with its stamp or the amber PENDING tag; the seven approvals run down the right as a clean list. Scrolling the list, or choosing an item, changes the frame in the gate. On a phone each item carries its own image. Rewritten 2026-11-14 to match the operator-directed redesign.",
+          "hierarchy": "1 the active real frame in the gate; 2 the APPROVED stamp or the amber PENDING tag; 3 the large tilted frame counter; 4 the list of seven approvals.",
+          "background": "Warm black. The projector's beam lights the active frame, the neighbours fall into shadow, the lamp's red wash is a faint rim at the lower left, grain at 4 to 8 percent. Every frame renders at full content even when not active: inactive frames are dimmed, never hidden with display none.",
+          "typography": "Frame counter and stamp text in Familjen Grotesk 700 with tabular figures at the large counter size, tilted; frame titles at the heading 3 size; sentences in Instrument Sans 400 at 18 px; gate codes and PENDING in Instrument Sans 700 tracked capitals at 13 px with an icon so status is never colour alone.",
+          "assets": [
+            "form-panel",
+            "poster-sixteen",
+            "terminal-readout",
+            "failure-track-scenes",
+            "source-chip"
+          ],
+          "motion": [
+            "rail-stamp-on-reach",
+            "stamp-drop",
+            "lamp-light"
+          ],
+          "responsive": {
+            "desktop": "1024 px and up: pinned, one beat of scroll per frame, snapping to each. The strip advances with a small pull-down between frames; the video frames play only while active. A stamp lands as the frame settles and lifts as the visitor scrolls back.",
+            "tablet": "640 to 1023 px: a full-width strip with scroll snap points, the frame counter above it, and the seven stamps and tags as an ordered list below. No pin.",
+            "mobile": "Under 1024 px: no gate; the seven approvals as a list, each with its own image; reading an approved one lights its gate in the navigation."
+          },
+          "transition": {
+            "toNext": "The seventh stamp lands, the projector beam widens and splits into four beams, and the pinned stage releases onto the wide scene.",
+            "device": "On a phone the last frame scrolls out and the next section starts with a clip-path wipe."
+          },
+          "funnel": "interest",
+          "contentBucket": "whatWeDo",
+          "hierarchyStep": 3,
+          "media": "photo",
+          "visual": {
+            "archetype": "pipeline-stepper",
+            "focalPoint": "The frame in the projector gate.",
+            "layers": {
+              "back": "Dark room, the projector's beam lighting the gate, grain and vignette.",
+              "mid": "The film strip of seven real plates (photographs, footage and build screenshots): the sharp active frame and dim, cropped neighbours.",
+              "front": "The large tilted frame counter, the stamp and the list of seven approvals."
+            },
+            "imageTreatment": "The seven plates are real photographs, footage and build screenshots in the darkroom grade, with sprocket edges as a thin border only. The stamp is a rough-edge impression laid on top, drawn without filters.",
+            "interaction": "Scroll snaps frame by frame and the stamps land and lift with scroll. The gate boxes are real buttons and can be tabbed, and each focuses its frame. Nothing needs hover.",
+            "transitionIn": "The first frame slides into the gate from the film of the reel scene.",
+            "mobileComposition": "A list, each approval with its own image."
+          }
+        },
+        {
+          "id": "home-one-brief-four-films",
+          "purpose": "Scene 6, One brief and four films. One sample brief splits through the projector beam into four hanging screens, the four real builds in APP-01, APP-02, APP-03 and APP-04. Step 4, an advantage the material gives: Forge has 8 selectable approaches (APP-01 to APP-08) on an Astro static starter capped at 150 KB of JavaScript. Only the four approaches with real builds are shown, each captioned as built from a sample brief. The other four approaches are named in Features, not shown here.",
+          "pattern": "editorial-split",
+          "composition": "The brief sheet at the left, a polaroid of the coffee clip cropped tight on the jar. Four soft beams run from the sheet to the four screens, which stand in one staggered row, APP-03 the largest. Each approach chip sits on its screen's lower edge, overlapping the frame.",
+          "hierarchy": "1 the large APP-03 screen and the splitting beam; 2 the brief sheet with its coffee clip; 3 the other three screens in depth; 4 the approach chips; 5 the 150 KB figure and the sample-brief captions.",
+          "background": "Warm black with the projector's white beam splitting into four, each cone at 18 to 30 percent and fading by 60 percent, a faint red wash at the lower left, grain at 4 to 8 percent and dust in the beams. No conic beams or glow: the four beams are drawn from the sheet to the screens.",
+          "typography": "Section title at the heading 2 size in Familjen Grotesk 700 ('One brief. Four websites.'); build names at the heading 3 size; approach chips in Instrument Sans 700 tracked capitals at 13 px; captions in Instrument Sans 400 at 15 px in muted #B3A496; the 150 KB figure in Familjen Grotesk 700 with tabular figures.",
+          "assets": [
+            "approach-strip",
+            "compare-slate"
+          ],
+          "motion": [
+            "tape-strip-drag"
+          ],
+          "responsive": {
+            "desktop": "1024 px and up: the brief at the left and the four screens staggered in depth; hover on a screen pans its tall screenshot slowly from top to bottom, dims the other three and shows its approach label; the coffee clip plays only in view.",
+            "tablet": "640 to 1023 px: two screens per row, the brief above, the pan plays on tap.",
+            "mobile": "Under 1024 px: the brief first, then the four screens stacked with APP-03, the largest, first; every screen shows its real screenshot (a thumbnail holds the frame until the full image paints)."
+          },
+          "transition": {
+            "toNext": "The four screens slide together into one cinema screen and the lights dim, so the wide scene narrows into a single room.",
+            "device": "On a phone the stack ends and the next section fades up from black."
+          },
+          "funnel": "interest",
+          "contentBucket": "whatWeDo",
+          "hierarchyStep": 4,
+          "media": "photo",
+          "visual": {
+            "archetype": "asymmetric-feature-gallery",
+            "focalPoint": "The large APP-03 showroom screen in the middle of the four, lit by its own beam.",
+            "layers": {
+              "back": "Dark room, four beams from the projector, dust, grain and vignette.",
+              "mid": "The four hanging screens of the real builds, staggered in depth, the outer two cropped by the viewport.",
+              "front": "The brief sheet with its coffee clip, the approach chips on the screen edges, the section title and the 150 KB figure."
+            },
+            "imageTreatment": "Real screenshots of Forge's own builds, never recoloured, with a vignette and 4 to 6 percent grain and a plain 'built from a sample brief' caption. The coffee clip is real footage in the darkroom grade, cropped tight. They are the same brief made four ways.",
+            "interaction": "Hover pans the screenshot, pauses the other screens and shows the approach label. On touch, a tap pans a screen. Keyboard focus shows the label.",
+            "transitionIn": "The beam from the reel scene widens and splits, and each screen swings in from the dark in turn.",
+            "mobileComposition": "A vertical, swipeable stack with the largest screen first, rather than four tiny screens, and the brief sheet above."
+          }
+        },
+        {
+          "id": "home-screening-room",
+          "purpose": "Scene 7, The screening room. Time with one real build at a time: a real empty cinema, a screen that shows one Forge build, and a filmstrip scrubber below that changes the reel, with a glass plate lifted from one sample build floating out of the screen and tilting a few degrees with the pointer. Step 4 continued, as proof of the advantage: Forge's own builds from sample briefs, each with a title card of the name, the type of business and the approach. No client results, no scores, no quotes, no visit link unless a real preview URL exists; the ourWork bucket has no client work, so this stays sample-brief evidence.",
+          "pattern": "object-stage",
+          "composition": "A cinema from the back row: a screen at about 70 percent of the width shows the chosen real build. Its title card overlaps the screen's upper-left corner. A glass plate, a lifted crop of the same build, floats off the screen's right edge by about 80 px and tilts with the pointer. Each how-to line is a small caption beside the part it describes: the title card, the glass plate and, above the filmstrip scrubber of real thumbnails, choosing a build. Dark seat silhouettes cut across the bottom. Rewritten 2026-11-14 to match the operator-directed fix.",
+          "hierarchy": "1 the screen with the chosen build; 2 the floating glass plate; 3 the filmstrip scrubber; 4 the title card; 5 the seat photograph and the dust-lit cone.",
+          "background": "Warm black. The cinema footage graded dark, the projector's warm white cone crossing from the rear with the real dust footage in it, the screen lighting the seats' backs, grain at 4 to 8 percent and a vignette.",
+          "typography": "Build name on the title card at the heading 3 size in Familjen Grotesk 700; business type and approach in Instrument Sans 700 tracked capitals at 13 px; the sample-brief caption in Instrument Sans 400 at 15 px muted; scrubber labels at 13 px tracked capitals, each at least a 44 px tap target.",
+          "assets": [
+            "strike-rule",
+            "approach-strip",
+            "compare-slate"
+          ],
+          "motion": [
+            "tape-strip-drag",
+            "compare-switch-swap"
+          ],
+          "responsive": {
+            "desktop": "1024 px and up: a short pin holds the room while the scrubber advances through the builds, one beat of scroll in all, never a long blank stretch. Dragging or arrowing the scrubber also changes the build. The glass tilts with the pointer.",
+            "tablet": "640 to 1023 px: the room with a tablist scrubber below it; the glass as a still poster plate.",
+            "mobile": "Under 640 px: the screen full width over the cinema poster, the title card under it, a tablist scrubber of at least 44 px tabs that scrolls sideways, and the glass as a poster plate with no tilt. The footage plays only in view. No pin."
+          },
+          "transition": {
+            "toNext": "The house lights come up to a white test card that becomes the light table of the next scene: a tone change from the dark room to one lit slab.",
+            "device": "On a phone the test card is a short brightening of the section ground before the slab appears."
+          },
+          "funnel": "desire",
+          "contentBucket": "ourWork",
+          "hierarchyStep": 4,
+          "media": "x-factor-tool",
+          "visual": {
+            "archetype": "tabbed-demo",
+            "focalPoint": "The real build on the screen with its title card at the corner and the glass plate lifted off its right edge.",
+            "layers": {
+              "back": "The real cinema footage with dust in the projector cone, grain and vignette.",
+              "mid": "The screen with the chosen build's screenshot, the real seat photograph cropping the bottom, and the floating glass plate.",
+              "front": "The filmstrip scrubber, the title card and the navigation pill."
+            },
+            "imageTreatment": "Real footage and photographs in the darkroom grade; the builds are real screenshots of Forge's own sample-brief builds, never recoloured, lit only by the room; the glass is a layered crop of one sample build; where a photograph in that build is stock, the caption says so.",
+            "interaction": "Choosing a frame on the scrubber (click, tap, drag or arrow keys) cues a reel change: a dot in the corner, a short flicker and a new title card. The glass tilts a few degrees with the pointer. The tablist is a real tablist.",
+            "transitionIn": "The four screens from the last scene slide into one and the lights dim.",
+            "mobileComposition": "The screen full width with the card at its corner and the plate resting at the lower right, then the captions in order and the scrubber."
+          }
+        },
+        {
+          "id": "home-contact-sheet",
+          "purpose": "Scene 8, The contact sheet. The one light scene: a real lit table of negatives with the 14 quality gates laid over it as a contact sheet and a loupe the visitor moves, with one frame circled in red, re-shot and ticked. Step 5, why Forge is better than the alternatives: other builders sell speed and leave verification open; Forge verifies, and what fails goes back to the agent that made it and the mistake is remembered. Competitors are not named, because naming them is an open question for the client. The 14 gate names are an open gap in research/crux.json: until the client gives them, each frame shows its number, 'Gate N of 14' and, where the brief names the area, the area (accessibility, SEO, speed, CSS states, content parity). The circled frame illustrates the repair loop and is labelled as an illustration, not a result.",
+          "pattern": "annotated-object",
+          "composition": "A real contact sheet on a light table of real negatives footage that bleeds off both screen edges. Fourteen frames, one per gate, each a real crop of a Forge build with its name in edge print; two are printed larger (frame 1 and the circled frame 6), so the rows run uneven. Frame 6 is circled in grease pencil and ticked: the repair loop, an illustration, with \"Illustration of the repair loop\" printed under it. An amber-rimmed loupe rests over frame 6 on arrival and follows the pointer or focus, magnifying the real frame, its label below the ring. Operator decision, 2026-11-14: no grain or dot texture anywhere and no cropped poster numerals (\"dont add random patterns\", \"remove ai slops\").",
+          "hierarchy": "1 the loupe over the magnified frame; 2 the circled frame and its tick; 3 the contact sheet of 14 frames on the real negatives; 4 the title and sentence; 5 the frame numbers.",
+          "background": "The one bright scene is still inside the dark room: the warm black ground with a bounded lit slab of real footage, a soft light falloff around it, a rim light along its edge and grain at 4 to 8 percent. The slab is never a full-width white section.",
+          "typography": "Title at the heading 2 size in Familjen Grotesk 700 in print white on the dark ground; text on the slab in warm black #160F0D: gate numbers in Familjen Grotesk 700 with tabular figures, and loupe readouts in Instrument Sans 700 tracked capitals at 13 px; the sentence in Instrument Sans 400 at 18 px.",
+          "assets": [
+            "terminal-readout",
+            "poster-sixteen"
+          ],
+          "motion": [
+            "compare-switch-swap",
+            "lamp-light"
+          ],
+          "responsive": {
+            "desktop": "1024 px and up: the loupe follows the pointer across the sheet, magnifies the photograph under it and shows the frame's number and area. On entry a scanning band sweeps the sheet and the frames tick over; scrolling back reverses nothing.",
+            "tablet": "640 to 1023 px: the sheet in 4 columns over the footage with tap-to-magnify; the loupe is a panel that opens on tap.",
+            "mobile": "Under 640 px: two columns of frames, the large frames spanning both; the loupe as a panel under the sheet that shows the tapped frame magnified with its name."
+          },
+          "transition": {
+            "toNext": "The table switches off, a tone change from the lit slab back to the red dark, and a print slides into the red light.",
+            "device": "On a phone the slab fades to the red ground with a short crossfade."
+          },
+          "funnel": "desire",
+          "contentBucket": "whatWeDo",
+          "hierarchyStep": 5,
+          "media": "x-factor-tool",
+          "visual": {
+            "archetype": "status-matrix",
+            "focalPoint": "The loupe lens over the circled frame of the real negatives, with its tick next to it.",
+            "layers": {
+              "back": "The dark room, the lit slab of real footage with its falloff and rim light, grain.",
+              "mid": "The real negatives with the 14 numbered frames laid over them, the red grease-pencil circle and the ticked frame.",
+              "front": "The loupe, the title and sentence, and the navigation pill."
+            },
+            "imageTreatment": "Real footage and a real photograph of negatives under a loupe, with thin numbered outlines on top; real gate names only once the client gives them. The ticked state uses fixer green with a tick icon so status is never colour alone. The circled frame is labelled as an illustration of the repair loop.",
+            "interaction": "Moving the loupe magnifies the photograph under it and shows its number and area. On touch, tapping a frame opens the magnified panel. Keyboard users tab through the frames, and each exposes the same readout.",
+            "transitionIn": "The white test card from the last scene resolves into the rotated light table.",
+            "mobileComposition": "The sheet as two columns of frames, the two large frames full width, and under it the loupe as a tap-to-magnify panel showing the frame last tapped."
+          }
+        },
+        {
+          "id": "home-last-stamp",
+          "purpose": "Scene 9, The last stamp: the action. Real prints hang to dry under the red safelight, a real stamp comes down on paper, and one email field and a stamp-shaped Join the waitlist button close the page; the closing line 'AI writes it. You hold the stamp.' is the Home page's one display moment. Step 6: six decision answers lead into the action, drawn only from the copy: Can I try it without paying for AI (forge demo)? Do I need Claude Code, or does Cursor work? Can Forge deploy to production without my approval (no, B7 is needed)? What if the AI invents a fact (the claims gate, and the B3 read)? Can I cap what a run spends (partly)? And the honest unknowns (cost, licence, launch date) stated as 'Not decided yet', which is what the material says. The waitlist form: one email field, sent through the form plugin. What a signup receives and the privacy notice are open gaps, so the success message says only that the email was received.",
+          "pattern": "statement",
+          "composition": "The only centred composition, on the red dark. The real photograph photo/prints-drying-8114086.jpg hangs in the left half of the frame, tilted 2 degrees, graded by the red lamp; its lower corner is cropped by the frame and the line of prints runs off the left edge. At the right of the photograph, a single centred column 6 wide holds the closing line at display size, with 'the stamp' in safelight red, then the waitlist panel (22 px radius, a plain hairline border) with one email field and the stamp-shaped Join the waitlist button, and under it the short decision answers as a ruled list of hairline rows (details elements) of the six questions in the copy. The real clip video/stamp-paper-3838403.mp4 sits in a small window that overlaps the photograph's lower corner by about 60 px and plays once when the form is submitted. A small 'Gate 7 of 7' label sits above the panel. The credits begin directly under it.",
+          "hierarchy": "1 the closing display line with 'the stamp' in red; 2 the waitlist panel with the stamp button; 3 the hanging prints and the stamp clip; 4 the decision answers; 5 the 'Gate 7 of 7' label and the form hint.",
+          "background": "Warm black with the red lamp's wash behind the photograph and the panel (safelight-wash at a dimmer strength, fading by 60 percent), a plain hairline border on the panel and no grain. Operator decision, 2026-11-14: no glow, grain or dot texture anywhere (\"remove ai slops\", \"dont add random patterns\"). Returns to the red dark of scene 1.",
+          "typography": "The closing line in Familjen Grotesk 700 at display size, tight tracking, print white with 'the stamp' in #EC6A4F; the panel label in Instrument Sans 700 tracked capitals at 13 px; the field and the answers in Instrument Sans 400 at 17 to 18 px; the button label in Familjen Grotesk 700 at 17 px; error and success lines are text with an icon, never colour alone.",
+          "assets": [
+            "form-panel",
+            "stamp-mark"
+          ],
+          "motion": [
+            "form-stamp-land",
+            "stamp-drop",
+            "button-press",
+            "faq-open"
+          ],
+          "responsive": {
+            "desktop": "1024 px and up: the photograph and the panel side by side, the stamp clip plays on submit, the answers open as details rows; the credits roll as the footer begins.",
+            "tablet": "640 to 1023 px: the photograph above a centred panel, the answers below, credits as a static list.",
+            "mobile": "Under 640 px: the closing line first at about 40 px, the full-width panel with a 52 px stamp button, then the photograph cropped at the right edge with the stamp clip's poster, then the answers as accordions. The success state is a text message with an icon."
+          },
+          "funnel": "action",
+          "contentBucket": "reachUs",
+          "hierarchyStep": 6,
+          "media": "x-factor-tool",
+          "visual": {
+            "archetype": "custom",
+            "focalPoint": "The Join the waitlist stamp button under the closing line, with the real hanging prints beside it.",
+            "layers": {
+              "back": "The red dark: the lamp's wash, grain and vignette.",
+              "mid": "The real photograph of prints drying, cropped by the frame's left edge and lower corner, and the stamp clip window.",
+              "front": "The closing line, the waitlist panel with the stamp button, the decision answers and the label."
+            },
+            "imageTreatment": "Real photograph and real footage of a stamp on paper, in the darkroom grade with CSS filters only, and never recoloured beyond that.",
+            "interaction": "Focus draws a red outline on the email field. An invalid email shows a plain text error with an icon. On success the stamp clip plays once and a text message confirms the email was received. The button leans toward the pointer.",
+            "transitionIn": "The photograph slides into the red light as the table switches off.",
+            "mobileComposition": "The panel comes before the photograph, the photograph is a cropped poster, and the answers become accordions."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "/features",
+      "flow": "supporting",
+      "sections": [
+        {
+          "id": "features-hero",
+          "purpose": "Awareness on the reference page: what Forge does in one headline and one sentence, with the three numbers a buyer can check. Rewritten 2026-11-14 to match the operator-directed redesign.",
+          "pattern": "statement",
+          "composition": "A full-width opening. The eyebrow, a short h1 (\"The AI builds it. You sign it.\") at display size, one sentence and the Join button on the left; a large plate of the real stamp clip, graded into the darkroom palette, pinned to the right edge and bleeding off it, with the h1 running over its left edge so that whole words of it sit on the plate, the plate fading in at its left edge. Below, across the width, three ruled figures: 16 phases, 14 gates, 7 approvals. Operator decision, 2026-11-14: no grain or dot texture anywhere and no cropped poster numerals (\"dont add random patterns\", \"remove ai slops\").",
+          "hierarchy": "1 the h1; 2 the stamp plate; 3 the Join the waitlist button; 4 the three figures; 5 the sentence and the eyebrow.",
+          "background": "Warm black with one soft safelight-red light behind the plate. Operator decision, 2026-11-14: no grain or dot texture anywhere and no cropped poster numerals (\"dont add random patterns\", \"remove ai slops\").",
+          "typography": "h1 in Familjen Grotesk 700 at display size, tight tracking; the figures in Familjen Grotesk 700 at about 70 px with tabular numerals; the sentence in Instrument Sans 400 at 20 px.",
+          "assets": [
+            "failure-track-scenes"
+          ],
+          "motion": [
+            "button-press",
+            "lamp-light"
+          ],
+          "responsive": {
+            "desktop": "900 px and up: copy in 7 columns, the plate in 5, the figures in a ruled row of three.",
+            "tablet": "640 to 899 px: the plate below the copy at 16:10, then the figures.",
+            "mobile": "Under 640 px: the copy, the button, the plate at 16:10, then the three figures in one ruled row."
+          },
+          "transition": {
+            "toNext": "The ruled figure row ends the hero; the line below opens on the same rule.",
+            "device": "The same on a phone."
+          },
+          "funnel": "awareness",
+          "contentBucket": "about",
+          "hierarchyStep": 1,
+          "media": "video",
+          "visual": {
+            "archetype": "custom",
+            "focalPoint": "The h1 beside the real stamp clip.",
+            "layers": {
+              "back": "Warm black with one soft red light.",
+              "mid": "The stamp clip plate.",
+              "front": "The h1, the sentence, the button and the figures."
+            },
+            "imageTreatment": "Real footage graded into the darkroom palette (sepia, lowered brightness), bleeding off the right edge.",
+            "interaction": "The button presses; the clip plays only in view.",
+            "transitionIn": "None: the page opens on it.",
+            "mobileComposition": "Stacked: copy, button, plate, figures."
+          }
+        },
+        {
+          "id": "features-pipeline",
+          "purpose": "Interest: the whole pipeline, P0 to P15, by the phases' real names from src/core/project.mjs, with the five stations that end at an operator stamp and the two approvals asked at the moment of spending or connecting. Rewritten 2026-11-14 to match the operator-directed redesign.",
+          "pattern": "annotated-object",
+          "composition": "The line. The section pins on a wide screen and scroll moves a playhead along sixteen stations. Every station has a moment above the line with a real artefact from a Forge run: P0 the forge new output, P1 the Cold Cafe brief and B1, P2 the research sources, P3 the approach, P4 the cinematic direction and B2, P5 the design-system swatches and type, P6 the locked copy and B3, P7 licence register rows, P8 the build tasks, P9 the build command, P10 the integration gate rows, P11 the 14 gates by name, P12 the repair loop drawn back to P9 (at most 3 loops), P13 the Harbor preview and B6, P14 the deploy command and B7, P15 the report files. B4 and B5 sit off the line in an amber-ruled note beside the heading.",
+          "hierarchy": "1 the h2; 2 the current moment; 3 the line with its sixteen named stations; 4 the off-the-line note.",
+          "background": "Warm black with a soft red light at the upper right and a dim band of the real reel-winding footage behind the heading. No grain.",
+          "typography": "h2 in Familjen Grotesk 700; station ids in Instrument Sans 700 amber with the names beside; artefact documents in Instrument Sans on print-white paper, commands in a monospace.",
+          "assets": [
+            "rail-diagram-16",
+            "form-panel",
+            "poster-sixteen",
+            "source-chip"
+          ],
+          "motion": [
+            "track-draw",
+            "stamp-drop",
+            "lamp-light"
+          ],
+          "responsive": {
+            "desktop": "1024 px and up with motion allowed: pinned, the moment fills the space between the heading and the line.",
+            "tablet": "Under 1024 px: no pin; the line runs top to bottom as a list and each moment sits in place under its station.",
+            "mobile": "As tablet; reduced motion shows every moment open, with no playhead."
+          },
+          "transition": {
+            "toNext": "The line ends at P15 Handoff and the gates sheet follows.",
+            "device": "The same on a phone."
+          },
+          "funnel": "interest",
+          "contentBucket": "whatWeDo",
+          "hierarchyStep": 2,
+          "media": "video",
+          "visual": {
+            "archetype": "pipeline-stepper",
+            "focalPoint": "The current moment above the playhead.",
+            "layers": {
+              "back": "Warm black, the dim reel footage band.",
+              "mid": "The moment: a real artefact beside its title and stamp.",
+              "front": "The line, the playhead and the station names."
+            },
+            "imageTreatment": "Real screenshots and real documents from Forge projects, never stock.",
+            "interaction": "Scroll moves the playhead; each stamp lands as it is reached.",
+            "transitionIn": "Each moment wipes in as the playhead reaches it.",
+            "mobileComposition": "A vertical list of the sixteen stations with their moments in place."
+          }
+        },
+        {
+          "id": "features-gates",
+          "purpose": "Interest: what the 14 automated quality gates check, by name, and three ways an unguarded AI build goes wrong with what stops each. Rewritten 2026-11-14 to match the operator-directed redesign.",
+          "pattern": "editorial-split",
+          "composition": "An inspection sheet. Left: the eyebrow, h2 and lead, a real photograph of negatives under a loupe, then the three failure stories as a ruled list, each naming what answers it. Right: a print-white paper sheet listing the 14 gates in four groups (Words, Rights, Pages, Experience), each row the gate name and one line on what it checks, from the header of its file in src/gates. A thin reading rule beside each row fills as it is read; it is reading progress, never a result. Pointing at a story lights the gates that stop it. No numbered chips and no pass or fail marks.",
+          "hierarchy": "1 the h2; 2 the sheet; 3 the three stories; 4 the photograph.",
+          "background": "Warm black with one soft light at the upper right. The sheet is the one light surface.",
+          "typography": "Gate names in Familjen Grotesk 700 at 18 px; their lines in Instrument Sans 400; group labels tracked capitals in rust.",
+          "assets": [
+            "form-panel",
+            "poster-sixteen"
+          ],
+          "motion": [
+            "compare-switch-swap",
+            "lamp-light"
+          ],
+          "responsive": {
+            "desktop": "1024 px and up: 5 columns left, 7 for the sheet.",
+            "tablet": "768 to 1023 px: stacked, the sheet rows in three columns.",
+            "mobile": "Under 768 px: stacked; each row puts the description under the name."
+          },
+          "transition": {
+            "toNext": "The approach chart follows on the same warm black.",
+            "device": "The same."
+          },
+          "funnel": "interest",
+          "contentBucket": "whatWeDo",
+          "hierarchyStep": 3,
+          "media": "photo",
+          "visual": {
+            "archetype": "status-matrix",
+            "focalPoint": "The print-white inspection sheet listing the 14 gates by name, beside the photograph of negatives under a loupe.",
+            "layers": {
+              "back": "Warm black and soft light.",
+              "mid": "The paper sheet and the photograph.",
+              "front": "Gate names and the three stories."
+            },
+            "imageTreatment": "One real photograph, a light table with negatives and a loupe.",
+            "interaction": "Pointing at or focusing a story highlights the gates that stop it.",
+            "transitionIn": "The reading rules fill row by row as the sheet is scrolled.",
+            "mobileComposition": "Stacked: copy, photograph, stories, sheet."
+          }
+        },
+        {
+          "id": "features-approaches",
+          "purpose": "Interest: the eight approaches as one chart of what each needs, never uses or allows (pinned scroll, WebGL, canvas, game, from registry/methodologies), with the builds Forge made with each. Rewritten 2026-11-14 to match the operator-directed redesign.",
+          "pattern": "spotlight-bento",
+          "patternReason": "Features is the detailed reference, not the film. Eight peers of different weight (a counted cap, four with real builds, four without) cannot be shown by object-stage, annotated-object, full-bleed, editorial-split or statement, and the design system allows one bento on Features.",
+          "composition": "The approach chart: eight rows. Each row shows the code and name, the idea in one sentence, a mark per technique (filled: needs; dash: never uses; ring: allowed) and the builds as small thumbnails with their names. Choosing a row opens it in place to the build screenshots full width; APP-05, APP-06 and APP-08 open to a dark screen that says No Forge build yet. A footnote keeps the 150 KB cap and names the sample brands as non-client work.",
+          "hierarchy": "1 the h2; 2 the open row and its screenshots; 3 the chart marks; 4 the legend and the footnote.",
+          "background": "Warm black with a faint light that follows the pointer.",
+          "typography": "Codes in amber tabular numerals, names in Familjen Grotesk 700, ideas in Instrument Sans 400 muted.",
+          "assets": [
+            "approach-strip",
+            "poster-seven"
+          ],
+          "motion": [
+            "tape-strip-drag",
+            "track-draw"
+          ],
+          "responsive": {
+            "desktop": "900 px and up: a six-column chart with the column heads.",
+            "tablet": "Under 900 px: each row stacks name, idea, marks with their labels, then builds.",
+            "mobile": "As tablet; an open row with two builds becomes a sideways drag strip."
+          },
+          "transition": {
+            "toNext": "Repair and memory follows.",
+            "device": "The same."
+          },
+          "funnel": "interest",
+          "contentBucket": "whatWeDo",
+          "hierarchyStep": 4,
+          "media": "photo",
+          "visual": {
+            "archetype": "spotlight-bento",
+            "focalPoint": "The open row and its real build screenshots.",
+            "layers": {
+              "back": "Warm black and the pointer light.",
+              "mid": "The chart rows.",
+              "front": "The open row screenshots."
+            },
+            "imageTreatment": "Real screenshots of Forge builds, framed, tilting slightly with the pointer.",
+            "interaction": "Rows are buttons with aria-expanded; one open at a time.",
+            "transitionIn": "The screenshots rise into place as they enter the view.",
+            "mobileComposition": "Stacked rows; screenshots under the open row."
+          }
+        },
+        {
+          "id": "features-repair-memory",
+          "purpose": "Desire: four real commands, each with the output Forge printed for this website, so the visitor sees the repair loop, the memory, the secret scan and the resume for real. Rewritten 2026-11-14 to match the operator-directed redesign.",
+          "pattern": "annotated-object",
+          "composition": "A tabbed terminal over the real projector footage: Repair, Memory, Secrets, Resume. Each tab shows its sentence on the left and, on the right, the command and its real captured output. The QA report line sits under the Repair panel.",
+          "hierarchy": "1 the terminal window; 2 the active tab indicator; 3 the annotation and its connector; 4 the projector footage and the other tabs; 5 the prompt prefixes.",
+          "background": "Warm black with the projector footage graded dark behind the terminal, a safelight wash from the lower right (fading by 60 percent) and grain at 4 to 8 percent.",
+          "typography": "Tab labels in Familjen Grotesk 700 at 17 px; annotations in Instrument Sans 400 at 18 px; the terminal in the system monospace stack at 15 px, the only monospace on the site; prompt prefixes in tracked capitals at 13 px.",
+          "assets": [
+            "track-diagram"
+          ],
+          "motion": [
+            "compare-switch-swap"
+          ],
+          "responsive": {
+            "desktop": "1024 px and up: annotations left, terminal right, the indicator sliding between tabs; typing plays on view; the footage plays only in view.",
+            "tablet": "640 to 1023 px: tabs on top, the terminal full width over the footage poster, the annotation under it.",
+            "mobile": "Under 640 px: the tab bar scrolls sideways with 44 px tabs, the terminal full width over the poster image with shorter lines that wrap, annotation below; typing still plays."
+          },
+          "transition": {
+            "toNext": "The terminal's glow dims to the plain dark of the question list, a tone change with a hairline rule.",
+            "device": "On a phone the glow ends at a hairline."
+          },
+          "funnel": "desire",
+          "contentBucket": "whatWeDo",
+          "hierarchyStep": 4,
+          "media": "x-factor-tool",
+          "visual": {
+            "archetype": "tabbed-demo",
+            "focalPoint": "The terminal window printing the active tab's real command, lit by the projector footage behind it.",
+            "layers": {
+              "back": "Warm black, the real projector footage graded dark, a safelight wash from the lower right, and grain.",
+              "mid": "The terminal window with its glow border, bleeding past the column.",
+              "front": "The tab bar and indicator, the annotations and connector lines."
+            },
+            "imageTreatment": "The terminal lines are the real commands; no invented output. Behind them real projector footage in the darkroom grade gives the scene its light.",
+            "interaction": "A real tablist; on a phone the four tabs sit in a 2 by 2 grid.",
+            "transitionIn": "The tab bar slides over the panel's edge; the first tab's lines type in.",
+            "mobileComposition": "A scrolling tab strip above a full-width terminal over the footage poster, instead of a side annotation column."
+          }
+        },
+        {
+          "id": "features-questions",
+          "purpose": "Desire: the five questions operators ask first, answered as a conversation between the operator and Forge, with a link to the full questions page. Rewritten 2026-11-14 to match the operator-directed redesign.",
+          "pattern": "editorial-split",
+          "composition": "Split. Left, sticky on desktop: the eyebrow, the h2, one sentence, a Read every question link and the Join button. Right: the dialogue. Each exchange has the operator (a real still of a person at a computer, from behind) asking and Forge (a real still of a projector mechanism) answering in a print-white bubble that names the source of the answer. Exchanges arrive one by one as they enter the view.",
+          "hierarchy": "1 the h2; 2 the dialogue; 3 the Read every question link.",
+          "background": "Warm black with a faint amber light at the upper left.",
+          "typography": "Questions in Familjen Grotesk 700; answers in Instrument Sans 400 on print white; speaker and source labels in tracked capitals.",
+          "assets": [
+            "strike-rule"
+          ],
+          "motion": [
+            "faq-open"
+          ],
+          "responsive": {
+            "desktop": "1024 px and up: 4 columns of intro, 7 of dialogue.",
+            "tablet": "Stacked.",
+            "mobile": "Stacked; the faces shrink to 36 px."
+          },
+          "transition": {
+            "toNext": "The last answer's hairline widens into the call to action's beam of light, a tone change from plain dark to the lit panel.",
+            "device": "On a phone the hairline ends at the panel's top edge."
+          },
+          "funnel": "desire",
+          "contentBucket": "resourceHub",
+          "hierarchyStep": 6,
+          "media": "x-factor-tool",
+          "visual": {
+            "archetype": "split-faq-index",
+            "focalPoint": "The current exchange: the operator asks in a dark bubble and Forge answers in a print-white bubble that names its source.",
+            "layers": {
+              "back": "Warm black, the real dust-in-light footage dimmed behind the index, and grain.",
+              "mid": "The hairline-ruled answer rows, the answers column overlapping the index by a hairline.",
+              "front": "The sticky index with its current marker, the group headings and the tags."
+            },
+            "imageTreatment": "Two real stills as round portraits.",
+            "interaction": "None beyond the link and the button.",
+            "transitionIn": "Each exchange wipes in, the answer a beat after the question.",
+            "mobileComposition": "The intro, then the dialogue."
+          }
+        },
+        {
+          "id": "features-waitlist",
+          "purpose": "Action: the one email field and the open questions about the waitlist, answered plainly. Rewritten 2026-11-14 to match the operator-directed redesign.",
+          "pattern": "statement",
+          "composition": "A plain raised panel: the eyebrow, the h2 and the form on the left; on the right a real clip of an empty cinema (video/cinema-empty-7988642.mp4), which plays once the email is received. Below, the waitlist questions as open rows, each with an amber topic label. No light sweep, no glow, no pill chips.",
+          "hierarchy": "1 the large line; 2 the email field and the Join the waitlist button; 3 the beam and the stamp clip; 4 the hint line and the five answer rows; 5 the eyebrow.",
+          "background": "Warm black with the panel a step lighter.",
+          "typography": "The large line in Familjen Grotesk 700 at the heading 1 size with tight tracking, the accent words in safelight red; the field, hint and answer rows in Instrument Sans 400 at 17 px with the row titles in Familjen Grotesk 700 at 17 px; the button in Familjen Grotesk 700 at 17 px; error and success lines are text with an icon.",
+          "assets": [
+            "stamp-mark"
+          ],
+          "motion": [
+            "form-stamp-land",
+            "button-press",
+            "stamp-drop"
+          ],
+          "responsive": {
+            "desktop": "1024 px and up: the line at the left of the panel and the field with the button at the right, the beam crossing the panel's top-right and the stamp clip in its lower-right corner.",
+            "tablet": "640 to 1023 px: the line above, the field and button under it, side by side, the stamp clip's poster at the panel's corner.",
+            "mobile": "Under 640 px: the line, a full-width field and a full-width 52 px Join the waitlist button, the beam at double width, the stamp clip as a poster cropped by the corner, then the five answers as accordion rows of at least 48 px."
+          },
+          "funnel": "action",
+          "contentBucket": "reachUs",
+          "hierarchyStep": 6,
+          "media": "x-factor-tool",
+          "visual": {
+            "archetype": "light-beam-cta",
+            "focalPoint": "The email field with the red Join the waitlist button, under the large line.",
+            "layers": {
+              "back": "Warm black, a dim safelight wash and grain.",
+              "mid": "The rounded panel with its glow border, the diagonal beam of lamp light across it and the real stamp clip at its corner.",
+              "front": "The large line, the field, the stamp-shaped button and the hint."
+            },
+            "imageTreatment": "Real footage in a framed plate.",
+            "interaction": "The button leans toward the pointer; focus draws a red outline on the field; an invalid email shows a text error with an icon; on success the stamp clip plays once and a text message confirms the email is received.",
+            "transitionIn": "The panel is simply there; the cinema clip starts playing only after an email is received.",
+            "mobileComposition": "The panel (copy, form, clip), then the questions, all open."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "/questions",
+      "flow": "supporting",
+      "sections": [
+        {
+          "id": "questions-hero",
+          "purpose": "Attention: the page names itself and its promise, every answer sourced.",
+          "pattern": "statement",
+          "assets": [
+            "questions-reel"
+          ],
+          "visual": {
+            "archetype": "custom",
+            "focalPoint": "The large h1 over the dim real projector footage at the right.",
+            "layers": {
+              "back": "Warm black and the dim projector footage.",
+              "mid": "A soft red light.",
+              "front": "The eyebrow, h1 and sentence."
+            },
+            "imageTreatment": "The real projector clip, dimmed to about 28 percent and masked into the warm black on its left and bottom edges.",
+            "interaction": "None: the page opens on its headline, and the clip plays only while in view.",
+            "transitionIn": "None: the headline and sentence are there on arrival.",
+            "mobileComposition": "The headline and sentence over the footage at 18 percent."
+          },
+          "composition": "A short opening: the eyebrow, an h1 (Ask what an operator would ask.) and one sentence, over a dim band of the real projector footage on the right.",
+          "hierarchy": "1 the h1; 2 the sentence; 3 the eyebrow.",
+          "background": "Warm black with a soft red light and the dim projector footage band at the right.",
+          "typography": "h1 in Familjen Grotesk 700 at display size; the sentence in Instrument Sans 400 at 20 px.",
+          "motion": [],
+          "responsive": {
+            "desktop": "The text in about 8 columns, the footage band on the right 60 percent.",
+            "tablet": "The same, the footage dimmer.",
+            "mobile": "The footage fills behind the text at 18 percent."
+          },
+          "transition": {
+            "toNext": "The question desk follows on the same warm black.",
+            "device": "The same."
+          },
+          "funnel": "awareness",
+          "contentBucket": "resourceHub",
+          "hierarchyStep": 1,
+          "media": "video"
+        },
+        {
+          "pattern": "editorial-split",
+          "motion": [],
+          "contentBucket": "resourceHub",
+          "media": "photo",
+          "id": "questions-open",
+          "purpose": "Desire: the questions with no answer yet, kept open in plain sight, so the visitor trusts the rest.",
+          "funnel": "interest",
+          "hierarchyStep": 1,
+          "assets": [
+            "questions-room"
+          ],
+          "composition": "Full width: the real still of an empty cinema fills the section behind, dimmed to warm black, its screen glowing at the top. Over it the eyebrow, h2 and one sentence, then an amber-ruled ledger with one row per open question: what the operator asks, what Forge answers with its source, and the amber Not decided yet status at the right. A different shape from the dialogue threads on Features and in the desk below.",
+          "hierarchy": "1 the h2; 2 the ledger of open questions and their amber status; 3 the empty cinema behind.",
+          "background": "Warm black with a soft amber light at the left.",
+          "typography": "Familjen Grotesk 700 questions at the heading 3 size; Instrument Sans answers on print white; the column labels and statuses in Instrument Sans 700 tracked capitals.",
+          "responsive": {
+            "desktop": "900 px and up: the ledger in three columns, question, answer and status.",
+            "tablet": "Under 900 px: each row stacks, question, answer, then status.",
+            "mobile": "Stacked: the heading, then each row as question, answer and status, the cinema dim behind."
+          },
+          "transition": {
+            "toNext": "The closing join section follows.",
+            "device": "The same."
+          },
+          "visual": {
+            "archetype": "custom",
+            "focalPoint": "The amber-ruled ledger of open questions over the empty cinema.",
+            "layers": {
+              "back": "The real empty-cinema still, dimmed to warm black.",
+              "mid": "A dark fade from the screen at the top to the seats.",
+              "front": "The heading and the amber-ruled ledger."
+            },
+            "imageTreatment": "A real still from the licensed empty-cinema clip, full bleed behind the section, graded sepia and dark.",
+            "interaction": "None: the open questions are simply listed, each with its amber Not decided yet status.",
+            "transitionIn": "The ledger rows appear with the page; nothing hides them.",
+            "mobileComposition": "The heading, then each open question stacked with its answer and status."
+          }
+        },
+        {
+          "pattern": "statement",
+          "motion": [],
+          "contentBucket": "resourceHub",
+          "media": "photo",
+          "id": "questions-sources",
+          "purpose": "Interest: why the answers can be trusted. The four sources every answer comes from, with how many answers each one backs.",
+          "funnel": "desire",
+          "hierarchyStep": 4,
+          "assets": [
+            "questions-prints"
+          ],
+          "composition": "A full-width section, a different shape from its neighbours: the eyebrow, h2 and one sentence, then one ruled ledger across the width, each row a source, what it covers and how many answers it backs. The real prints photograph sits behind the ledger in the red light, bleeding off the right edge.",
+          "hierarchy": "1 the h2; 2 the ledger of four sources with their counts; 3 the prints behind it.",
+          "background": "Warm black with the safelight-red light behind the photograph.",
+          "typography": "h2 in Familjen Grotesk 700 at display size; the sentence in Instrument Sans 400.",
+          "responsive": {
+            "desktop": "1024 px and up: 7 columns of copy, 5 of photograph.",
+            "tablet": "Stacked.",
+            "mobile": "Stacked: copy, button, photograph."
+          },
+          "transition": {
+            "toNext": "The footer follows.",
+            "device": "The same."
+          },
+          "visual": {
+            "archetype": "custom",
+            "focalPoint": "The full-width ledger of four sources in the red light of the prints behind it.",
+            "layers": {
+              "back": "Warm black and the red light.",
+              "mid": "The framed prints photograph.",
+              "front": "The h2, sentence and button."
+            },
+            "imageTreatment": "A real photograph, framed, at 4:3.",
+            "interaction": "None: a ledger to read, with each source name linked to nothing.",
+            "transitionIn": "None: the ledger is simply there.",
+            "mobileComposition": "The heading, then the ledger rows stacked, the prints dim behind."
+          }
+        },
+        {
+          "id": "questions-desk",
+          "purpose": "Interest and desire: every question as a dialogue between the operator and Forge, grouped, searchable, each answer naming its source.",
+          "pattern": "editorial-split",
+          "assets": [
+            "questions-faces"
+          ],
+          "visual": {
+            "archetype": "custom",
+            "focalPoint": "The current exchange: the operator asks, Forge answers.",
+            "layers": {
+              "back": "Warm black with a soft light wash.",
+              "mid": "The thread of exchanges with the two speakers.",
+              "front": "The sticky topic index and the search field."
+            },
+            "imageTreatment": "Two real stills as round portraits: a person at a computer from behind for the operator, a projector mechanism for Forge.",
+            "interaction": "Typing in the search field filters the questions; a topic link scrolls to its group.",
+            "transitionIn": "Each exchange wipes in as it enters the view, the answer a beat after the question.",
+            "mobileComposition": "The index becomes a row of topic links above the thread."
+          },
+          "composition": "Split. Left, sticky on desktop: the h2, a search field, the topic index with counts. Right: every question as a conversation between the operator and Forge, grouped by topic under a ruled heading; each answer names its source.",
+          "hierarchy": "1 the dialogue; 2 the topic index and search; 3 the Join the waitlist button, the page's action.",
+          "background": "Warm black with a faint amber light at the upper left.",
+          "typography": "Topic headings in Familjen Grotesk 700; questions in Familjen Grotesk 700; answers in Instrument Sans 400 on print white.",
+          "motion": [],
+          "responsive": {
+            "desktop": "1024 px and up: 3 columns of index, 8 of dialogue.",
+            "tablet": "Stacked: index as a row of topic links, then the dialogue.",
+            "mobile": "As tablet."
+          },
+          "transition": {
+            "toNext": "The footer follows.",
+            "device": "The same."
+          },
+          "funnel": "action",
+          "contentBucket": "resourceHub",
+          "hierarchyStep": 6,
+          "media": "photo"
+        }
+      ]
+    }
+  ]
+}

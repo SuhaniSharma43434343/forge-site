@@ -1,0 +1,120 @@
+---
+// Scene 2, What Forge is. Redesigned by hand (2026-11-14, operator: "what is this section", "improvise
+// this section"): a real input and a real output instead of a dimmed wall of screenshots. On the left the
+// three lines; on the right a real Forge brief (Cold Cafe Brew, a sample brief, quoted from its
+// intake/brief.json) laid over the real site Forge built from it. Below, the seven approvals as one
+// straight ledger: code, name, and a fixer-green mark, aligned on a single rule.
+// Props: id, eyebrow, headline, body, items, note.
+import BrowserFrame from '../../components/showcase/BrowserFrame.astro';
+
+const {
+  id = 'home-what-forge-is',
+  eyebrow = 'What Forge is',
+  headline = 'Forge turns a brief into a finished website.',
+  body = ['AI agents research, design, write and build it.', 'You approve it at seven gates. Nothing ships without your stamp.'],
+  items = [
+    { title: 'B1', text: 'Brief, plan and estimate' },
+    { title: 'B2', text: 'Design direction' },
+    { title: 'B3', text: 'Copy, locked word for word' },
+    { title: 'B4', text: 'Paid assets and plugins' },
+    { title: 'B5', text: 'Integrations' },
+    { title: 'B6', text: 'The preview' },
+    { title: 'B7', text: 'Production deploy' },
+  ],
+  note = 'Not a one-click generator. Nothing important happens until the operator approves it.',
+} = Astro.props;
+// From workspace/cold-cafe-brew/intake/brief.json (a Forge sample brief).
+const brief = [
+  ['Business', 'Cold Cafe Brew, Alkapuri, Vadodara'],
+  ['Goal', 'Get orders through the WhatsApp button and the Swiggy and Zomato links'],
+  ['Audience', 'Young people and families in and around Alkapuri who meet friends over coffee'],
+  ['Tone', 'Warm, cozy, premium but not fancy'],
+  ['Pages', '/ · /menu · /our-story · /visit'],
+];
+---
+<section class="what grain radial-light" id={id} aria-labelledby={`${id}-title`} data-archetype="browser-frame-showcase">
+  <div class="what__glow" aria-hidden="true"></div>
+  <div class="wrap what__grid">
+    <div class="what__copy">
+      <p class="what__eyebrow">{eyebrow}</p>
+      <h2 id={`${id}-title`} class="what__h" data-motion="reveal-lines"><span data-line>{headline}</span></h2>
+      {body.map((line) => <p class="what__line">{line}</p>)}
+    </div>
+
+    <figure class="what__demo" data-asset="compare-slate">
+      <div class="what__site">
+        <BrowserFrame url="cold-cafe-brew · built by Forge" label="The Cold Cafe Brew site Forge built from the brief" ratio="16/10">
+          <img src="/showcase/cold-cafe-brew-home.jpg" width="1440" height="900" alt="The Cold Cafe Brew home page built by Forge" loading="lazy" decoding="async" />
+        </BrowserFrame>
+        <span class="what__tag what__tag--out">The website</span>
+      </div>
+      <div class="what__brief" role="group" aria-label="The brief it was built from">
+        <p class="what__brief-head"><span>Brief</span><span>sample · B1</span></p>
+        <dl>
+          {brief.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <span class="what__tag what__tag--in">The brief</span>
+      </div>
+      <figcaption class="sr-only">A real Forge sample brief for Cold Cafe Brew beside the website Forge built from it.</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <ol class="what__ledger" data-asset="gate-lamp-set" aria-label="The seven approvals">
+      {items.map((it) => (
+        <li class="what__gate" data-motion="stamp-drop" data-stamp-on="view">
+          <span class="what__code">{it.title}</span>
+          <span class="what__label">{it.text}</span>
+          <span class="what__mark" aria-hidden="true">you approve it</span>
+        </li>
+      ))}
+    </ol>
+    <p class="what__not" data-asset="source-chip">{note}</p>
+  </div>
+</section>
+
+<style>
+  .what { position: relative; overflow: clip; padding-block: var(--s-9); background: var(--color-sunken); color: var(--color-ink); scroll-margin-top: 6.5rem; }
+  .what__glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 60% at 78% 40%, rgba(236, 106, 79, 0.16), transparent 70%), radial-gradient(100% 100% at 50% 50%, transparent 55%, rgba(10, 6, 5, 0.7)); }
+  .what__grid { position: relative; display: grid; gap: var(--s-7); align-items: center; }
+  .what__eyebrow { font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); margin: 0 0 var(--s-4); }
+  .what__h { font: 700 var(--t-h2)/1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 var(--s-5); max-width: 13ch; }
+  .what__line { font: 500 clamp(1.25rem, 1rem + 0.9vw, 1.6rem)/1.35 var(--font-display); margin: 0 0 var(--s-3); max-width: 26ch; color: var(--color-ink); }
+  .what__line + .what__line { color: var(--color-muted); }
+
+  /* The demonstration: the real site, with the real brief laid over its lower left corner. */
+  .what__demo { position: relative; margin: 0; padding: 0 0 var(--s-7) var(--s-6); }
+  .what__site { position: relative; }
+  .what__site :global(img) { object-position: top; }
+  .what__brief { position: absolute; left: 0; bottom: 0; width: min(78%, 360px); padding: var(--s-4) var(--s-4) var(--s-5); background: #f4ece0; color: #1b1310; border-radius: 3px; transform: rotate(-2.5deg); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(0, 0, 0, 0.06); }
+  .what__brief-head { display: flex; justify-content: space-between; margin: 0 0 var(--s-3); padding-bottom: var(--s-2); border-bottom: 1px solid rgba(27, 19, 16, 0.2); font: 700 0.8rem/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; }
+  .what__brief-head span:last-child { color: #a0412a; }
+  .what__brief dl { margin: 0; display: grid; gap: 8px; }
+  .what__brief dl div { display: grid; grid-template-columns: 5.2rem 1fr; gap: 8px; }
+  .what__brief dt { font: 700 0.78rem/1.5 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: #6a5a4e; }
+  .what__brief dd { margin: 0; font: 500 0.9rem/1.4 var(--font-body); }
+  .what__tag { position: absolute; padding: 6px 10px; border-radius: 4px; font: 700 0.78rem/1 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+  .what__tag--in { right: -10px; top: -14px; background: #1b1310; color: #f4ece0; }
+  .what__tag--out { right: 12px; top: -14px; background: var(--color-signal); color: #1b1310; }
+
+  /* The seven approvals, one straight ledger on a single rule. */
+  .what__ledger { list-style: none; margin: var(--s-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 2px solid var(--color-signal); }
+  .what__gate { display: grid; align-content: start; gap: 6px; padding: var(--s-4) var(--s-3) 0 0; border-right: 1px solid var(--color-rule); }
+  .what__gate:last-child { border-right: 0; }
+  .what__gate + .what__gate { padding-left: var(--s-3); }
+  .what__code { font: 700 clamp(1.6rem, 1.2rem + 1vw, 2.2rem)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+  .what__label { font: 600 0.95rem/1.3 var(--font-body); color: var(--color-ink); }
+  .what__mark { font: 700 0.68rem/1.3 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-stamp, #8fb59a); }
+  .what__not { margin: var(--s-5) 0 0; color: var(--color-muted); font-size: 1.0625rem; max-width: 52ch; }
+
+  @media (min-width: 1024px) { .what__grid { grid-template-columns: 5fr 7fr; } }
+  @media (max-width: 1023px) { .what__ledger { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--s-4); } .what__gate:nth-child(4) { border-right: 0; } }
+  @media (max-width: 639px) {
+    .what__demo { padding: 0 0 var(--s-5); }
+    .what__brief { position: relative; width: auto; margin: calc(var(--s-6) * -1) var(--s-3) 0; transform: rotate(-1.5deg); }
+    .what__ledger { grid-template-columns: 1fr; }
+    .what__gate { grid-template-columns: 3rem 1fr; align-items: baseline; padding: var(--s-3) 0; border-right: 0; border-bottom: 1px solid var(--color-rule); }
+    .what__gate + .what__gate { padding-left: 0; }
+    .what__mark { grid-column: 2; }
+  }
+</style>

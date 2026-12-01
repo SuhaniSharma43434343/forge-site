@@ -1,0 +1,6 @@
+{
+  "approach": "APP-03",
+  "name": "Interactive 3D Website",
+  "note": "Operator approved the storyboard in chat ('Yes, build it'), whose slate and production notes say APP-02 cinematic scroll + APP-03 3D scenes. Forge allows that pairing as APP-03 primary combined with APP-02 (registry/methodologies/APP-03.json compatibleWith APP-02).",
+  "chosenAt": "2026-11-13T07:43:09.960Z"
+}

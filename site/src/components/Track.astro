@@ -1,0 +1,26 @@
+---
+// The 2 px track as a divider: a rail with a sprocket tick every 24 px, drawn in currentColor (so it works on
+// enamel and on paper), optionally ending in a square terminal lamp. Horizontal from 640 px up and
+// vertical on a phone; one component draws both and CSS picks. It draws itself once as it enters
+// the view (data-motion="track-draw", wired in src/lib/motion.js) and is fully drawn without script
+// or under reduced motion. Decorative, so aria-hidden.
+// Props: end (square terminal lamp), steel (steel instead of the section colour), draw (false to
+// keep it still), class (use "track--edge" to pin the vertical track to a phone's left edge).
+const { end = false, steel = false, draw = true, class: extra = '' } = Astro.props;
+---
+<div class:list={['track', steel && 'track--steel', extra]} data-motion={draw ? 'track-draw' : undefined} aria-hidden="true">
+  <div class="track__h">
+    <svg preserveAspectRatio="none" focusable="false" shape-rendering="crispEdges">
+      <line x1="0" y1="12" x2="100%" y2="12" stroke="currentColor" stroke-width="2" />
+      <line x1="1" y1="12" x2="100%" y2="12" stroke="currentColor" stroke-width="10" stroke-dasharray="2 22" />
+    </svg>
+    {end && <span class="track__end"></span>}
+  </div>
+  <div class="track__v">
+    <svg preserveAspectRatio="none" focusable="false" shape-rendering="crispEdges">
+      <line x1="12" y1="0" x2="12" y2="100%" stroke="currentColor" stroke-width="2" />
+      <line x1="12" y1="1" x2="12" y2="100%" stroke="currentColor" stroke-width="10" stroke-dasharray="2 22" />
+    </svg>
+    {end && <span class="track__end"></span>}
+  </div>
+</div>

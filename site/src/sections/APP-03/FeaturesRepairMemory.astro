@@ -1,0 +1,92 @@
+---
+// features-repair-memory: a tabbed terminal demo of four real commands over projector footage.
+const { id = 'features-repair-memory', eyebrow, headline = '', subheadline, body = [], items = [], note } = Astro.props;
+---
+<section class="ft-rm section section--enamel section--crop" id={id} aria-labelledby={`${id}-title`} data-archetype="tabbed-demo">
+  <div class="ft-rm__bg" data-asset="track-diagram" aria-hidden="true">
+    <img src="/media/posters/projector-mechanism-856593.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+    <video muted loop playsinline preload="none" data-poster="/media/posters/projector-mechanism-856593.jpg" data-inview-video><source src="/media/video/projector-mechanism-856593.mp4" type="video/mp4" /></video>
+  </div>
+  <div class="wrap">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2 id={`${id}-title`}>{headline}</h2>
+    {subheadline && <p class="lead">{subheadline}</p>}
+    <div class="ft-rm__demo" data-motion="compare-switch-swap">
+      <div class="ft-rm__tabs" role="tablist" aria-label="Commands">
+        <span class="ft-rm__ind" aria-hidden="true"></span>
+        {items.map((item, i) => (
+          <button class="ft-rm__tab" type="button" role="tab" id={`${id}-tab-${i}`} aria-controls={`${id}-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{item.title}</button>
+        ))}
+      </div>
+      <div data-compare-panels class="ft-rm__panels">
+        {items.map((item, i) => (
+          <div class="ft-rm__panel" role="tabpanel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`}>
+            <p class="ft-rm__note" data-line>{item.text}</p>
+            <div class="panel terminal ft-rm__term">
+              <div class="terminal__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="terminal__body">
+                <p class="ft-rm__line" data-line><span class="label" aria-hidden="true">$</span> {item.meta}</p>
+                {(item.output ?? []).map((t) => <p class="ft-rm__line ft-rm__out" data-line>{t}</p>)}
+                <span class="terminal__cursor" aria-hidden="true"></span>
+              </div>
+            </div>
+            {i === 0 && body.map((t) => <p class="ft-rm__extra">{t}</p>)}
+          </div>
+        ))}
+      </div>
+    </div>
+    {note && <p class="caption ft-rm__foot">{note}</p>}
+  </div>
+</section>
+
+<style>
+  .ft-rm__bg { position: absolute; inset: 0 0 0 33%; z-index: -2; opacity: .35; filter: saturate(.7) sepia(.3); mask-image: linear-gradient(90deg, transparent, #000 40%); }
+  .ft-rm__bg img, .ft-rm__bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ft-rm__tabs { position: relative; display: flex; gap: 4px; width: max-content; max-width: 100%; margin: var(--s-7) auto calc(var(--s-5) * -1); padding: 4px; overflow-x: auto; background: var(--color-raised); border: 1px solid var(--color-rule-strong); border-radius: 999px; position: relative; z-index: 2; scrollbar-width: none; }
+  .ft-rm__tab { position: relative; z-index: 1; min-height: 44px; padding: 0 var(--s-5); border: 0; border-radius: 999px; background: none; color: var(--color-muted); font: 700 var(--t-button)/1 var(--font-display); cursor: pointer; transition: color 200ms; }
+  .ft-rm__tab:hover, .ft-rm__tab[aria-selected="true"] { color: var(--color-ink); }
+  .ft-rm__ind { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: var(--w, 0); translate: var(--x, 0) 0; border-radius: 999px; background: var(--color-raised-active); box-shadow: inset 0 0 0 1px var(--color-signal); transition: translate 240ms var(--ease-out), width 240ms var(--ease-out); }
+  .ft-rm__panel { display: grid; gap: var(--s-5); padding-top: var(--s-7); }
+  .ft-rm__term { padding: 0; border-color: var(--color-rule-strong); box-shadow: var(--elevation-3); }
+  .ft-rm__line { margin: 0 0 var(--s-2); max-width: none; overflow-wrap: anywhere; }
+  .ft-rm__note { font-size: var(--t-body); max-width: 30rem; margin: 0; }
+  .ft-rm__out { color: var(--color-muted); white-space: pre-wrap; }
+  .ft-rm__extra { grid-column: 1 / -1; margin: 0; color: var(--color-muted); font-size: 0.95rem; max-width: 60ch; }
+  .terminal__cursor { animation: ft-blink 1s steps(2) infinite; }
+  @keyframes ft-blink { 50% { opacity: 0; } }
+  .ft-rm__foot { margin-top: var(--s-6); color: var(--color-muted); }
+  @media (min-width: 1024px) {
+    .ft-rm__panel { grid-template-columns: 4fr 8fr; align-items: start; }
+    .ft-rm__term { margin-right: -24px; }
+    .ft-rm__tabs { margin-left: auto; margin-right: 0; }
+  }
+  /* On a phone the four tabs sit in a 2 by 2 grid, so none slides out of view (audit, 2026-11-14). */
+  @media (max-width: 639px) { .ft-rm__bg { inset: 0; } .ft-rm__tabs { margin-inline: 0; display: grid; grid-template-columns: 1fr 1fr; width: 100%; border-radius: 22px; overflow: visible; } .ft-rm__ind { display: none; } .ft-rm__tab[aria-selected="true"] { background: var(--color-raised-active); box-shadow: inset 0 0 0 1px var(--color-signal); } }
+  /* Reduced motion: every command's panel stays visible, stacked, so every word can be read. */
+  @media (prefers-reduced-motion: reduce) {
+    .ft-rm__panels { display: grid; gap: var(--s-6); }
+    .ft-rm__panels > .ft-rm__panel { grid-area: auto !important; }
+    .ft-rm__panels > .ft-rm__panel[data-active] { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+    .ft-rm__panels .ft-rm__line, .ft-rm__panels .ft-rm__note { opacity: 1 !important; transform: none !important; }
+    .terminal__cursor { animation: none; }
+  }
+  html[data-motion="reduced"] .ft-rm__panels { display: grid; gap: var(--s-6); }
+  html[data-motion="reduced"] .ft-rm__panels > .ft-rm__panel[data-active] { grid-area: auto !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+  html[data-motion="reduced"] .ft-rm__panels .ft-rm__line, html[data-motion="reduced"] .ft-rm__panels .ft-rm__note { opacity: 1 !important; transform: none !important; }
+</style>
+
+<script>
+  for (const demo of document.querySelectorAll<HTMLElement>('.ft-rm__demo')) {
+    const tabs = [...demo.querySelectorAll<HTMLElement>('[role="tab"]')];
+    const ind = demo.querySelector<HTMLElement>('.ft-rm__ind')!;
+    const move = () => {
+      const t = tabs.find((x) => x.getAttribute('aria-selected') === 'true') ?? tabs[0];
+      if (!t) return;
+      ind.style.setProperty('--x', `${t.offsetLeft}px`);
+      ind.style.setProperty('--w', `${t.offsetWidth}px`);
+    };
+    tabs.forEach((t) => new MutationObserver(move).observe(t, { attributes: true, attributeFilter: ['aria-selected'] }));
+    addEventListener('resize', move);
+    document.fonts?.ready.then(() => requestAnimationFrame(move));
+  }
+</script>

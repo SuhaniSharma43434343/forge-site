@@ -1,0 +1,46 @@
+---
+// questions-sources: the four sources every answer on the page comes from, with how many answers each backs
+// (counted from the questions in content/copy.json). A ruled ledger beside a framed real photograph.
+// Props: id, eyebrow, headline, subheadline, items [{ title, text, meta }].
+const { id = 'questions-sources', eyebrow, headline = '', subheadline, items = [] } = Astro.props;
+---
+<section class="qs" id={id} aria-labelledby={`${id}-title`} data-archetype="custom">
+  <figure class="qs__photo" data-asset="questions-prints" aria-hidden="true">
+    <img src="/media/photo/prints-drying-8114086.jpg" width="1600" height="1067" alt="" loading="lazy" decoding="async" />
+  </figure>
+  <div class="wrap qs__grid">
+    <div class="qs__left">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 id={`${id}-title`}>{headline}</h2>
+      {subheadline && <p class="qs__sub">{subheadline}</p>}
+    </div>
+    <ol class="qs__ledger">
+      {items.map((it) => (
+        <li class="qs__row">
+          <p class="qs__name">{it.title}</p>
+          <p class="qs__text">{it.text}</p>
+          <p class="qs__count">{it.meta}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  /* A different shape from its neighbours (visual review, 2026-11-14): one full-width ledger under the heading, in
+     the red light, with the real prints photograph behind it, bleeding off the right edge. */
+  .qs { position: relative; overflow: clip; isolation: isolate; color: var(--color-ink); background: radial-gradient(45% 60% at 100% 40%, rgba(236, 106, 79, 0.1), transparent 70%), var(--color-paper, #140d0b); padding-block: var(--s-8); border-top: 1px solid var(--color-rule); }
+  .qs__grid { display: grid; gap: var(--s-6); }
+  .qs__left { display: grid; gap: var(--s-4); min-width: 0; }
+  .qs h2 { margin: 0; max-width: 14ch; }
+  .qs__sub { margin: 0; color: var(--color-muted); max-width: 44ch; }
+  .qs__photo { position: absolute; z-index: -1; top: 0; bottom: 0; right: 0; width: min(62%, 900px); margin: 0; opacity: 0.38; mask-image: linear-gradient(90deg, transparent, #000 45%); }
+  .qs__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .qs__ledger { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--color-signal); min-width: 0; }
+  .qs__row { display: grid; gap: var(--s-2) var(--s-5); padding-block: var(--s-5); border-bottom: 1px solid var(--color-rule); }
+  .qs__name { margin: 0; font: 700 var(--t-h3)/1.1 var(--font-display); }
+  .qs__text { margin: 0; color: var(--color-muted); max-width: 52ch; }
+  .qs__count { margin: 0; font: 700 var(--t-label)/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-amber); font-variant-numeric: tabular-nums; }
+  @media (min-width: 768px) { .qs__row { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr) auto; align-items: baseline; } }
+  .qs__left { max-width: 46rem; }
+</style>

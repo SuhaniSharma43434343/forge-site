@@ -1,0 +1,254 @@
+{
+  "styleLock": "The darkroom that is also a small cinema (dir-darkroom, APP-03 with APP-02): warm black #160F0D ground, print white #F2E6DA and muted #B3A496 for type, safelight red #EC6A4F as the one live light, amber #D9A441 for what waits and fixer green #8FB59A for what is approved. Every light has a source (the red lamp, the projector beam, the lit screen), fine 4 to 8 percent grain, a vignette, no blue or purple cast. No photograph or video is generated for this site: every section is authored in SVG, CSS or Three.js, and the only pictures are Forge's own sample-brief build screenshots, which are evidence and are never recoloured.",
+  "prompts": [
+    {
+      "section": "home-stage",
+      "asset": "gate-lamp-set",
+      "format": "video",
+      "aspect": "16:9",
+      "durationSeconds": 8,
+      "prompt": "A person seen from behind at a desk in a dark room facing a lit monitor, a single red safelight lamp glowing at the side, camera static and low, figure lower centre-right, monitor bleeding past the right edge, lower-left third left in deep shadow for the headline, slow ambient motion, fine grain.",
+      "negative": "AI artefacts, warped hands, garbled or invented on-screen text, plastic skin, uncanny faces, blue or purple cast, neon, off-palette colour, stock-photo cliches, glowing hologram tropes, watermarks"
+    },
+    {
+      "section": "home-stage",
+      "asset": "compare-slate",
+      "format": "photo",
+      "aspect": "16:10",
+      "prompt": "Screenshot of the Cold Cafe Brew showroom-style home page, a real Forge sample-brief build shown in a monitor frame with a one pixel rim light, hero and headline legible, cropped so it bleeds off the frame edge, lit only by the screen in a dark room, unmodified pixels.",
+      "negative": "any recolouring or redrawn page content, invented text, AI artefacts, warped type, blur, fake browser chrome, off-palette colour, stock-photo cliches, watermarks"
+    },
+    {
+      "section": "home-stage",
+      "asset": "source-chip",
+      "format": "photo",
+      "aspect": "16:10",
+      "prompt": "Screenshot of the Harbor sample-brief home page, a real Forge build cropped to the top so the headline and hero read clearly, sitting in a monitor or tile frame with a thin rim light, dark room around it, unmodified pixels, the tracked-capital chip left to HTML.",
+      "negative": "any recolouring or redrawn page content, invented text, AI artefacts, warped type, blur, fake browser chrome, off-palette colour, stock-photo cliches, watermarks"
+    },
+    {
+      "section": "home-what-forge-is",
+      "asset": "compare-slate",
+      "format": "photo",
+      "aspect": "16:10",
+      "prompt": "Screenshot of the Cold Cafe Brew showroom-style home page, the largest of the hanging screens, a real Forge sample-brief build in a monitor frame with a one pixel rim light, hero legible, bleeding off the frame edge, lit only by the screen, unmodified pixels.",
+      "negative": "any recolouring or redrawn page content, invented text, AI artefacts, warped type, blur, fake browser chrome, off-palette colour, stock-photo cliches, watermarks"
+    },
+    {
+      "section": "home-what-forge-is",
+      "asset": "source-chip",
+      "format": "photo",
+      "aspect": "16:10",
+      "prompt": "Screenshot of the Harbor sample-brief home page, one of six real Forge builds, cropped to the top so headline and hero read, in a tile frame with a thin rim light and a dark room around it, unmodified pixels, build-name chip left to HTML.",
+      "negative": "any recolouring or redrawn page content, invented text, AI artefacts, warped type, blur, fake browser chrome, off-palette colour, stock-photo cliches, watermarks"
+    },
+    {
+      "section": "home-what-forge-is",
+      "asset": "gate-lamp-set",
+      "format": "video",
+      "aspect": "16:9",
+      "durationSeconds": 8,
+      "prompt": "Tight crop on a red safelight lamp glowing beside a dark desk, the lamp the only light source, soft red falloff across a wall and the edge of a lit monitor, camera locked off, gentle flicker, deep warm black shadows, fine grain, no people.",
+      "negative": "AI artefacts, warped hands, garbled or invented on-screen text, plastic skin, uncanny faces, blue or purple cast, neon, off-palette colour, stock-photo cliches, glowing hologram tropes, watermarks"
+    },
+    {
+      "section": "home-into-the-screen",
+      "asset": "track-diagram",
+      "format": "video",
+      "aspect": "16:9",
+      "durationSeconds": 10,
+      "prompt": "Close view of a film projector mechanism, metal sprockets and a lit gate turning slowly, a warm white beam cone cutting through dim air, shallow depth of field, camera locked off, red light leak on a diagonal, deep blacks and fine film grain, no people.",
+      "negative": "AI artefacts, warped hands, garbled or invented on-screen text, plastic skin, uncanny faces, blue or purple cast, neon, off-palette colour, stock-photo cliches, glowing hologram tropes, watermarks"
+    },
+    {
+      "section": "home-into-the-screen",
+      "asset": "compare-slate",
+      "format": "photo",
+      "aspect": "16:10",
+      "prompt": "Screenshot of the Cold Cafe Brew showroom-style home page seen as the lit screen the camera passes into, a real Forge sample-brief build, rim light on the top edge, hero legible, dark room around it, unmodified pixels.",
+      "negative": "any recolouring or redrawn page content, invented text, AI artefacts, warped type, blur, fake browser chrome, off-palette colour, stock-photo cliches, watermarks"
+    },
+    {
+      "section": "home-reel-opens",
+      "asset": "rail-diagram-16",
+      "format": "video",
+      "aspect": "16:9",
+      "durationSeconds": 10,
+      "prompt": "Close-up of film winding on a reel, the strip passing over the spool in slow steady motion, lit from one side by a warm lamp with a red wash from the lower left, shallow focus, dark surroundings, composed so a diagonal band can be cropped.",
+      "negative": "AI artefacts, warped hands, garbled or invented on-screen text, plastic skin, uncanny faces, blue or purple cast, neon, off-palette colour, stock-photo cliches, glowing hologram tropes, watermarks"
+    },
+    {
+      "section": "home-reel-opens",
+      "asset": "poster-seven",
+      "format": "photo",
+      "aspect": "3:4",
+      "prompt": "Close-up of a vintage film reel with film wound on it, lit softly from the left against a dark background, large in the lower-left third and cut by the left and bottom edges, amber highlights on the metal, warm black shadows, fine grain.",
+      "negative": "AI artefacts, warped text, plastic skin, uncanny faces, blue or purple cast, neon, off-palette colour, stock-photo cliches, watermarks, glossy product-shot look"
+    },
+    {
+      "section": "home-seven-frames",
+      "asset": "form-panel",
+      "format": "photo",
+      "aspect": "3:2",
+      "prompt": "Photographic prints hanging on a line to dry in a working darkroom under red safelight, shot slightly low, a few prints sharp near the left edge and the rest falling into shadow, warm black vignette, fine grain, no faces visible, no text.",
+      "negative": "AI artefacts, warped text, plastic skin, uncanny faces, blue or purple cast, neon, off-palette colour, stock-photo cliches, watermarks, perfect symmetry"
+    },
+    {
+      "section": "home-seven-frames",
+      "asset": "poster-sixteen",
+      "format": "photo",
+      "aspect": "3:2",
+      "prompt": "Black and white film negatives laid on a table with a loupe resting over one frame, shot from above at a slight angle, soft light from a light table below, negatives cut by the right edge, warm blacks and print white, fine grain.",
+      "negative": "AI artefacts, warped text, plastic skin, uncanny faces, blue or purple cast, neon, off-palette colour, stock-photo cliches, watermarks, invented frame content"
+    },
+    {
+      "section": "home-seven-frames",
+      "asset": "terminal-readout",
+      "format": "video",
+      "aspect": "16:9",
+      "durationSeconds": 10,
+      "prompt": "A person examining a strip of negative film held over a lit light table, hands steady, soft diffuse glow rising from below, face mostly out of frame, room dark around it, slow subtle movement, warm light with a red wash, fine grain.",
+      "negative": "AI artefacts, warped hands, garbled or invented on-screen text, plastic skin, uncanny faces, blue or purple cast, neon, off-palette colour, stock-photo cliches, glowing hologram tropes, watermarks"
+    },
+    {
+      "section": "home-seven-frames",
+      "asset": "failure-track-scenes",
+      "format": "video",
+      "aspect": "16:9",
+      "durationSeconds": 10,
+      "prompt": "A person in a darkroom lit only by red safelight moving a photographic print through a developing tray, tight on hands and tray, liquid rippling, an image slowly appearing on the paper, deep shadows, fine grain, no visible faces, no readable text.",
+      "negative": "AI artefacts, warped hands, garbled or invented on-screen text, plastic skin, uncanny faces, blue or purple cast, neon, off-palette colour, stock-photo cliches, glowing hologram tropes, watermarks"
+    },
+    {
+      "section": "home-seven-frames",
+      "asset": "source-chip",
+      "format": "photo",
+      "aspect": "16:10",
+      "prompt": "Screenshot of the Harbor sample-brief home page, a real Forge build shown as one of the seven frames, cropped to the hero, thin rim light, dark room around it, unmodified pixels, chip with the build name left to HTML.",
+      "negative": "any recolouring or redrawn page content, invented text, AI artefacts, warped type, blur, fake browser chrome, off-palette colour, stock-photo cliches, watermarks"
+    },
+    {
+      "section": "home-one-brief-four-films",
+      "asset": "approach-strip",
+      "format": "photo",
+      "aspect": "16:10",
+      "prompt": "Screenshot of the Cold Cafe Brew home page in the APP-01 starter style, a real Forge sample-brief build cropped to the hero of the page, hanging as one of four screens, thin top rim light, dark room around it, unmodified pixels.",
+      "negative": "any recolouring or redrawn page content, invented text, AI artefacts, warped type, blur, fake browser chrome, off-palette colour, stock-photo cliches, watermarks"
+    },
+    {
+      "section": "home-one-brief-four-films",
+      "asset": "compare-slate",
+      "format": "photo",
+      "aspect": "16:10",
+      "prompt": "Screenshot of the Cold Cafe Brew showroom-style home page, the APP-03 build of the same brief, a real Forge sample-brief build shown as the largest of four hanging screens, rim light on its top edge, unmodified pixels, dark room.",
+      "negative": "any recolouring or redrawn page content, invented text, AI artefacts, warped type, blur, fake browser chrome, off-palette colour, stock-photo cliches, watermarks"
+    },
+    {
+      "section": "features-hero",
+      "asset": "failure-track-scenes",
+      "format": "video",
+      "aspect": "16:9",
+      "durationSeconds": 10,
+      "prompt": "A person in a darkroom lit only by red safelight checking a photographic print in a developing tray, tight on hands and tray, slow ripples, image emerging on the paper, composed with space beside it for three text rows, deep shadows, fine grain.",
+      "negative": "AI artefacts, warped hands, garbled or invented on-screen text, plastic skin, uncanny faces, blue or purple cast, neon, off-palette colour, stock-photo cliches, glowing hologram tropes, watermarks"
+    },
+    {
+      "section": "features-pipeline",
+      "asset": "rail-diagram-16",
+      "format": "video",
+      "aspect": "21:9",
+      "durationSeconds": 10,
+      "prompt": "Close-up of film winding on a reel, the strip travelling along a thin horizontal band in slow steady motion, warm lamp from one side with a red wash, shallow focus, dark surroundings, framed to crop to a narrow band along a rail of seven steps.",
+      "negative": "AI artefacts, warped hands, garbled or invented on-screen text, plastic skin, uncanny faces, blue or purple cast, neon, off-palette colour, stock-photo cliches, glowing hologram tropes, watermarks"
+    },
+    {
+      "section": "features-pipeline",
+      "asset": "form-panel",
+      "format": "photo",
+      "aspect": "21:9",
+      "prompt": "Photographic prints hanging on a line in a darkroom under red safelight, a narrow strip with prints falling into warm black shadow at both ends, fine grain, a soft vignette, no faces and no readable text.",
+      "negative": "AI artefacts, warped text, plastic skin, uncanny faces, blue or purple cast, neon, off-palette colour, stock-photo cliches, watermarks, perfect symmetry"
+    },
+    {
+      "section": "features-pipeline",
+      "asset": "poster-sixteen",
+      "format": "photo",
+      "aspect": "3:2",
+      "prompt": "Black and white film negatives on a table with a loupe resting over one frame, lit softly from below by a light table, warm blacks and print white, a red rim along one edge, cut by the right viewport edge, fine grain.",
+      "negative": "AI artefacts, warped text, plastic skin, uncanny faces, blue or purple cast, neon, off-palette colour, stock-photo cliches, watermarks, invented frame content"
+    },
+    {
+      "section": "features-pipeline",
+      "asset": "source-chip",
+      "format": "photo",
+      "aspect": "16:10",
+      "prompt": "Screenshot of the Harbor sample-brief home page, a real Forge build shown as evidence of the finished step, cropped to the top so the hero reads, thin rim light, dark room around it, unmodified pixels, chip left to HTML.",
+      "negative": "any recolouring or redrawn page content, invented text, AI artefacts, warped type, blur, fake browser chrome, off-palette colour, stock-photo cliches, watermarks"
+    },
+    {
+      "section": "features-gates",
+      "asset": "form-panel",
+      "format": "photo",
+      "aspect": "3:2",
+      "prompt": "Photographic prints hanging on a line in a darkroom under red safelight, a few sharp near the left edge, the rest in shadow, warm black vignette, fine grain, no faces visible and no readable text, framed to sit beside a panel.",
+      "negative": "AI artefacts, warped text, plastic skin, uncanny faces, blue or purple cast, neon, off-palette colour, stock-photo cliches, watermarks, perfect symmetry"
+    },
+    {
+      "section": "features-gates",
+      "asset": "poster-sixteen",
+      "format": "photo",
+      "aspect": "3:2",
+      "prompt": "Black and white film negatives laid on a light table with a loupe over one frame, the base of a contact sheet, natural brightness inside a bounded slab with soft falloff into warm black, print white highlights, fine grain.",
+      "negative": "AI artefacts, warped text, plastic skin, uncanny faces, blue or purple cast, neon, off-palette colour, stock-photo cliches, watermarks, invented frame content"
+    },
+    {
+      "section": "features-approaches",
+      "asset": "approach-strip",
+      "format": "photo",
+      "aspect": "16:10",
+      "prompt": "Screenshot of the Cold Cafe Brew home page in the APP-01 starter style, a real Forge sample-brief build cropped to the hero as a bento tile, cut by the tile edge, thin top rim light, unmodified pixels, approach chip left to HTML.",
+      "negative": "any recolouring or redrawn page content, invented text, AI artefacts, warped type, blur, fake browser chrome, off-palette colour, stock-photo cliches, watermarks"
+    },
+    {
+      "section": "features-approaches",
+      "asset": "poster-seven",
+      "format": "photo",
+      "aspect": "3:4",
+      "prompt": "Close-up of a vintage film reel with film wound on it, lit softly from the left against a dark background, masked to a corner of a tall tile, amber highlights on the metal, warm black shadows, red rim light, fine grain.",
+      "negative": "AI artefacts, warped text, plastic skin, uncanny faces, blue or purple cast, neon, off-palette colour, stock-photo cliches, watermarks, glossy product-shot look"
+    },
+    {
+      "section": "questions-hero",
+      "asset": "questions-reel",
+      "format": "video",
+      "aspect": "16:9",
+      "durationSeconds": 8,
+      "prompt": "A film projector mechanism turning in close up, sprockets and gate lit warm from one side, the rest falling to warm black; static camera, slow mechanical motion, the machine at the right of the frame and the left half dark for a headline. Already sourced as a licensed clip: media/video/projector-mechanism-856593.mp4; this prompt records the look.",
+      "negative": "AI artefacts, warped hands, garbled or invented on-screen text, plastic skin, uncanny faces, blue or purple cast, neon, off-palette colour, stock-photo cliches, glowing hologram tropes, watermarks"
+    },
+    {
+      "section": "questions-desk",
+      "asset": "questions-faces",
+      "format": "photo",
+      "aspect": "4:3",
+      "prompt": "A person seen from behind at a desk facing a lit monitor in a dark room, a red lamp beside them, cropped round. Already sourced as a still of the licensed clip media/video/creator-desk-8888780.mp4; this prompt records the look.",
+      "negative": "any recolouring or redrawn page content, invented text, AI artefacts, warped type, blur, fake browser chrome, off-palette colour, stock-photo cliches, watermarks"
+    },
+    {
+      "section": "questions-open",
+      "asset": "questions-room",
+      "format": "photo",
+      "aspect": "4:3",
+      "prompt": "An empty cinema from the back rows, the screen glowing, the seats in warm shadow. Already sourced as a still of the licensed clip media/video/cinema-empty-7988642.mp4; this prompt records the look.",
+      "negative": "any recolouring or redrawn page content, invented text, AI artefacts, warped type, blur, fake browser chrome, off-palette colour, stock-photo cliches, watermarks"
+    },
+    {
+      "section": "questions-sources",
+      "asset": "questions-prints",
+      "format": "photo",
+      "aspect": "4:3",
+      "prompt": "Photographs hanging to dry on a line in a darkroom under red safelight. Already sourced as the licensed photo media/photo/prints-drying-8114086.jpg; this prompt records the look.",
+      "negative": "any recolouring or redrawn page content, invented text, AI artefacts, warped type, blur, fake browser chrome, off-palette colour, stock-photo cliches, watermarks"
+    }
+  ]
+}

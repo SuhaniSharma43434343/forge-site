@@ -1,0 +1,9 @@
+---
+// The poster numeral or word: one per page (the 7 on Home, the 16 on Features), set at poster scale
+// in taupe and cropped by the section or viewport edge. Decorative and aria-hidden: state the same
+// fact in text beside it. Put it in a section with .section--crop (or overflow: clip) and offset it
+// with margin or transform on a wrapper; it adds no position of its own.
+// Props: value ("7", "16"), class.
+const { value, class: extra = '' } = Astro.props;
+---
+<span class:list={['poster', extra]} aria-hidden="true">{value}</span>

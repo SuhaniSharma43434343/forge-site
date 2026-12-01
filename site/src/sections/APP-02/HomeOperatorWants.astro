@@ -1,0 +1,181 @@
+---
+// "Seven approvals, all yours": the approval sheet. A manila freight-paperwork form drawn in carbon line
+// work at a 3 degree tilt (authored SVG, aria-hidden) fills columns 7 to 12 on the right and is cropped by
+// the right edge and the section's bottom edge. Along its foot sit seven empty stamp boxes B1 to B7 and,
+// an inch over the first, a square-handled rubber stamp held in carbon line work, not yet pressed (it rises
+// a few pixels as the section enters and settles). The poster 7 (taupe, grain mask, aria-hidden) shows above
+// and to the right of the sheet's corner, cropped by the right edge. The statement overlaps the sheet's
+// left edge by about 80 px, on top, with the sheet's left margin left clear of marks. Three short lines,
+// You want, You need and Do first, sit beneath in columns 2 to 6 with tracked slate labels, no cards.
+// A sprocket-tick track crosses the full width at the vertical middle, behind the sheet.
+// Props: id, eyebrow, headline, body, note.
+import FrameStrip from '../../components/FrameStrip.astro';
+import Track from '../../components/Track.astro';
+import PosterNumber from '../../components/PosterNumber.astro';
+
+const { id = 'home-operator-wants', eyebrow, headline, body = [], note } = Astro.props;
+// "You want: agents ..." -> the lead-in is the slate label, the rest is the sentence; the text stays whole.
+// `code` spans in the copy render as <code>; the text itself stays unbroken.
+const rich = (s) => String(s ?? '').split('`').map((t, i) => ({ t, code: i % 2 === 1 }));
+const lead = (line) => {
+  const at = String(line).indexOf(':');
+  return at > 0 && at < 12 ? [String(line).slice(0, at + 1), String(line).slice(at + 1)] : ['', String(line)];
+};
+const boxes = [1, 2, 3, 4, 5, 6, 7];
+---
+<section class="section section--paper radial-light grain ow" id={id} aria-labelledby={`${id}-title`} data-archetype="custom">
+  <div class="ow__strip" data-asset="track-diagram" aria-hidden="true"><FrameStrip /></div>
+  <div class="ow__tick" aria-hidden="true"><Track steel /></div>
+  <div class="ow__poster" data-asset="poster-seven"><PosterNumber value="7" /></div>
+
+  <div class="wrap wrap--stage ow__wrap">
+    <div class="ow__statement">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 id={`${id}-title`}>{headline}</h2>
+    </div>
+
+    <div class="ow__art" aria-hidden="true" data-visual="approval-sheet">
+      <svg class="ow__sheet" viewBox="0 0 700 580" width="700" height="580" focusable="false">
+        <g transform="rotate(3 350 290)">
+          <rect class="sh-paper" x="14" y="14" width="672" height="560" />
+          <rect class="sh-rule sh-heavy" x="150" y="56" width="500" height="10" />
+          <rect class="sh-bar" x="150" y="92" width="320" height="8" />
+          <rect class="sh-bar" x="150" y="116" width="240" height="8" />
+          <rect class="sh-bar" x="500" y="92" width="150" height="8" />
+          <path class="sh-line" d="M150 152 H650 M150 188 H650 M150 224 H650 M150 260 H650" />
+          <path class="sh-line" d="M360 152 V260 M520 152 V260" />
+          <rect class="sh-bar" x="170" y="166" width="120" height="8" />
+          <rect class="sh-bar" x="380" y="202" width="100" height="8" />
+          <rect class="sh-bar" x="540" y="238" width="90" height="8" />
+          <path class="sh-line sh-foot" d="M40 392 H660" />
+          <g data-asset="gate-lamp-set">
+            {boxes.map((n, i) => (
+              <g transform={`translate(${52 + i * 88} 408)`}>
+                <rect class="sh-box" x="0" y="0" width="60" height="60" />
+                <text class="sh-code" x="30" y="86" text-anchor="middle">{`B${n}`}</text>
+              </g>
+            ))}
+          </g>
+          <g class="ow__stamp" data-asset="stamp-mark" data-motion="stamp-drop" data-stamp-on="none">
+            <ellipse class="sh-shadow" cx="86" cy="338" rx="64" ry="9" />
+            <rect class="sh-held sh-pad" x="30" y="318" width="112" height="16" />
+            <rect class="sh-held sh-handle" x="62" y="158" width="48" height="58" rx="22" />
+            <rect class="sh-held" x="76" y="216" width="20" height="40" />
+            <rect class="sh-held sh-plate" x="38" y="256" width="96" height="40" />
+            <rect class="sh-held sh-rubber" x="46" y="296" width="80" height="18" />
+            <path class="sh-line" d="M70 172 H102 M70 186 H102" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="ow__lines">
+      {body.map((line) => {
+        const [label, rest] = lead(line);
+        return (
+          <p class="ow__line">
+            {label ? <strong class="label ow__label">{label}</strong> : null}{rich(rest).map((x) => (x.code ? <code>{x.t}</code> : x.t))}
+          </p>
+        );
+      })}
+      {note && <p class="section-note ow__note" hidden style="display: none">{note}</p>}
+    </div>
+  </div>
+</section>
+
+<script>
+  // The held stamp rises a few pixels as the section enters and settles; once.
+  const sheet = document.querySelector<HTMLElement>('[data-section="home-operator-wants"] .ow__art');
+  const on = document.documentElement.dataset.motion === 'on' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (sheet && on && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      sheet.dataset.held = 'rise';
+    }, { threshold: 0.3 });
+    io.observe(sheet);
+  }
+</script>
+
+<style>
+  .ow {
+    background: var(--color-sunken);
+    overflow: clip;
+    padding-block: var(--s-9);
+    --light-x: 78%;
+    --light-y: 60%;
+    --light-size: 55%;
+    z-index: 1;
+  }
+  .ow__strip { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .ow__tick { position: absolute; z-index: 1; left: 0; right: 0; top: 50%; height: 24px; margin-top: -12px; pointer-events: none; display: none; }
+  .ow__poster { position: absolute; z-index: 1; right: -2%; top: calc(var(--t-poster) * -0.12); pointer-events: none; }
+  /* The hairline sits behind the text layer: the three lines carry the ground colour so it never strikes them. */
+  .ow__lines { background: var(--color-sunken); padding-block: var(--s-3); }
+  .ow__poster :global(.poster) {
+    background: var(--grain-ink) 0 0 / 180px 180px, linear-gradient(var(--color-secondary), var(--color-secondary));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .ow__wrap { position: relative; z-index: 2; display: grid; row-gap: var(--s-6); }
+  .ow__statement { position: relative; z-index: 3; }
+  .ow__statement h2 {
+    margin: 0; color: var(--color-ink);
+    font-size: clamp(3.25rem, 1.5rem + 5.4vw, 6.5rem); line-height: 0.9;
+  }
+  .ow__statement .eyebrow { margin-bottom: var(--s-4); }
+
+  .ow__art { position: relative; z-index: 2; pointer-events: none; }
+  .ow__sheet { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 24px rgba(27, 23, 20, 0.22)); }
+  .sh-paper { fill: var(--color-raised); stroke: var(--color-ink); stroke-width: 2; }
+  .sh-rule { fill: var(--color-ink); }
+  .sh-bar { fill: var(--color-ink); opacity: 0.22; }
+  .sh-line { fill: none; stroke: var(--color-ink); stroke-width: 1.5; opacity: 0.4; }
+  .sh-foot { stroke-width: 2; opacity: 0.85; }
+  .sh-box { fill: var(--color-sunken); stroke: var(--color-ink); stroke-width: 2.5; }
+  .sh-code { font: 700 22px var(--font-display); letter-spacing: 0.14em; fill: var(--color-ink); }
+  .sh-held { fill: var(--color-raised); stroke: var(--color-ink); stroke-width: 3; stroke-linejoin: miter; }
+  .sh-plate { fill: var(--color-surface); }
+  .sh-handle { fill: var(--color-ink); }
+  .sh-rubber { fill: var(--color-ink); opacity: 0.85; }
+  .sh-pad { fill: var(--color-sunken); stroke-width: 2.5; }
+  .sh-shadow { fill: var(--color-ink); opacity: 0.22; }
+  .ow__stamp { transform-box: fill-box; }
+  [data-held="rise"] .ow__stamp { animation: ow-rise 560ms var(--ease-out) backwards; }
+  @keyframes ow-rise { from { transform: translateY(12px); } to { transform: translateY(0); } }
+
+  .ow__lines { position: relative; z-index: 3; display: grid; gap: var(--s-5); }
+  .ow__line {
+    margin: 0; padding-top: var(--s-4);
+    background: linear-gradient(var(--color-ink), var(--color-ink)) 0 0 / 100% 1px no-repeat;
+    font: 400 var(--t-lead)/1.45 var(--font-body); color: var(--color-ink);
+  }
+  .ow__label { display: block; margin-bottom: var(--s-2); color: var(--color-muted); }
+  .ow__note { margin: 0; color: var(--color-muted); max-width: 52ch; }
+
+  /* Phone: the sheet is cropped by the right edge below the statement (about 52 px), overlap cut to 24 px,
+     the poster 7 cropped by the right edge, the three lines stacked. */
+  @media (max-width: 639px) {
+    .ow { padding-top: var(--s-9); padding-bottom: var(--s-9); --t-poster: 8rem; }
+    .ow__poster { right: -6%; top: 0; }
+    .ow__wrap { padding-left: var(--s-3); }
+    .ow__statement h2 { font-size: 3.25rem; }
+    .ow__art { margin: calc(var(--s-5) * -1) calc(var(--margin) * -1 - 12%) 0 0; width: 112%; }
+  }
+  @media (min-width: 640px) {
+    .ow__tick { display: block; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .ow { --t-poster: 12rem; padding-top: calc(var(--s-9) + 4rem); }
+    .ow__statement { margin-right: 30%; }
+    .ow__art { width: 80%; margin: calc(var(--s-6) * -1) calc(var(--margin) * -1 - 10%) 0 auto; }
+  }
+  @media (min-width: 1024px) {
+    .ow { padding-block: var(--s-10); --t-poster: 34rem; min-height: 44rem; }
+    .ow__wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); align-items: start; }
+    .ow__statement { grid-column: 1 / 8; grid-row: 1; }
+    .ow__art { grid-column: 7 / -1; grid-row: 1 / span 2; margin-left: -140px; margin-right: calc(var(--margin) * -1 - 5%); margin-bottom: calc(var(--s-10) * -1.7); }
+    .ow__lines { grid-column: 2 / 7; grid-row: 2; }
+    .ow__poster { top: calc(var(--t-poster) * -0.06); right: 26%; }
+  }
+</style>

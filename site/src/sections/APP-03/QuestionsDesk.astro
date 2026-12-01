@@ -1,0 +1,93 @@
+---
+// questions-desk. Every question as a conversation between the operator and Forge, grouped by topic, each answer
+// naming its source. A sticky index on the left lists the topics with their counts and a search field filters
+// the questions; on a phone the index becomes a row of topic links above the thread.
+// Topic ids start with "topic-", never "<id>-": "questions-desk-what..." matched Forge's loose
+// key pattern (sk- plus 20 characters) in src/core/redact.mjs and the preview refused to start.
+// Props: id, speakers, searchLabel, empty, sourceLabel, items [{ title, text, meta (topic), source }], cta.
+import Dialogue from '../../components/Dialogue.astro';
+const { id = 'questions-desk', headline = '', speakers, searchLabel = 'Find a question', empty = '', sourceLabel = '', items = [], cta } = Astro.props;
+const groups = [];
+for (const it of items) {
+  let g = groups.find((x) => x.name === it.meta);
+  if (!g) groups.push((g = { name: it.meta, slug: it.meta.toLowerCase().replace(/[^a-z]+/g, '-'), items: [] }));
+  g.items.push(it);
+}
+---
+<section class="qd" id={id} aria-labelledby={`${id}-title`} data-archetype="custom" data-desk>
+  <div class="wrap qd__grid">
+    <aside class="qd__index">
+      <h2 id={`${id}-title`} class="qd__title">{headline}</h2>
+      <label class="qd__search">
+        <span>{searchLabel}</span>
+        <input type="search" id={`${id}-search`} autocomplete="off" data-desk-search />
+      </label>
+      <nav aria-label="Topics">
+        <ol>
+          {groups.map((g) => <li><a href={`#topic-${g.slug}`}><span>{g.name}</span><span class="qd__count">{g.items.length}</span></a></li>)}
+        </ol>
+      </nav>
+      {cta && <a class="btn btn--stage qd__cta" href={cta.href} data-motion="button-press">{cta.label}</a>}
+    </aside>
+    <div class="qd__thread">
+      {groups.map((g) => (
+        <section class="qd__group" id={`topic-${g.slug}`} aria-labelledby={`topic-${g.slug}-h`} data-desk-group>
+          <h3 id={`topic-${g.slug}-h`} class="qd__gname">{g.name}</h3>
+          <Dialogue speakers={speakers} items={g.items} sourceLabel={sourceLabel} idPrefix={`topic-${g.slug}`} showTopic={false} />
+        </section>
+      ))}
+      <p class="qd__empty" data-desk-empty hidden>{empty}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const desk of document.querySelectorAll<HTMLElement>('[data-desk]')) {
+    const input = desk.querySelector<HTMLInputElement>('[data-desk-search]')!;
+    const groups = [...desk.querySelectorAll<HTMLElement>('[data-desk-group]')];
+    const none = desk.querySelector<HTMLElement>('[data-desk-empty]')!;
+    input.addEventListener('input', () => {
+      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const g of groups) {
+        let inGroup = 0;
+        for (const ex of g.querySelectorAll<HTMLElement>('.dlg__ex')) {
+          const hit = words.every((w) => (ex.dataset.q ?? '').includes(w));
+          ex.hidden = !hit;
+          if (hit) { inGroup++; ex.classList.add('is-in'); }
+        }
+        g.hidden = inGroup === 0;
+        shown += inGroup;
+      }
+      none.hidden = shown > 0;
+    });
+  }
+</script>
+
+<style>
+  .qd { position: relative; background: radial-gradient(40% 50% at 0% 0%, rgba(217, 164, 65, 0.07), transparent 70%), var(--color-paper, #140d0b); color: var(--color-ink); padding-block: var(--s-7) var(--s-9); }
+  .qd__grid { display: grid; gap: var(--s-7); }
+  .qd__index { display: grid; gap: var(--s-5); align-content: start; }
+  .qd__title { margin: 0; font: 700 var(--t-h3)/1.1 var(--font-display); }
+  .qd__search { display: grid; gap: var(--s-2); font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
+  .qd__search input { min-height: 48px; padding: 0 var(--s-4); border: 1px solid var(--color-rule-strong, #4a3830); border-radius: 999px; background: var(--color-raised, #1f1815); color: var(--color-ink); font: 400 1rem/1 var(--font-body); letter-spacing: 0; text-transform: none; }
+  .qd__search input:focus-visible { outline: 3px solid var(--color-signal); outline-offset: 2px; }
+  .qd__index ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
+  .qd__index a { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; color: var(--color-ink); text-decoration: none; font: 700 1rem/1.2 var(--font-body); }
+  .qd__index a:hover span:first-child { color: var(--color-signal); }
+  .qd__count { font: 700 0.75rem/1 var(--font-body); color: var(--color-amber); font-variant-numeric: tabular-nums; }
+  .qd__cta { justify-self: start; }
+  .qd__thread { display: grid; gap: var(--s-9); min-width: 0; }
+  .qd__group { display: grid; gap: var(--s-6); scroll-margin-top: 7rem; }
+  .qd__gname { margin: 0; padding-bottom: var(--s-3); border-bottom: 2px solid var(--color-signal); font: 700 var(--t-h3)/1.1 var(--font-display); }
+  .qd__empty { margin: 0; color: var(--color-muted); }
+  .qd__group[hidden], .qd__empty[hidden] { display: none; }
+  .qd :global(.dlg__ex[hidden]) { display: none; }
+  @media (min-width: 1024px) {
+    .qd__grid { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); }
+    .qd__index { position: sticky; top: calc(var(--nav-h) + var(--s-6)); align-self: start; }
+    .qd__index ol { display: grid; gap: 0; border-top: 1px solid var(--color-rule); }
+    .qd__index li { border-bottom: 1px solid var(--color-rule); }
+    .qd__index a { width: 100%; justify-content: space-between; }
+  }
+</style>

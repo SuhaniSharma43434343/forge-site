@@ -1,0 +1,20 @@
+---
+// forge:generated-route: written by scripts/sync-content.mjs before each build. Do not edit; edit the page in content/pages.
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import SectionList from '../components/SectionList.astro';
+import S0 from '../sections/APP-03/FeaturesHero.astro';
+import S1 from '../sections/APP-03/FeaturesPipeline.astro';
+import S2 from '../sections/APP-03/FeaturesGates.astro';
+import S3 from '../sections/APP-03/FeaturesApproaches.astro';
+import S4 from '../sections/APP-03/FeaturesRepairMemory.astro';
+import S5 from '../sections/APP-03/FeaturesQuestions.astro';
+import S6 from '../sections/APP-03/FeaturesWaitlist.astro';
+
+const page = await getEntry('pages', "features");
+const { Content } = await render(page);
+const components = { "APP-03/FeaturesHero": S0, "APP-03/FeaturesPipeline": S1, "APP-03/FeaturesGates": S2, "APP-03/FeaturesApproaches": S3, "APP-03/FeaturesRepairMemory": S4, "APP-03/FeaturesQuestions": S5, "APP-03/FeaturesWaitlist": S6 };
+---
+<Base title={page.data.title} description={page.data.description}>
+  <SectionList page={page} Content={Content} components={components} />
+</Base>

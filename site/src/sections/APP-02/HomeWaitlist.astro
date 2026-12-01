@@ -1,0 +1,212 @@
+---
+// "The seventh stamp goes on the waitlist": the closing section. On the warm carbon projection ground, a
+// raised manila form panel (2 px carbon border, a 10 px chamfer on the top right, 12 px radius elsewhere,
+// tinted lift) in columns 3 to 10 holds the label Email, one sunken email field and the red Join the
+// waitlist bar. The seventh stamp lands across the chamfered corner on a manila slip that extends past the
+// panel, rotated 5 degrees and overlapping the edge by 24 px, so it never sits on bare carbon; it lands when
+// the visitor reaches the panel or submits. The Display h2 runs across the frame-counter strip and overlaps
+// the panel's top edge by 20 px. Below the panel, five question and answer pairs sit between hairlines,
+// always open. The poster wordmark is drawn once, in the footer, not here.
+//
+// The form is the "waitlist" form from src/site.json (same fields, required marks and .form-status as
+// APP-01/Form.astro). It posts with fetch to the form plugin's endpoint because the brief has no
+// destination yet: an empty or invalid required field is stopped before anything is sent, a 2xx answer
+// shows the success state, anything else shows the error state. Success is never shown without sending.
+// Props: id, eyebrow, headline, subheadline, body, items, note.
+import site from '../../site.json';
+import FrameStrip from '../../components/FrameStrip.astro';
+
+const { id = 'home-waitlist', eyebrow, headline, subheadline, body = [], items = [], note } = Astro.props;
+const formId = 'waitlist';
+const form = site.forms?.[formId];
+if (!form) throw new Error(`Form "${formId}" is not defined in src/site.json.`);
+const action = form.action ?? '/api/form?form=waitlist';
+// `code` spans in the copy render as <code>; the text itself stays unbroken.
+const rich = (s) => String(s ?? '').split('`').map((t, i) => ({ t, code: i % 2 === 1 }));
+---
+<section class="section section--enamel mesh-bg grain wl" id={id} aria-labelledby={`${id}-title`} data-archetype="custom">
+  <div class="wl__strip" data-asset="track-diagram" aria-hidden="true"><FrameStrip steel /></div>
+
+  <div class="wrap wrap--stage wl__wrap">
+    <header class="wl__head">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 id={`${id}-title`}>{headline}</h2>
+    </header>
+
+    <div class="wl__host stamp-host" data-stamp-card>
+      <div class="panel panel--lg panel--cut form-panel wl__panel" data-asset="form-panel" data-visual="form-panel">
+        {subheadline && <p class="lead wl__lead">{subheadline}</p>}
+        <form
+          class="form wl__form"
+          method="post"
+          action={action}
+          data-forge-form={formId}
+          aria-label={form.purpose}
+          novalidate
+        >
+          <div class="form__fields">
+            {form.fields.map((f) => (
+              <div class="field">
+                <label for={`${formId}-${f.name}`} class:list={[f.required && 'wl__req']}>{f.label}</label>
+                <input
+                  id={`${formId}-${f.name}`}
+                  name={f.name}
+                  type={f.type}
+                  required={f.required}
+                  aria-required={f.required ? 'true' : undefined}
+                  autocomplete={f.autocomplete}
+                />
+              </div>
+            ))}
+            <button class="btn btn--stage btn--block" type="submit" data-motion="button-press">{form.submitLabel}</button>
+          </div>
+          <p class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+        </form>
+        {body.map((line) => <p class="wl__help">{line}</p>)}
+      </div>
+
+      <span class="wl__slip" data-asset="stamp-mark">
+        <svg
+          class="stamp"
+          style="--stamp-rot: 5deg"
+          viewBox="0 0 220 112"
+          aria-hidden="true"
+          focusable="false"
+          data-motion="form-stamp-land"
+          data-stamp-on="view"
+          data-gate="7"
+          data-stamp-final
+        >
+          <g mask="url(#forge-stamp-rough)">
+            <rect class="wl__plate" x="2" y="2" width="216" height="108" stroke="currentColor" stroke-width="4" />
+            <rect x="10" y="10" width="200" height="92" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <text x="110" y="62" text-anchor="middle" fill="currentColor" font-family="Big Shoulders Display, Big Shoulders Display Fallback, Impact, sans-serif" font-weight="700" font-size="42" letter-spacing="3" textLength="176" lengthAdjust="spacingAndGlyphs">APPROVED</text>
+            <text x="110" y="89" text-anchor="middle" fill="currentColor" font-family="Big Shoulders Display, Big Shoulders Display Fallback, Impact, sans-serif" font-weight="700" font-size="20" letter-spacing="6" style="font-variant-numeric: tabular-nums">B7</text>
+          </g>
+        </svg>
+      </span>
+    </div>
+
+    <ul class="wl__qs" aria-label="Before you join">
+      {items.map((item) => (
+        <li class="wl__q">
+          <h3>{item.title}</h3>
+          <p>{rich(item.text).map((x) => (x.code ? <code>{x.t}</code> : x.t))}</p>
+          <span class="chip" data-asset="source-chip">{item.meta}</span>
+        </li>
+      ))}
+    </ul>
+    {note && <p class="wl__note" hidden style="display: none">{note}</p>}
+  </div>
+</section>
+
+<script>
+  import { stampDrop } from '../../lib/frames.js';
+
+  const SUCCESS = 'Stamped. Your email is on the waitlist.';
+  const FAILURE = 'That email does not look right. Check it and try again.';
+  const form = document.querySelector('form[data-forge-form="waitlist"]');
+  if (form) {
+    const panel = form.closest('.form-panel');
+    const status = form.querySelector('.form-status');
+    const button = form.querySelector('button[type="submit"]');
+    const stamp = document.querySelector('[data-stamp-final]');
+    const show = (state, text) => {
+      status.dataset.state = state;
+      status.textContent = text;
+    };
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+      // An empty or invalid required field is stopped before anything is sent.
+      if (!form.checkValidity()) {
+        const bad = form.querySelector(':invalid');
+        bad?.setAttribute('aria-invalid', 'true');
+        panel.dataset.state = 'error';
+        show('error', FAILURE);
+        bad?.focus();
+        return;
+      }
+      button.disabled = true;
+      show('sending', 'Sending…');
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        panel.dataset.state = 'success';
+        show('success', SUCCESS);
+        if (stamp) stampDrop(stamp, { gate: 7, card: stamp.closest('[data-stamp-card]'), force: true });
+        status.focus();
+      } catch {
+        panel.dataset.state = 'error';
+        show('error', FAILURE);
+        status.focus();
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .wl { z-index: 1; padding-block: var(--pad-dense); --light-x: 80%; overflow-x: clip; }
+  .wl__strip { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .wl__wrap { position: relative; z-index: 1; }
+  .wl__head { position: relative; z-index: 3; margin-bottom: var(--s-6); }
+  /* The Display h2 runs across the strip and its box overlaps the panel's top edge by 20 px. */
+  .wl__head h2 {
+    position: relative; z-index: 1; margin: 0 0 -20px; padding-bottom: 20px;
+    margin-left: calc((var(--margin) - var(--strip-w) / 2) * -1);
+    font-size: clamp(3.25rem, 1.5rem + 5.4vw, 8rem); line-height: 0.9; color: var(--color-paper);
+    max-width: 14ch;
+  }
+
+  .wl__host { position: relative; --stamp-rot: 5deg; }
+  .wl__panel { padding: calc(var(--s-8) + var(--s-4)) var(--s-4) var(--s-5); }
+  .wl__lead { margin: 0 0 var(--s-5); font-size: 1.125rem; }
+  .wl__form { max-width: none; gap: var(--s-3); }
+  .wl__form .form__fields > * + * { margin-top: var(--s-4); }
+  .wl__req::after { content: " *"; }
+  .wl__panel .field input { font-family: var(--font-body); }
+  .wl__panel .form-status { font-family: var(--font-body); font-size: var(--t-body); }
+  .wl__panel .form-status:focus { outline: none; }
+  .wl__help { margin: var(--s-4) 0 0; font-size: 1.0625rem; max-width: none; color: var(--color-ink); }
+
+  /* The seventh stamp on its manila slip, half on the panel's chamfered corner and half past it. */
+  .wl__slip {
+    position: absolute; z-index: 3; top: -36px; right: -12px; padding: 10px;
+    background: var(--color-paper); border-radius: var(--radius-sm);
+    box-shadow: var(--elevation-2); transform: rotate(5deg);
+    pointer-events: none;
+  }
+  .wl__slip .stamp { --stamp-w: 168px; }
+  .wl__plate { fill: var(--color-raised); }
+
+  .wl__qs { display: grid; margin: var(--s-8) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--color-secondary); }
+  .wl__q { padding-block: var(--s-5); border-bottom: 1px solid var(--color-secondary); display: grid; gap: var(--s-2); justify-items: start; }
+  .wl__q h3 { margin: 0; font-size: 1.25rem; line-height: 1.1; color: var(--color-paper); }
+  .wl__q p { margin: 0; font-size: 1.0625rem; color: var(--color-paper); }
+
+  @media (min-width: 640px) {
+    .wl__panel { padding: var(--s-9) var(--s-6) var(--s-6); }
+    .wl__slip { top: -48px; right: -24px; }
+    .wl__slip .stamp { --stamp-w: 220px; }
+    .wl__q p { font-size: var(--t-body); }
+  }
+  @media (min-width: 1024px) {
+    .wl__head { max-width: 80%; }
+    .wl__host, .wl__qs { margin-inline: 16.667%; }
+    .wl__qs { margin-top: var(--s-8); }
+    .wl__q { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gutter); align-items: start; }
+    .wl__q h3 { grid-column: 1; grid-row: 1 / span 2; }
+    .wl__q p { grid-column: 2; }
+    .wl__q .chip { grid-column: 2; }
+  }
+  @media (max-width: 639px) {
+    .wl { padding-left: var(--s-3); }
+    .wl__slip { right: -12px; }
+  }
+  .btn { border-radius: var(--radius-md); }
+  .btn:hover, .btn:focus-visible { transform: translateY(-2px); filter: brightness(1.18) saturate(1.1); }
+  .btn:active { transform: translateY(1px); filter: none; }
+</style>

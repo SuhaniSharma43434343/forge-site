@@ -1,0 +1,58 @@
+{
+  "approach_modules": [],
+  "depends_on": [],
+  "evidence": [
+    "design/direction.json",
+    "design/direction.md",
+    "evidence/tasks/direction-fix-1/attempt-1-verify.log"
+  ],
+  "status": "done",
+  "idempotency_key": "forge-site:direction-fix-1:v1",
+  "budget": {
+    "minutes": 20,
+    "retries": 1
+  },
+  "id": "direction-fix-1",
+  "agent": "design-manager",
+  "inputs": [
+    "intake/brief.json",
+    "intake/material/**",
+    "research/positioning.json",
+    "research/crux.json",
+    "research/summary.md",
+    "design/reference/design-spec.schema.json",
+    "design/approach-decision.json",
+    "design/reference/methodologies/**",
+    "design/reference/craft/**",
+    "errors/rules/design-manager.md"
+  ],
+  "owns_files": [
+    "design/direction.json",
+    "design/direction.md"
+  ],
+  "must_not_touch": [
+    "intake/**",
+    "research/**",
+    "site/**",
+    "content/**"
+  ],
+  "acceptance": [
+    "Fix: design/direction.json is missing",
+    "Keep what is already right in the file, and change only what these findings need",
+    "Read design/reference/craft/awwwards.md. The concept must be something a competitor could not claim, and the direction names what it borrows from outside web design (print, packaging, signage, film titles, maps) and which one signature moment each page will have",
+    "Read all eight methodologies. Pick exactly one primaryApproach from those design/approach-decision.json selects, and in \"rejected\" say why each of the others does not fit this brief",
+    "Treat the approach as a complete method: interpret every one of its dimensions for this business, without importing techniques from another approach. \"combination\" stays empty unless the methodology's compatibleWith allows it and you can argue the story needs it",
+    "Write a \"concept\": one sentence, specific to this business, that could not describe a competitor. Everything else must serve it",
+    "The concept rests on one of the facts only this business can claim (intake/brief.json truths): \"16-phase website production pipeline (P0 to P15) with 7 human approval gates (B1 to B7)\", \"14 automated quality gates checking accessibility, SEO, speed, CSS states, and content parity\", \"Astro static starter capped at 150 KB JavaScript with 8 selectable approaches (APP-01 to APP-08)\", \"Built-in Anti-AI Slop checks, 6-step page hierarchy, and Remember My Error agent memory\". Say in whyThisApproach which one, and why",
+    "design/direction.md is the same direction as prose for the other agents: the concept, the personality, what the site must feel like, and what it must never do",
+    "What is true here that no competitor can claim, from the owner: 16-phase website production pipeline (P0 to P15) with 7 human approval gates (B1 to B7); 14 automated quality gates checking accessibility, SEO, speed, CSS states, and content parity; Astro static starter capped at 150 KB JavaScript with 8 selectable approaches (APP-01 to APP-08); Built-in Anti-AI Slop checks, 6-step page hierarchy, and Remember My Error agent memory. The concept must rest on one of these facts",
+    "Visitors arrive from: google-search, instagram; device: phone-mostly. Design the first screen for that arrival",
+    "Lock the identity now, before B2 and before any copy, in \"identity\": \"logo\" (how the logo or mark is integrated: placement, scale, how it meets the type and the grid; say if it is a temporary wordmark), \"navigation\" (the navigation bar's own style: shape, position, how it behaves on scroll and on a phone, never a plain row of links), \"buttons\" (shape, weight, how primary and secondary differ, what hover, press and focus do) and \"signature\" (the one move a visitor will remember). Each in a full sentence, specific to this industry: an auto-parts shop and a law firm must not get the same answer",
+    "Avoid the machine-made looks: purple-violet gradients, glass and soft shadows as the whole language, rounded cards everywhere, default square or pill buttons, a navigation bar no one designed",
+    "The file must match the \"direction\" definition in design/reference/design-spec.schema.json",
+    "Read errors/rules/design-manager.md before you start: rules learned from this agent's past mistakes. Follow every one"
+  ],
+  "verify": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\sharm\\Downloads\\forge-harness\\src\\cli\\index.mjs\" check direction",
+  "attempts": 1,
+  "heartbeat_at": "2026-11-12T14:29:19.848Z"
+}

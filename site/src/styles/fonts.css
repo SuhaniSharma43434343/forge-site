@@ -1,0 +1,8 @@
+/* The two faces of design/design-system.json typography, Latin subsets only, four woff2 files in all:
+   Familjen Grotesk 400 and 700 (display, wordmark, stamp text, counters, buttons) and Instrument Sans 400
+   and 700 (body, labels, captions). Self-hosted through Fontsource (OFL-1.1), font-display swap. The
+   terminal readout uses the system monospace stack and needs no file. No third family. */
+@import '@fontsource/familjen-grotesk/latin-400.css';
+@import '@fontsource/familjen-grotesk/latin-700.css';
+@import '@fontsource/instrument-sans/latin-400.css';
+@import '@fontsource/instrument-sans/latin-700.css';

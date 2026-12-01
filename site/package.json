@@ -1,0 +1,21 @@
+{
+  "name": "forge-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "prebuild": "node ./scripts/sync-content.mjs && node ./src/lib/sync-public.mjs",
+    "predev": "node ./src/lib/sync-public.mjs"
+  },
+  "dependencies": {
+    "@fontsource/familjen-grotesk": "^5.0.0",
+    "@fontsource/instrument-sans": "^5.0.0",
+    "astro": "7.3.8",
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.0",
+    "three": "^0.170.0"
+  }
+}

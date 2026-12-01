@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Sections from '../components/Sections.astro';
+
+// Pages that scripts/sync-content.mjs gave their own route are built there, with only their
+// own sections' CSS. This route builds the rest (none, after a normal `npm run build`).
+export async function getStaticPaths() {
+  const generated = Object.values(import.meta.glob('../generated-routes.json', { eager: true, import: 'default' }))[0] ?? [];
+  const pages = await getCollection('pages');
+  return pages
+    .filter((page) => !generated.includes(page.id))
+    .map((page) => ({
+      params: { slug: page.id === 'index' ? undefined : page.id },
+      props: { page },
+    }));
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+---
+<Base title={page.data.title} description={page.data.description}>
+  <Sections page={page} Content={Content} />
+</Base>

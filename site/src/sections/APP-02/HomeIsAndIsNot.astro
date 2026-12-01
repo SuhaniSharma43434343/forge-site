@@ -1,0 +1,162 @@
+---
+// "What Forge is, and what it is not": a live check board. A raised manila ledger sheet lies on the warm
+// carbon projection ground and rises 64 px (32 px on a phone) over the hero's lower band. On the sheet,
+// "Forge is" fills seven ruled status rows (I1 to I7, a lit stamp green square) and "Forge is not" fills
+// six (N1 to N6, a struck red dash), the second column dropped 64 px so the two heads sit on different
+// axes. A heavy 4 px carbon rule runs down the left edge of the "is not" column and breaks 32 px up past
+// the sheet's top edge. A soft band of manila light scans the board once on entry and each row takes its
+// mark in turn; the final state is in the HTML. The frame-counter strip runs down the left edge and a
+// track crosses the heading at its baseline. Hairline rules, never cards.
+// Props: id, eyebrow, headline, subheadline, items (the first seven are "is", the rest "is not"), note.
+import FrameStrip from '../../components/FrameStrip.astro';
+import Track from '../../components/Track.astro';
+
+const { id = 'home-is-and-is-not', eyebrow, headline, subheadline, items = [], note } = Astro.props;
+// "I1 · brief" -> margin code "I1" (decorative); the chip keeps the whole string.
+const code = (meta) => String(meta ?? '').split(' · ')[0];
+// `code` spans in the copy render as <code>; the text itself stays unbroken.
+const rich = (s) => String(s ?? '').split('`').map((t, i) => ({ t, code: i % 2 === 1 }));
+const lists = [
+  { key: 'is', head: 'Forge is', entries: items.slice(0, 7) },
+  { key: 'not', head: 'Forge is not', entries: items.slice(7) },
+];
+---
+<section class="section section--enamel mesh-bg grain is" id={id} aria-labelledby={`${id}-title`} data-archetype="status-matrix">
+  <div class="is__strip" data-asset="track-diagram" aria-hidden="true"><FrameStrip steel /></div>
+
+  <div class="wrap wrap--stage is__wrap">
+    <div class="is__sheet on-raised" data-visual="gate-matrix" data-board>
+      <span class="is__scan" aria-hidden="true"></span>
+      <span class="is__heavy" aria-hidden="true"></span>
+      <header class="is__head">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h2 id={`${id}-title`}>{headline}</h2>
+        <div class="is__baseline"><Track /></div>
+        {subheadline && <p class="lead is__lead">{subheadline}</p>}
+      </header>
+
+      <div class="is__cols">
+        {lists.map((list) => (
+          <div class={`is__col is__col--${list.key}`}>
+            <p class="is__colhead" aria-hidden="true">{list.head}</p>
+            <ol class="ledger is__list" aria-label={list.head} data-asset="gate-lamp-set">
+              {list.entries.map((item, i) => (
+                <li class="ledger__item is__item" style={`--i: ${i + (list.key === 'not' ? 7 : 0)}`}>
+                  <span class="ledger__code is__code" aria-hidden="true">{code(item.meta)}</span>
+                  <span class={`is__light is__light--${list.key}`} aria-hidden="true" data-motion="lamp-light"></span>
+                  <h3>{item.title}</h3>
+                  <p>{rich(item.text).map((x) => (x.code ? <code>{x.t}</code> : x.t))}</p>
+                  <span class="chip is__chip" data-asset="source-chip">{item.meta}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+      {note && <p class="section-note is__note">{note}</p>}
+    </div>
+  </div>
+  <div class="is__fade" aria-hidden="true"></div>
+</section>
+
+<script>
+  // The scan passes once as the board enters; each row's mark is drawn in turn behind it.
+  const board = document.querySelector<HTMLElement>('[data-board]');
+  const on = document.documentElement.dataset.motion === 'on' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (board && on && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      board.dataset.scan = 'run';
+    }, { threshold: 0.25 });
+    io.observe(board);
+  }
+</script>
+
+<style>
+  .is { z-index: 2; --light-x: 85%; padding-block: 0 calc(var(--s-10) + var(--s-8)); overflow-x: clip; }
+  .is__strip { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .is__wrap { position: relative; z-index: 1; }
+
+  /* The ledger sheet rises over the hero boundary (relative offset, so the section keeps its own box). */
+  .is__sheet {
+    position: relative; top: calc(var(--s-6) * -1);
+    padding: var(--s-7) var(--s-4) var(--s-7) var(--s-4);
+    border-radius: var(--radius-lg);
+    background: var(--color-raised);
+    color: var(--color-ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 1px 0 0 rgba(255, 255, 255, 0.5), var(--elevation-3);
+  }
+  .is__scan {
+    position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 22%; pointer-events: none; opacity: 0;
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-wash) 14%, transparent), transparent);
+  }
+  .is__head { position: relative; margin-bottom: var(--s-7); }
+  .is__head h2 { position: relative; z-index: 1; margin-bottom: var(--s-4); }
+  .is__baseline { display: none; margin: calc(var(--s-3) * -1) 0 var(--s-5); color: var(--color-ink); }
+  .is__lead { margin: 0; color: var(--muted-now); }
+
+  .is__cols { display: grid; gap: var(--s-8); }
+  .is__col { position: relative; }
+  .is__colhead { margin: 0 0 var(--s-4); font: 700 var(--t-h3)/1 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; }
+  .is__col--not { padding-top: var(--s-6); border-top: 4px solid var(--color-ink); }
+  .is__heavy { display: none; }
+  .is__list { --ledger-code: 3.5rem; }
+  .is__item { grid-template-columns: 2.5rem 1.25rem minmax(0, 1fr); column-gap: var(--s-3); align-items: start; position: relative; }
+  .is__item > :not(.ledger__code):not(.is__light) { grid-column: 3; }
+  .is__code { grid-row: 1 / span 3; padding-top: 0.5em; font-size: 1.125rem; color: var(--color-muted); }
+  .is__light { grid-column: 2; grid-row: 1 / span 3; margin-top: 0.55em; position: relative; width: 14px; height: 14px; background: var(--color-stamp); box-shadow: inset 0 0 0 2px var(--color-stamp), inset 0 0 0 4px var(--color-raised); }
+  .is__light--not { background: transparent; box-shadow: inset 0 0 0 2px var(--color-signal); }
+  .is__light--not::after { content: ""; position: absolute; left: -3px; right: -3px; top: 50%; height: 3px; margin-top: -1.5px; background: var(--color-signal); transform: rotate(-12deg); }
+  .is__item h3 { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); margin-bottom: var(--s-2); }
+  .is__item p { color: var(--color-ink); margin-bottom: var(--s-2); }
+  .is__chip { justify-self: start; }
+  .is__note { margin: var(--s-7) 0 0; color: var(--color-muted); max-width: 60ch; }
+  /* Hover: the row lifts onto a hairline block, a real change. */
+  .is__item { transition: background-color var(--dur-fast) var(--ease-out); }
+  .is__item:hover { background-color: color-mix(in srgb, var(--color-sunken) 45%, transparent); }
+
+  /* The scan and the marks, only while the script runs and motion is allowed. */
+  [data-scan="run"] .is__scan { animation: is-scan 1.6s linear forwards; }
+  [data-scan="run"] .is__light { animation: is-mark 260ms var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 110ms + 200ms); }
+  @keyframes is-scan { 0% { opacity: 1; transform: translateY(-100%); } 90% { opacity: 1; } 100% { opacity: 0; transform: translateY(460%); } }
+  @keyframes is-mark { from { transform: scale(0.4); opacity: 0.2; } to { transform: scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .is__scan { display: none; } }
+
+  /* The tone step down the same room: carbon fades to the sunken manila of the next section. */
+  .is__fade {
+    position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: calc(var(--s-10) + var(--s-6)); pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--color-sunken));
+  }
+
+  @media (max-width: 639px) {
+    .is { padding-bottom: calc(var(--s-9) + var(--s-5)); }
+    .is__sheet { padding-left: var(--s-3); padding-right: var(--s-3); }
+    .is__col--not { margin-top: var(--s-2); }
+    .is__item { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-1); padding-block: var(--s-5); }
+    .is__item > * { grid-column: 1 !important; grid-row: auto !important; }
+    .is__light { display: none; }
+    .is__code { padding-top: 0; color: var(--color-ink); }
+    .is__item p { font-size: 1.0625rem; }
+    .is__fade { height: var(--s-6); }
+  }
+  @media (min-width: 640px) {
+    .is { padding-left: 0; }
+    .is__sheet { top: calc(var(--s-8) * -1); padding: var(--s-8) var(--s-7); }
+    .is__baseline { display: block; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .is__col--not { margin-top: 0; }
+  }
+  @media (min-width: 1024px) {
+    .is__wrap { padding-left: calc(var(--strip-w) + var(--s-3)); }
+    .is__head h2 { max-width: 14ch; }
+    .is__cols { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: var(--s-8); }
+    .is__col--not { margin-top: var(--s-8); border-top: 0; padding-top: 0; padding-left: var(--s-6); }
+    /* The heavy 4 px rule: down the left edge of the "is not" column (6fr + 5fr split), 32 px past the sheet's top. */
+    .is__heavy {
+      display: block; position: absolute; z-index: 3; top: calc(var(--s-6) * -1); bottom: var(--s-7); width: 4px; background: var(--color-ink);
+      left: calc(var(--s-7) + (100% - 2 * var(--s-7) - var(--s-8)) * 6 / 11 + var(--s-8));
+    }
+  }
+</style>

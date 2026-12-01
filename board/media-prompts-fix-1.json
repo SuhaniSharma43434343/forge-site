@@ -1,0 +1,59 @@
+{
+  "approach_modules": [],
+  "depends_on": [],
+  "evidence": [
+    "design/media-prompts.json",
+    "design/section-plan.json",
+    "design/asset-plan.json",
+    "evidence/tasks/media-prompts-fix-1/attempt-1-verify.log"
+  ],
+  "status": "done",
+  "idempotency_key": "forge-site:media-prompts-fix-1:v1",
+  "budget": {
+    "minutes": 20,
+    "retries": 1
+  },
+  "id": "media-prompts-fix-1",
+  "agent": "asset-rights",
+  "inputs": [
+    "intake/brief.json",
+    "intake/material/**",
+    "research/positioning.json",
+    "research/crux.json",
+    "research/summary.md",
+    "design/reference/design-spec.schema.json",
+    "design/directions.json",
+    "design/direction.json",
+    "design/direction.md",
+    "design/design-system.json",
+    "design/section-plan.json",
+    "design/asset-plan.json",
+    "design/reference/craft/**",
+    "errors/rules/asset-rights.md"
+  ],
+  "owns_files": [
+    "design/media-prompts.json"
+  ],
+  "must_not_touch": [
+    "design/direction.json",
+    "design/design-system.json",
+    "design/section-plan.json",
+    "design/asset-plan.json",
+    "content/**",
+    "site/**",
+    "intake/**",
+    "research/**"
+  ],
+  "acceptance": [
+    "Fix: The operator approved the storyboard ('Yes, build it'): intake/material/storyboard-2026-11-13.html is the plan. Write the copy from scratch for the new section plan, scene by scene, using the storyboard's lines where they are real (Forge turns a brief into a finished website; AI agents research, design, write and build it; you approve it at seven gates; one brief, four websites; AI writes it, you hold the stamp). Real facts only, every number sourced in content/claims.json; no invented counts.",
+    "Rewrite this file from scratch for the current design/direction.json and its approach. The file on disk was written for an earlier direction: keep nothing from it unless a finding above says so, and check every line against the current direction, section plan and approach",
+    "You write with the Creative Director's eye. Read the B2 direction (design/directions.json, the chosen one, and design/direction.md) and the design system first: every prompt is locked to that look",
+    "design/media-prompts.json \"styleLock\" states the look every prompt shares: palette (the B2 colours by name), light, lens, grain and mood, in a sentence or two",
+    "For every section whose media is \"photo\" or \"video\", write one prompt for each photo or video asset it uses: the subject, the place, the light, the composition and the crop, as this real business would be photographed, in 25 words or more. Give its \"aspect\" (such as 3:2) and, for a video, \"durationSeconds\"",
+    "Each prompt has a \"negative\": AI artefacts, warped hands or text, plastic skin, uncanny faces, off-brand colours, stock-photo cliches. Never ask for orbs, blobs, purple light or decorative 3D, and never show the client's product, people or premises as if they were real photographs of them",
+    "Read errors/rules/asset-rights.md before you start: rules learned from this agent's past mistakes. Follow every one"
+  ],
+  "verify": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\sharm\\Downloads\\forge-harness\\src\\cli\\index.mjs\" check media-prompts",
+  "attempts": 1,
+  "heartbeat_at": "2026-11-13T08:02:07.022Z"
+}

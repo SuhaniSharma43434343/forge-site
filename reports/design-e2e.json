@@ -1,0 +1,1152 @@
+{
+  "project": "forge-site",
+  "commit": "021026ef7ac1f4ad22dccc8cc0aad42e062596d5",
+  "phase": "QUALITY_REVIEW",
+  "workflow": {
+    "reason": "reached",
+    "blockers": [],
+    "problems": []
+  },
+  "qa": {
+    "outcome": "escalated",
+    "loops": 3,
+    "open": []
+  },
+  "spec": [
+    {
+      "stage": "research",
+      "ok": true
+    },
+    {
+      "stage": "direction",
+      "ok": true
+    },
+    {
+      "stage": "design-system",
+      "ok": true
+    },
+    {
+      "stage": "section-plan",
+      "ok": true
+    },
+    {
+      "stage": "motion-plan",
+      "ok": true
+    },
+    {
+      "stage": "asset-plan",
+      "ok": true
+    },
+    {
+      "stage": "copy",
+      "ok": true
+    },
+    {
+      "stage": "media-prompts",
+      "ok": true
+    },
+    {
+      "stage": "asset-files",
+      "ok": true
+    },
+    {
+      "stage": "media-review",
+      "ok": true
+    }
+  ],
+  "release": {
+    "passed": [
+      "content-parity",
+      "claims",
+      "secrets",
+      "dependencies",
+      "routes",
+      "forms",
+      "responsive"
+    ],
+    "failed": [
+      "licences",
+      "accessibility",
+      "interactions",
+      "performance",
+      "design-fidelity",
+      "visual-review"
+    ],
+    "blocked": [
+      "seo"
+    ],
+    "not-applicable": []
+  },
+  "humanInterventions": [
+    {
+      "seq": 35,
+      "ts": "2026-11-12T14:18:25.583Z",
+      "type": "approval",
+      "approval": "B1",
+      "phase": "INTAKE"
+    },
+    {
+      "seq": 43,
+      "ts": "2026-11-12T14:27:24.508Z",
+      "type": "note",
+      "event": "facts_confirmed",
+      "truthDoc": "research/truth-doc.md",
+      "hash": "07c80c043c971b43",
+      "note": "Operator confirmed facts in truth-doc.md are real (leave missing items as honest gaps)"
+    },
+    {
+      "seq": 52,
+      "ts": "2026-11-12T14:39:41.595Z",
+      "type": "note",
+      "event": "approach_chosen",
+      "approach": "APP-06",
+      "note": "Operator chose APP-06 (Game-Like Website) to include a playable mechanic"
+    },
+    {
+      "seq": 60,
+      "ts": "2026-11-12T14:45:44.799Z",
+      "type": "approval",
+      "approval": "B2",
+      "phase": "CREATIVE_DIRECTIONS",
+      "note": "Operator chose dir-forest (warm paper, deep forest green + copper, split layout)"
+    },
+    {
+      "seq": 62,
+      "ts": "2026-11-12T14:47:11.659Z",
+      "type": "approval",
+      "approval": "B2",
+      "phase": "UX_DESIGN_SYSTEM",
+      "note": "Operator chose dir-graphite (dark slate + vermilion orange, Inter + Lora, immersive layout)"
+    },
+    {
+      "seq": 109,
+      "ts": "2026-11-12T15:00:57.659Z",
+      "type": "approval",
+      "approval": "B3",
+      "phase": "CONTENT"
+    },
+    {
+      "seq": 167,
+      "ts": "2026-11-12T18:57:02.294Z",
+      "type": "note",
+      "event": "approach_chosen",
+      "approach": "APP-02",
+      "note": "Operator chose APP-02 (Cinematic scroll) in chat on 2026-11-13 for the art-direction rebuild, replacing APP-06 whose game never rendered"
+    },
+    {
+      "seq": 168,
+      "ts": "2026-11-12T18:57:02.688Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "direction",
+      "message": "Operator asked in chat on 2026-11-13 to rebuild forge-site with the new art-direction engine (PR 8), with APP-02, under a 20 USD cap"
+    },
+    {
+      "seq": 178,
+      "ts": "2026-11-12T19:03:36.111Z",
+      "type": "approval",
+      "approval": "B2",
+      "phase": "CREATIVE_DIRECTIONS",
+      "note": "Operator chose Graphite at B2 in chat on 2026-11-13 for the film-reel art-direction rebuild (answer: Graphite (Recommended))"
+    },
+    {
+      "seq": 276,
+      "ts": "2026-11-12T19:36:21.868Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "motion-plan",
+      "message": "Operator chose in chat on 2026-11-13 to fix the harness and retry: the motion plan is still the APP-06 game plan; rewrite it for APP-02 and the film-reel direction, as the design review lists"
+    },
+    {
+      "seq": 280,
+      "ts": "2026-11-12T19:36:22.885Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "section-plan",
+      "message": "Operator chose in chat on 2026-11-13 to fix the harness and retry: the section visuals still use the railway vocabulary; rewrite them in the film-reel vocabulary of design/direction.json, keeping the compositions, as the design review lists"
+    },
+    {
+      "seq": 319,
+      "ts": "2026-11-12T19:46:23.985Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "copy",
+      "message": "Operator chose in chat on 2026-11-13 to retry the copy and continue: remove the APP-06 game copy from home-stage exactly as the design review lists (the items array, the stamp/send-back body sentence, the controls note), keep the eyebrow, headline and subheadline"
+    },
+    {
+      "seq": 334,
+      "ts": "2026-11-12T19:55:08.158Z",
+      "type": "approval",
+      "approval": "B3",
+      "phase": "CONTENT",
+      "note": "Operator approved the copy in chat on 2026-11-13 (answer: 'Approve B3 (Recommended)') after the home-stage game copy was removed as the design review listed; nothing else changed"
+    },
+    {
+      "seq": 360,
+      "ts": "2026-11-12T20:00:17.791Z",
+      "type": "approval",
+      "approval": "B3",
+      "phase": "BUILD"
+    },
+    {
+      "seq": 402,
+      "ts": "2026-11-12T20:31:17.037Z",
+      "type": "note",
+      "event": "build_retry_authorized",
+      "task": "build-page-home",
+      "message": "Installed missing font package and removed stale APP-06"
+    },
+    {
+      "seq": 404,
+      "ts": "2026-11-12T20:31:24.620Z",
+      "type": "note",
+      "event": "build_retry_authorized",
+      "task": "build-page-features",
+      "message": "Installed missing font package and removed stale APP-06"
+    },
+    {
+      "seq": 406,
+      "ts": "2026-11-12T20:37:33.145Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "design-system",
+      "message": "Operator chose in chat on 2026-11-13 to keep the B2 fonts: Inter is the display face (heavy weight and tight tracking give the condensed signage look) and Lora the body face; remove Barlow Condensed and Source Sans 3 everywhere"
+    },
+    {
+      "seq": 472,
+      "ts": "2026-11-12T21:35:08.961Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "direction",
+      "message": "The operator said in chat that the theme and colour (Graphite, Inter) made the site look like a typical AI website and chose '1 Leader tape (Recommended)': palette leader-tape (manila #F1EBDF, carbon ink #1B1714, signal red #B8321A, stamp green #2F4A3A), Big Shoulders Display with Newsreader, now dir-leader-tape in design/directions.json. Keep the film-leader concept and art direction; rewrite every colour, font and identity reference for the new palette and faces; no navy, neon or glowing blue."
+    },
+    {
+      "seq": 482,
+      "ts": "2026-11-12T21:37:21.869Z",
+      "type": "approval",
+      "approval": "B2",
+      "phase": "CREATIVE_DIRECTIONS",
+      "note": "Operator chose in chat on 2026-11-13, after saying the Graphite/Inter theme and colour made the site look like a typical AI website: '1 Leader tape (Recommended)'"
+    },
+    {
+      "seq": 483,
+      "ts": "2026-11-12T21:37:30.274Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "design-system",
+      "message": "B2 is now dir-leader-tape (the operator rejected the Graphite/Inter look as a typical AI website). Rewrite the system from scratch: Big Shoulders Display and Newsreader named first, the leader-tape palette, an atmosphere with real light from the film-leader world (a warm projector wash, paper grain, stamp-red glow on the primary action), a radius scale and soft tinted elevation. No navy, neon or glowing blue."
+    },
+    {
+      "seq": 485,
+      "ts": "2026-11-12T21:37:30.769Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "section-plan",
+      "message": "Operator's Anti-Wireframe Protocol: every core section needs a visual anchor; use the showcase components (terminal-hero, pipeline-stepper with the B1 to B7 gates, status-matrix for the QA gates, before-after-slider, browser-frame-showcase, counter-band, spotlight-bento, ambient-light-field) themed to the leader-tape film concept, and no flat voids. The operator said: 'it looks just like a wireframe'."
+    },
+    {
+      "seq": 487,
+      "ts": "2026-11-12T21:38:05.736Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "design-system",
+      "message": "x"
+    },
+    {
+      "seq": 489,
+      "ts": "2026-11-12T21:38:17.566Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "design-system",
+      "message": "x"
+    },
+    {
+      "seq": 491,
+      "ts": "2026-11-12T21:38:17.942Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "design-system",
+      "message": "B2 is now dir-leader-tape (the operator rejected the Graphite/Inter look as a typical AI website): rewrite the system for Big Shoulders Display, Newsreader and the leader-tape palette, with light from the film-leader world and no navy, neon or glowing blue."
+    },
+    {
+      "seq": 493,
+      "ts": "2026-11-12T21:38:18.325Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "section-plan",
+      "message": "The operator said the site 'looks just like a wireframe': every core section gets a visual anchor from the showcase components, themed to the leader-tape film concept."
+    },
+    {
+      "seq": 495,
+      "ts": "2026-11-12T21:38:29.183Z",
+      "type": "note",
+      "event": "design_rewrite_queued",
+      "stage": "design-system",
+      "message": "B2 is now dir-leader-tape (the operator rejected the Graphite/Inter look as a typical AI website): rewrite the system for Big Shoulders Display, Newsreader and the leader-tape palette, with light from the film-leader world and no navy, neon or glowing blue."
+    },
+    {
+      "seq": 496,
+      "ts": "2026-11-12T21:38:29.529Z",
+      "type": "note",
+      "event": "design_rewrite_queued",
+      "stage": "section-plan",
+      "message": "The operator said the site 'looks just like a wireframe': every core section gets a visual anchor from the showcase components, themed to the leader-tape film concept."
+    },
+    {
+      "seq": 526,
+      "ts": "2026-11-12T21:52:32.468Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "asset-plan",
+      "message": "The operator chose Leader Tape at B2 and asked for the plans to be redone from it (the old Graphite look 'made it typical AI website'). Rewrite the asset plan from scratch to the leader-tape design system, as the design review lists: carbon, manila, ledger tape, taupe, stamp green and signal red; Big Shoulders Display and Newsreader only (monospace inside the terminal readout only); no Barlow Condensed, JetBrains Mono or Source Sans 3."
+    },
+    {
+      "seq": 593,
+      "ts": "2026-11-12T22:24:21.217Z",
+      "type": "note",
+      "event": "build_retry_authorized",
+      "task": "build-page-home",
+      "message": "The pages failed only because a Fontsource import could not resolve (Big Shoulders Display does not export *.css); the harness now writes the import without .css and the site builds. Verify the pages as built and fix only what the verify output still names."
+    },
+    {
+      "seq": 595,
+      "ts": "2026-11-12T22:24:21.637Z",
+      "type": "note",
+      "event": "build_retry_authorized",
+      "task": "build-page-features",
+      "message": "The pages failed only because a Fontsource import could not resolve (Big Shoulders Display does not export *.css); the harness now writes the import without .css and the site builds. Verify the pages as built and fix only what the verify output still names."
+    },
+    {
+      "seq": 731,
+      "ts": "2026-11-13T06:33:21.078Z",
+      "type": "note",
+      "event": "licence_accepted",
+      "package": "gsap",
+      "message": "Operator accepted in chat on 2026-11-13: 'Accept GSAP licence' (GSAP 3.15.1, Standard no-charge licence, https://gsap.com/standard-license)"
+    },
+    {
+      "seq": 733,
+      "ts": "2026-11-13T06:34:48.711Z",
+      "type": "note",
+      "event": "build_retry_authorized",
+      "task": "build-page-features",
+      "message": "Release QA (operator asked to fix and show): design-fidelity text-only-section, features-hero renders as text alone with no visual anchor. Give the hero its planned visual (the 16 numeral frame or the gate strip, marked data-visual or as an SVG), keep the Leader Tape system, change nothing else."
+    },
+    {
+      "seq": 735,
+      "ts": "2026-11-13T06:34:49.387Z",
+      "type": "note",
+      "event": "build_retry_authorized",
+      "task": "build-page-home",
+      "message": "Release QA (operator asked to fix and show): home-cost-of-skipping must show three failed frames on the strip, the third cropped by the right viewport edge as planned; on phones, home-demo-proof and home-compare text starts on top of the sprocket strip: keep all text inside the 16 px margins clear of the strip; the third icon in 'three ways' is cut off at the right edge on desktop; the waitlist headline is cropped at the top-left; the terminal shows two identical 'readme' chips. Change nothing else."
+    },
+    {
+      "seq": 756,
+      "ts": "2026-11-13T06:59:25.532Z",
+      "type": "note",
+      "event": "approval_voided",
+      "approval": "B2",
+      "reason": "The operator's redesign brief (2026-11-13), with the operator's answers in chat: build every section and effect of the brief in a dark palette of its own, not the stock navy and blue (\"Brief's sections, own dark palette\"); real facts only (\"Real facts only\"); Forge's own builds only in the showcase (\"Forge's own builds only\"). B2 becomes dir-darkroom: warm black #160F0D, light text #F2E6DA, safelight red #EC6A4F (primary actions), amber #D9A441 (pending approvals); a verified green for passed gates may be added as a status colour from the darkroom world. Faces: Familjen Grotesk (display, tight tracking, tabular numerals) and Instrument Sans (body). No Inter, Space Grotesk, navy, electric blue or neon glow.\n\nGoal: forge-site must read as an elite developer platform (the polish of Linear, Vercel, Origin UI), never a wireframe. No empty bordered cards, placeholder circles or text-only sections.\n\nSections, in order:\n1. Hero: an interactive canvas particle field behind it (drifts, gently repels from the pointer, off for reduced motion), a glowing eyebrow badge, the headline \"AI writes the code. You hold the stamp.\", a subhead on the 16-phase pipeline (P0 to P15), 14 quality gates and 7 human approvals (B1 to B7), and a live terminal window (window dots, typing) that runs real commands only: forge new <project>, forge run <project> --advance, a gate line such as \"B1 recorded (brief and estimate)\", \"14 quality gates checked\", forge preview <project> --port 4421. Use the starter's Terminal and Ambient showcase components.\n2. The B1 to B7 gate timeline: an interactive bar; hover or click each gate to see what it is and what defect it prevents. Use the real meanings: B1 brief and estimate, B2 design direction, B3 copy, B4 paid assets and spend, B5 integrations, B6 the preview, B7 production deploy. Use the PipelineStepper component.\n3. \"Built with Forge\": a showcase bento of real screenshots of Forge's own builds from sample briefs, in browser frames: assets/public/showcase/aerocraft-home.jpg (AeroCraft, a fictional hypersonic interceptor company, flagship brief), cold-cafe-spline-home.jpg and cold-cafe-cinematic-home.jpg (Cold Cafe Brew, sample showroom briefs). Provenance is in assets/evidence/showcase.md. Say plainly they were built from sample briefs. Tags only with facts that are true and sourced (for example the approach used, the 150 KB script budget the approaches enforce); no build times, scores or percentages that are not recorded. Use BrowserFrame and SpotlightGrid.\n4. Unguarded AI output against Forge-checked output: an interactive compare (CompareSlider or Tabs). Unguarded: overlapping headers, invented facts, purple gradient overload, heavy bundles, leaked secrets. Forge: a sourced claims ledger, Remember My Error memory, the 150 KB script cap, human sign-offs. A live check board (GateMatrix) of the 14 gates may sit here.\n5. The waitlist: a centred dark panel with a glowing edge in the brand colours, one email field and a high-contrast button \"Join the waitlist\". No invented counts such as \"480+ operators\": the badge says only what is true. A minimal footer with real facts (Astro 7.3.8 starter, 14 gates, multi-agent harness). Do not claim system status that is not measured.\n\nStandards: native Astro and the starter's showcase components (no Tailwind or DaisyUI); responsive from 360 px to 1440 px; no horizontal scroll; WCAG 2.2 AA contrast on all text and buttons."
+    },
+    {
+      "seq": 757,
+      "ts": "2026-11-13T06:59:25.547Z",
+      "type": "note",
+      "event": "approval_voided",
+      "approval": "B3",
+      "reason": "The operator's redesign brief (2026-11-13), with the operator's answers in chat: build every section and effect of the brief in a dark palette of its own, not the stock navy and blue (\"Brief's sections, own dark palette\"); real facts only (\"Real facts only\"); Forge's own builds only in the showcase (\"Forge's own builds only\"). B2 becomes dir-darkroom: warm black #160F0D, light text #F2E6DA, safelight red #EC6A4F (primary actions), amber #D9A441 (pending approvals); a verified green for passed gates may be added as a status colour from the darkroom world. Faces: Familjen Grotesk (display, tight tracking, tabular numerals) and Instrument Sans (body). No Inter, Space Grotesk, navy, electric blue or neon glow.\n\nGoal: forge-site must read as an elite developer platform (the polish of Linear, Vercel, Origin UI), never a wireframe. No empty bordered cards, placeholder circles or text-only sections.\n\nSections, in order:\n1. Hero: an interactive canvas particle field behind it (drifts, gently repels from the pointer, off for reduced motion), a glowing eyebrow badge, the headline \"AI writes the code. You hold the stamp.\", a subhead on the 16-phase pipeline (P0 to P15), 14 quality gates and 7 human approvals (B1 to B7), and a live terminal window (window dots, typing) that runs real commands only: forge new <project>, forge run <project> --advance, a gate line such as \"B1 recorded (brief and estimate)\", \"14 quality gates checked\", forge preview <project> --port 4421. Use the starter's Terminal and Ambient showcase components.\n2. The B1 to B7 gate timeline: an interactive bar; hover or click each gate to see what it is and what defect it prevents. Use the real meanings: B1 brief and estimate, B2 design direction, B3 copy, B4 paid assets and spend, B5 integrations, B6 the preview, B7 production deploy. Use the PipelineStepper component.\n3. \"Built with Forge\": a showcase bento of real screenshots of Forge's own builds from sample briefs, in browser frames: assets/public/showcase/aerocraft-home.jpg (AeroCraft, a fictional hypersonic interceptor company, flagship brief), cold-cafe-spline-home.jpg and cold-cafe-cinematic-home.jpg (Cold Cafe Brew, sample showroom briefs). Provenance is in assets/evidence/showcase.md. Say plainly they were built from sample briefs. Tags only with facts that are true and sourced (for example the approach used, the 150 KB script budget the approaches enforce); no build times, scores or percentages that are not recorded. Use BrowserFrame and SpotlightGrid.\n4. Unguarded AI output against Forge-checked output: an interactive compare (CompareSlider or Tabs). Unguarded: overlapping headers, invented facts, purple gradient overload, heavy bundles, leaked secrets. Forge: a sourced claims ledger, Remember My Error memory, the 150 KB script cap, human sign-offs. A live check board (GateMatrix) of the 14 gates may sit here.\n5. The waitlist: a centred dark panel with a glowing edge in the brand colours, one email field and a high-contrast button \"Join the waitlist\". No invented counts such as \"480+ operators\": the badge says only what is true. A minimal footer with real facts (Astro 7.3.8 starter, 14 gates, multi-agent harness). Do not claim system status that is not measured.\n\nStandards: native Astro and the starter's showcase components (no Tailwind or DaisyUI); responsive from 360 px to 1440 px; no horizontal scroll; WCAG 2.2 AA contrast on all text and buttons."
+    },
+    {
+      "seq": 758,
+      "ts": "2026-11-13T06:59:25.552Z",
+      "type": "phase_transition",
+      "from": "QUALITY_REVIEW",
+      "to": "APPROACH_SELECTION",
+      "returned": true,
+      "reason": "The operator's redesign brief (2026-11-13), with the operator's answers in chat: build every section and effect of the brief in a dark palette of its own, not the stock navy and blue (\"Brief's sections, own dark palette\"); real facts only (\"Real facts only\"); Forge's own builds only in the showcase (\"Forge's own builds only\"). B2 becomes dir-darkroom: warm black #160F0D, light text #F2E6DA, safelight red #EC6A4F (primary actions), amber #D9A441 (pending approvals); a verified green for passed gates may be added as a status colour from the darkroom world. Faces: Familjen Grotesk (display, tight tracking, tabular numerals) and Instrument Sans (body). No Inter, Space Grotesk, navy, electric blue or neon glow.\n\nGoal: forge-site must read as an elite developer platform (the polish of Linear, Vercel, Origin UI), never a wireframe. No empty bordered cards, placeholder circles or text-only sections.\n\nSections, in order:\n1. Hero: an interactive canvas particle field behind it (drifts, gently repels from the pointer, off for reduced motion), a glowing eyebrow badge, the headline \"AI writes the code. You hold the stamp.\", a subhead on the 16-phase pipeline (P0 to P15), 14 quality gates and 7 human approvals (B1 to B7), and a live terminal window (window dots, typing) that runs real commands only: forge new <project>, forge run <project> --advance, a gate line such as \"B1 recorded (brief and estimate)\", \"14 quality gates checked\", forge preview <project> --port 4421. Use the starter's Terminal and Ambient showcase components.\n2. The B1 to B7 gate timeline: an interactive bar; hover or click each gate to see what it is and what defect it prevents. Use the real meanings: B1 brief and estimate, B2 design direction, B3 copy, B4 paid assets and spend, B5 integrations, B6 the preview, B7 production deploy. Use the PipelineStepper component.\n3. \"Built with Forge\": a showcase bento of real screenshots of Forge's own builds from sample briefs, in browser frames: assets/public/showcase/aerocraft-home.jpg (AeroCraft, a fictional hypersonic interceptor company, flagship brief), cold-cafe-spline-home.jpg and cold-cafe-cinematic-home.jpg (Cold Cafe Brew, sample showroom briefs). Provenance is in assets/evidence/showcase.md. Say plainly they were built from sample briefs. Tags only with facts that are true and sourced (for example the approach used, the 150 KB script budget the approaches enforce); no build times, scores or percentages that are not recorded. Use BrowserFrame and SpotlightGrid.\n4. Unguarded AI output against Forge-checked output: an interactive compare (CompareSlider or Tabs). Unguarded: overlapping headers, invented facts, purple gradient overload, heavy bundles, leaked secrets. Forge: a sourced claims ledger, Remember My Error memory, the 150 KB script cap, human sign-offs. A live check board (GateMatrix) of the 14 gates may sit here.\n5. The waitlist: a centred dark panel with a glowing edge in the brand colours, one email field and a high-contrast button \"Join the waitlist\". No invented counts such as \"480+ operators\": the badge says only what is true. A minimal footer with real facts (Astro 7.3.8 starter, 14 gates, multi-agent harness). Do not claim system status that is not measured.\n\nStandards: native Astro and the starter's showcase components (no Tailwind or DaisyUI); responsive from 360 px to 1440 px; no horizontal scroll; WCAG 2.2 AA contrast on all text and buttons."
+    },
+    {
+      "seq": 759,
+      "ts": "2026-11-13T06:59:25.555Z",
+      "type": "note",
+      "event": "design_reopened",
+      "stage": "direction",
+      "from": "QUALITY_REVIEW",
+      "message": "The operator's redesign brief (2026-11-13), with the operator's answers in chat: build every section and effect of the brief in a dark palette of its own, not the stock navy and blue (\"Brief's sections, own dark palette\"); real facts only (\"Real facts only\"); Forge's own builds only in the showcase (\"Forge's own builds only\"). B2 becomes dir-darkroom: warm black #160F0D, light text #F2E6DA, safelight red #EC6A4F (primary actions), amber #D9A441 (pending approvals); a verified green for passed gates may be added as a status colour from the darkroom world. Faces: Familjen Grotesk (display, tight tracking, tabular numerals) and Instrument Sans (body). No Inter, Space Grotesk, navy, electric blue or neon glow.\n\nGoal: forge-site must read as an elite developer platform (the polish of Linear, Vercel, Origin UI), never a wireframe. No empty bordered cards, placeholder circles or text-only sections.\n\nSections, in order:\n1. Hero: an interactive canvas particle field behind it (drifts, gently repels from the pointer, off for reduced motion), a glowing eyebrow badge, the headline \"AI writes the code. You hold the stamp.\", a subhead on the 16-phase pipeline (P0 to P15), 14 quality gates and 7 human approvals (B1 to B7), and a live terminal window (window dots, typing) that runs real commands only: forge new <project>, forge run <project> --advance, a gate line such as \"B1 recorded (brief and estimate)\", \"14 quality gates checked\", forge preview <project> --port 4421. Use the starter's Terminal and Ambient showcase components.\n2. The B1 to B7 gate timeline: an interactive bar; hover or click each gate to see what it is and what defect it prevents. Use the real meanings: B1 brief and estimate, B2 design direction, B3 copy, B4 paid assets and spend, B5 integrations, B6 the preview, B7 production deploy. Use the PipelineStepper component.\n3. \"Built with Forge\": a showcase bento of real screenshots of Forge's own builds from sample briefs, in browser frames: assets/public/showcase/aerocraft-home.jpg (AeroCraft, a fictional hypersonic interceptor company, flagship brief), cold-cafe-spline-home.jpg and cold-cafe-cinematic-home.jpg (Cold Cafe Brew, sample showroom briefs). Provenance is in assets/evidence/showcase.md. Say plainly they were built from sample briefs. Tags only with facts that are true and sourced (for example the approach used, the 150 KB script budget the approaches enforce); no build times, scores or percentages that are not recorded. Use BrowserFrame and SpotlightGrid.\n4. Unguarded AI output against Forge-checked output: an interactive compare (CompareSlider or Tabs). Unguarded: overlapping headers, invented facts, purple gradient overload, heavy bundles, leaked secrets. Forge: a sourced claims ledger, Remember My Error memory, the 150 KB script cap, human sign-offs. A live check board (GateMatrix) of the 14 gates may sit here.\n5. The waitlist: a centred dark panel with a glowing edge in the brand colours, one email field and a high-contrast button \"Join the waitlist\". No invented counts such as \"480+ operators\": the badge says only what is true. A minimal footer with real facts (Astro 7.3.8 starter, 14 gates, multi-agent harness). Do not claim system status that is not measured.\n\nStandards: native Astro and the starter's showcase components (no Tailwind or DaisyUI); responsive from 360 px to 1440 px; no horizontal scroll; WCAG 2.2 AA contrast on all text and buttons."
+    },
+    {
+      "seq": 760,
+      "ts": "2026-11-13T06:59:25.557Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "direction",
+      "message": "The operator's redesign brief (2026-11-13), with the operator's answers in chat: build every section and effect of the brief in a dark palette of its own, not the stock navy and blue (\"Brief's sections, own dark palette\"); real facts only (\"Real facts only\"); Forge's own builds only in the showcase (\"Forge's own builds only\"). B2 becomes dir-darkroom: warm black #160F0D, light text #F2E6DA, safelight red #EC6A4F (primary actions), amber #D9A441 (pending approvals); a verified green for passed gates may be added as a status colour from the darkroom world. Faces: Familjen Grotesk (display, tight tracking, tabular numerals) and Instrument Sans (body). No Inter, Space Grotesk, navy, electric blue or neon glow.\n\nGoal: forge-site must read as an elite developer platform (the polish of Linear, Vercel, Origin UI), never a wireframe. No empty bordered cards, placeholder circles or text-only sections.\n\nSections, in order:\n1. Hero: an interactive canvas particle field behind it (drifts, gently repels from the pointer, off for reduced motion), a glowing eyebrow badge, the headline \"AI writes the code. You hold the stamp.\", a subhead on the 16-phase pipeline (P0 to P15), 14 quality gates and 7 human approvals (B1 to B7), and a live terminal window (window dots, typing) that runs real commands only: forge new <project>, forge run <project> --advance, a gate line such as \"B1 recorded (brief and estimate)\", \"14 quality gates checked\", forge preview <project> --port 4421. Use the starter's Terminal and Ambient showcase components.\n2. The B1 to B7 gate timeline: an interactive bar; hover or click each gate to see what it is and what defect it prevents. Use the real meanings: B1 brief and estimate, B2 design direction, B3 copy, B4 paid assets and spend, B5 integrations, B6 the preview, B7 production deploy. Use the PipelineStepper component.\n3. \"Built with Forge\": a showcase bento of real screenshots of Forge's own builds from sample briefs, in browser frames: assets/public/showcase/aerocraft-home.jpg (AeroCraft, a fictional hypersonic interceptor company, flagship brief), cold-cafe-spline-home.jpg and cold-cafe-cinematic-home.jpg (Cold Cafe Brew, sample showroom briefs). Provenance is in assets/evidence/showcase.md. Say plainly they were built from sample briefs. Tags only with facts that are true and sourced (for example the approach used, the 150 KB script budget the approaches enforce); no build times, scores or percentages that are not recorded. Use BrowserFrame and SpotlightGrid.\n4. Unguarded AI output against Forge-checked output: an interactive compare (CompareSlider or Tabs). Unguarded: overlapping headers, invented facts, purple gradient overload, heavy bundles, leaked secrets. Forge: a sourced claims ledger, Remember My Error memory, the 150 KB script cap, human sign-offs. A live check board (GateMatrix) of the 14 gates may sit here.\n5. The waitlist: a centred dark panel with a glowing edge in the brand colours, one email field and a high-contrast button \"Join the waitlist\". No invented counts such as \"480+ operators\": the badge says only what is true. A minimal footer with real facts (Astro 7.3.8 starter, 14 gates, multi-agent harness). Do not claim system status that is not measured.\n\nStandards: native Astro and the starter's showcase components (no Tailwind or DaisyUI); responsive from 360 px to 1440 px; no horizontal scroll; WCAG 2.2 AA contrast on all text and buttons."
+    },
+    {
+      "seq": 763,
+      "ts": "2026-11-13T06:59:26.181Z",
+      "type": "note",
+      "event": "design_rewrite_queued",
+      "stage": "copy",
+      "message": "The operator's redesign brief (2026-11-13), with the operator's answers in chat: build every section and effect of the brief in a dark palette of its own, not the stock navy and blue (\"Brief's sections, own dark palette\"); real facts only (\"Real facts only\"); Forge's own builds only in the showcase (\"Forge's own builds only\"). B2 becomes dir-darkroom: warm black #160F0D, light text #F2E6DA, safelight red #EC6A4F (primary actions), amber #D9A441 (pending approvals); a verified green for passed gates may be added as a status colour from the darkroom world. Faces: Familjen Grotesk (display, tight tracking, tabular numerals) and Instrument Sans (body). No Inter, Space Grotesk, navy, electric blue or neon glow.\n\nGoal: forge-site must read as an elite developer platform (the polish of Linear, Vercel, Origin UI), never a wireframe. No empty bordered cards, placeholder circles or text-only sections.\n\nSections, in order:\n1. Hero: an interactive canvas particle field behind it (drifts, gently repels from the pointer, off for reduced motion), a glowing eyebrow badge, the headline \"AI writes the code. You hold the stamp.\", a subhead on the 16-phase pipeline (P0 to P15), 14 quality gates and 7 human approvals (B1 to B7), and a live terminal window (window dots, typing) that runs real commands only: forge new <project>, forge run <project> --advance, a gate line such as \"B1 recorded (brief and estimate)\", \"14 quality gates checked\", forge preview <project> --port 4421. Use the starter's Terminal and Ambient showcase components.\n2. The B1 to B7 gate timeline: an interactive bar; hover or click each gate to see what it is and what defect it prevents. Use the real meanings: B1 brief and estimate, B2 design direction, B3 copy, B4 paid assets and spend, B5 integrations, B6 the preview, B7 production deploy. Use the PipelineStepper component.\n3. \"Built with Forge\": a showcase bento of real screenshots of Forge's own builds from sample briefs, in browser frames: assets/public/showcase/aerocraft-home.jpg (AeroCraft, a fictional hypersonic interceptor company, flagship brief), cold-cafe-spline-home.jpg and cold-cafe-cinematic-home.jpg (Cold Cafe Brew, sample showroom briefs). Provenance is in assets/evidence/showcase.md. Say plainly they were built from sample briefs. Tags only with facts that are true and sourced (for example the approach used, the 150 KB script budget the approaches enforce); no build times, scores or percentages that are not recorded. Use BrowserFrame and SpotlightGrid.\n4. Unguarded AI output against Forge-checked output: an interactive compare (CompareSlider or Tabs). Unguarded: overlapping headers, invented facts, purple gradient overload, heavy bundles, leaked secrets. Forge: a sourced claims ledger, Remember My Error memory, the 150 KB script cap, human sign-offs. A live check board (GateMatrix) of the 14 gates may sit here.\n5. The waitlist: a centred dark panel with a glowing edge in the brand colours, one email field and a high-contrast button \"Join the waitlist\". No invented counts such as \"480+ operators\": the badge says only what is true. A minimal footer with real facts (Astro 7.3.8 starter, 14 gates, multi-agent harness). Do not claim system status that is not measured.\n\nStandards: native Astro and the starter's showcase components (no Tailwind or DaisyUI); responsive from 360 px to 1440 px; no horizontal scroll; WCAG 2.2 AA contrast on all text and buttons."
+    },
+    {
+      "seq": 770,
+      "ts": "2026-11-13T07:02:34.078Z",
+      "type": "approval",
+      "approval": "B2",
+      "phase": "CREATIVE_DIRECTIONS",
+      "note": "Operator chose in chat on 2026-11-13, answering which look forge-site should have for the new redesign brief: 'Brief's sections, own dark palette (Recommended)' (the option named Darkroom: warm black, safelight red, amber), not the stock navy and blue"
+    },
+    {
+      "seq": 804,
+      "ts": "2026-11-13T07:35:59.987Z",
+      "type": "note",
+      "event": "approval_voided",
+      "approval": "B2",
+      "reason": "The operator approved the storyboard in chat ('Yes, build it'): intake/material/storyboard-2026-11-13.html with STORYBOARD-README.md is now the plan. Keep B2 dir-darkroom. Primary approach APP-02, combined with APP-03 (vanilla Three.js after LCP, desktop only) for scenes 1-5 and the glass in scene 7, with the still-frame fallbacks for phones, reduced motion and no WebGL. Home page = the nine scenes in order; real facts only; Forge's own builds only."
+    },
+    {
+      "seq": 805,
+      "ts": "2026-11-13T07:36:00.014Z",
+      "type": "phase_transition",
+      "from": "CONTENT",
+      "to": "APPROACH_SELECTION",
+      "returned": true,
+      "reason": "The operator approved the storyboard in chat ('Yes, build it'): intake/material/storyboard-2026-11-13.html with STORYBOARD-README.md is now the plan. Keep B2 dir-darkroom. Primary approach APP-02, combined with APP-03 (vanilla Three.js after LCP, desktop only) for scenes 1-5 and the glass in scene 7, with the still-frame fallbacks for phones, reduced motion and no WebGL. Home page = the nine scenes in order; real facts only; Forge's own builds only."
+    },
+    {
+      "seq": 806,
+      "ts": "2026-11-13T07:36:00.019Z",
+      "type": "note",
+      "event": "design_reopened",
+      "stage": "direction",
+      "from": "CONTENT",
+      "message": "The operator approved the storyboard in chat ('Yes, build it'): intake/material/storyboard-2026-11-13.html with STORYBOARD-README.md is now the plan. Keep B2 dir-darkroom. Primary approach APP-02, combined with APP-03 (vanilla Three.js after LCP, desktop only) for scenes 1-5 and the glass in scene 7, with the still-frame fallbacks for phones, reduced motion and no WebGL. Home page = the nine scenes in order; real facts only; Forge's own builds only."
+    },
+    {
+      "seq": 807,
+      "ts": "2026-11-13T07:36:00.022Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "direction",
+      "message": "The operator approved the storyboard in chat ('Yes, build it'): intake/material/storyboard-2026-11-13.html with STORYBOARD-README.md is now the plan. Keep B2 dir-darkroom. Primary approach APP-02, combined with APP-03 (vanilla Three.js after LCP, desktop only) for scenes 1-5 and the glass in scene 7, with the still-frame fallbacks for phones, reduced motion and no WebGL. Home page = the nine scenes in order; real facts only; Forge's own builds only."
+    },
+    {
+      "seq": 809,
+      "ts": "2026-11-13T07:36:00.517Z",
+      "type": "note",
+      "event": "design_rewrite_queued",
+      "stage": "design-system",
+      "message": "The operator approved the storyboard in chat ('Yes, build it'): intake/material/storyboard-2026-11-13.html with STORYBOARD-README.md is now the plan. Keep B2 dir-darkroom. Primary approach APP-02, combined with APP-03 (vanilla Three.js after LCP, desktop only) for scenes 1-5 and the glass in scene 7, with the still-frame fallbacks for phones, reduced motion and no WebGL. Home page = the nine scenes in order; real facts only; Forge's own builds only. Rewrite this stage for the storyboard."
+    },
+    {
+      "seq": 810,
+      "ts": "2026-11-13T07:36:00.918Z",
+      "type": "note",
+      "event": "design_rewrite_queued",
+      "stage": "section-plan",
+      "message": "The operator approved the storyboard in chat ('Yes, build it'): intake/material/storyboard-2026-11-13.html with STORYBOARD-README.md is now the plan. Keep B2 dir-darkroom. Primary approach APP-02, combined with APP-03 (vanilla Three.js after LCP, desktop only) for scenes 1-5 and the glass in scene 7, with the still-frame fallbacks for phones, reduced motion and no WebGL. Home page = the nine scenes in order; real facts only; Forge's own builds only. Rewrite this stage for the storyboard."
+    },
+    {
+      "seq": 811,
+      "ts": "2026-11-13T07:36:01.352Z",
+      "type": "note",
+      "event": "design_rewrite_queued",
+      "stage": "motion-plan",
+      "message": "The operator approved the storyboard in chat ('Yes, build it'): intake/material/storyboard-2026-11-13.html with STORYBOARD-README.md is now the plan. Keep B2 dir-darkroom. Primary approach APP-02, combined with APP-03 (vanilla Three.js after LCP, desktop only) for scenes 1-5 and the glass in scene 7, with the still-frame fallbacks for phones, reduced motion and no WebGL. Home page = the nine scenes in order; real facts only; Forge's own builds only. Rewrite this stage for the storyboard."
+    },
+    {
+      "seq": 812,
+      "ts": "2026-11-13T07:36:01.752Z",
+      "type": "note",
+      "event": "design_rewrite_queued",
+      "stage": "asset-plan",
+      "message": "The operator approved the storyboard in chat ('Yes, build it'): intake/material/storyboard-2026-11-13.html with STORYBOARD-README.md is now the plan. Keep B2 dir-darkroom. Primary approach APP-02, combined with APP-03 (vanilla Three.js after LCP, desktop only) for scenes 1-5 and the glass in scene 7, with the still-frame fallbacks for phones, reduced motion and no WebGL. Home page = the nine scenes in order; real facts only; Forge's own builds only. Rewrite this stage for the storyboard."
+    },
+    {
+      "seq": 813,
+      "ts": "2026-11-13T07:36:02.139Z",
+      "type": "note",
+      "event": "design_rewrite_queued",
+      "stage": "media-prompts",
+      "message": "The operator approved the storyboard in chat ('Yes, build it'): intake/material/storyboard-2026-11-13.html with STORYBOARD-README.md is now the plan. Keep B2 dir-darkroom. Primary approach APP-02, combined with APP-03 (vanilla Three.js after LCP, desktop only) for scenes 1-5 and the glass in scene 7, with the still-frame fallbacks for phones, reduced motion and no WebGL. Home page = the nine scenes in order; real facts only; Forge's own builds only. Rewrite this stage for the storyboard."
+    },
+    {
+      "seq": 814,
+      "ts": "2026-11-13T07:36:02.492Z",
+      "type": "note",
+      "event": "design_rewrite_queued",
+      "stage": "copy",
+      "message": "The operator approved the storyboard in chat ('Yes, build it'): intake/material/storyboard-2026-11-13.html with STORYBOARD-README.md is now the plan. Keep B2 dir-darkroom. Primary approach APP-02, combined with APP-03 (vanilla Three.js after LCP, desktop only) for scenes 1-5 and the glass in scene 7, with the still-frame fallbacks for phones, reduced motion and no WebGL. Home page = the nine scenes in order; real facts only; Forge's own builds only. Rewrite this stage for the storyboard."
+    },
+    {
+      "seq": 825,
+      "ts": "2026-11-13T07:43:09.965Z",
+      "type": "note",
+      "event": "approach_chosen",
+      "approach": "APP-03",
+      "note": "Operator approved the storyboard in chat ('Yes, build it'), whose slate and production notes say APP-02 cinematic scroll + APP-03 3D scenes. Forge allows that pairing as APP-03 primary combined with APP-02 (registry/methodologies/APP-03.json compatibleWith APP-02)."
+    },
+    {
+      "seq": 826,
+      "ts": "2026-11-13T07:43:10.310Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "direction",
+      "message": "The approach is now APP-03 primary, combined with APP-02 (the operator's storyboard: 'APP-02 cinematic scroll + APP-03 3D scenes'). Put APP-02 in the combination; artDirection.threeD use true with vanilla Three.js (loaded after LCP, desktop-class only) for scenes 1 to 5 and the glass in scene 7, with the storyboard's still-frame fallbacks. Keep everything else from the storyboard and B2 dir-darkroom."
+    },
+    {
+      "seq": 845,
+      "ts": "2026-11-13T07:46:23.027Z",
+      "type": "approval",
+      "approval": "B2",
+      "phase": "CREATIVE_DIRECTIONS",
+      "note": "Operator approved the storyboard in chat on 2026-11-13 ('Yes, build it'); the storyboard keeps 'Look: Darkroom (B2)'. Re-recorded after the direction was redone for APP-03 + APP-02."
+    },
+    {
+      "seq": 848,
+      "ts": "2026-11-13T07:46:46.479Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "design-system",
+      "message": "The operator approved the storyboard ('Yes, build it'): intake/material/storyboard-2026-11-13.html and STORYBOARD-README.md are the plan. Approach APP-03 primary with APP-02 (direction.json). Home page = the storyboard's nine scenes in order, using APP-03 patterns (object-stage, annotated-object, full-bleed, editorial-split, statement) or a patternReason, and the showcase components where they fit. Real facts only; Forge's own builds only (assets/public/showcase). Rewrite this stage from scratch for the storyboard."
+    },
+    {
+      "seq": 851,
+      "ts": "2026-11-13T07:46:47.063Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "section-plan",
+      "message": "The operator approved the storyboard ('Yes, build it'): intake/material/storyboard-2026-11-13.html and STORYBOARD-README.md are the plan. Approach APP-03 primary with APP-02 (direction.json). Home page = the storyboard's nine scenes in order, using APP-03 patterns (object-stage, annotated-object, full-bleed, editorial-split, statement) or a patternReason, and the showcase components where they fit. Real facts only; Forge's own builds only (assets/public/showcase). Rewrite this stage from scratch for the storyboard."
+    },
+    {
+      "seq": 854,
+      "ts": "2026-11-13T07:46:47.733Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "motion-plan",
+      "message": "The operator approved the storyboard ('Yes, build it'): intake/material/storyboard-2026-11-13.html and STORYBOARD-README.md are the plan. Approach APP-03 primary with APP-02 (direction.json). Home page = the storyboard's nine scenes in order, using APP-03 patterns (object-stage, annotated-object, full-bleed, editorial-split, statement) or a patternReason, and the showcase components where they fit. Real facts only; Forge's own builds only (assets/public/showcase). Rewrite this stage from scratch for the storyboard."
+    },
+    {
+      "seq": 857,
+      "ts": "2026-11-13T07:46:48.315Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "asset-plan",
+      "message": "The operator approved the storyboard ('Yes, build it'): intake/material/storyboard-2026-11-13.html and STORYBOARD-README.md are the plan. Approach APP-03 primary with APP-02 (direction.json). Home page = the storyboard's nine scenes in order, using APP-03 patterns (object-stage, annotated-object, full-bleed, editorial-split, statement) or a patternReason, and the showcase components where they fit. Real facts only; Forge's own builds only (assets/public/showcase). Rewrite this stage from scratch for the storyboard."
+    },
+    {
+      "seq": 892,
+      "ts": "2026-11-13T08:01:34.119Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "copy",
+      "message": "The operator approved the storyboard ('Yes, build it'): intake/material/storyboard-2026-11-13.html is the plan. Write the copy from scratch for the new section plan, scene by scene, using the storyboard's lines where they are real (Forge turns a brief into a finished website; AI agents research, design, write and build it; you approve it at seven gates; one brief, four websites; AI writes it, you hold the stamp). Real facts only, every number sourced in content/claims.json; no invented counts."
+    },
+    {
+      "seq": 896,
+      "ts": "2026-11-13T08:01:34.844Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "media-prompts",
+      "message": "The operator approved the storyboard ('Yes, build it'): intake/material/storyboard-2026-11-13.html is the plan. Write the copy from scratch for the new section plan, scene by scene, using the storyboard's lines where they are real (Forge turns a brief into a finished website; AI agents research, design, write and build it; you approve it at seven gates; one brief, four websites; AI writes it, you hold the stamp). Real facts only, every number sourced in content/claims.json; no invented counts."
+    },
+    {
+      "seq": 918,
+      "ts": "2026-11-13T08:20:13.697Z",
+      "type": "approval",
+      "approval": "B3",
+      "phase": "CONTENT",
+      "note": "Operator approved in chat on 2026-11-13: 'Approve B3' (the storyboard copy: nine home scenes and the Features page)"
+    },
+    {
+      "seq": 919,
+      "ts": "2026-11-13T08:45:29.267Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "section-plan",
+      "message": "Operator (2026-11-13): 'i want real image, objects and videos to be used not the patterns or the one like animated'. The real media are downloaded and licensed: intake/material/MEDIA-README.md maps them to the storyboard scenes, files in assets/public/media/, licences in assets/evidence/media.md. Keep every section id, order and the approved copy; change each section's media to photo or video (or the 3D stage) and its visual and assets to the real files; no section may rely on SVG or CSS art as its visual."
+    },
+    {
+      "seq": 922,
+      "ts": "2026-11-13T08:45:30.209Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "asset-plan",
+      "message": "Operator (2026-11-13): 'i want real image, objects and videos to be used not the patterns or the one like animated'. The real media are downloaded and licensed: intake/material/MEDIA-README.md maps them to the storyboard scenes, files in assets/public/media/, licences in assets/evidence/media.md. Rewrite the asset plan from scratch around these real files (kind photo, video or 3d with source licensed, file under assets/public/media/, licence and evidence), the showcase screenshots, and the fonts. No authored SVG or CSS-art asset as a visual anchor."
+    },
+    {
+      "seq": 972,
+      "ts": "2026-11-13T09:00:07.201Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "asset-plan",
+      "message": "No 3D model assets: the media step never chose a 3D object, and the operator wants real imagery. Scenes 1 to 5 are one Three.js (WebGL) stage built from REAL media used as textures on planes in 3D space: video/creator-desk-8888780.mp4 as the room, the six real build screenshots in assets/public/showcase/ on the monitor plane, video/projector-mechanism-856593.mp4 and video/reel-winding-4292567.mp4 for the pass-through and the reel, the real photos as the frame plates. List only photo, video and screenshot assets (assets/public/media/, assets/public/showcase/) and the fonts; every one used by a section. Licences: assets/evidence/media.md and showcase.md."
+    },
+    {
+      "seq": 975,
+      "ts": "2026-11-13T09:00:08.894Z",
+      "type": "note",
+      "event": "design_retry_authorized",
+      "stage": "section-plan",
+      "message": "No 3D model assets (see the asset plan): the Three.js stage for scenes 1 to 5 uses the real video and screenshots as textures. Keep every section id, order and the approved copy; list only the real photo, video and screenshot assets each section uses."
+    },
+    {
+      "seq": 998,
+      "ts": "2026-11-13T09:05:11.595Z",
+      "type": "note",
+      "event": "tasks_superseded",
+      "tasks": [
+        "build-page-home-fix-8",
+        "build-page-features-fix-8",
+        "repair-3-design"
+      ],
+      "message": "Superseded: written for the design before the storyboard; the operator approved the storyboard and the plans were rewritten"
+    },
+    {
+      "seq": 1030,
+      "ts": "2026-11-13T09:29:58.970Z",
+      "type": "note",
+      "event": "build_retry_authorized",
+      "task": "build-page-home",
+      "message": "The operator raised the site spending cap to $120 in chat ('Raise to $120'); the earlier attempt was cut off by the cap. Build the home page from the storyboard plan with the real media."
+    },
+    {
+      "seq": 1032,
+      "ts": "2026-11-13T09:29:59.356Z",
+      "type": "note",
+      "event": "build_retry_authorized",
+      "task": "build-page-features",
+      "message": "The operator raised the site cap to $120 ('Raise to $120'). Fix the verify finding: with reduced motion, text stays hidden ('Shows the rules the agents learned from'); reduced motion must show every word."
+    },
+    {
+      "seq": 1057,
+      "ts": "2026-11-13T09:34:40.682Z",
+      "type": "note",
+      "event": "build_retry_authorized",
+      "task": "build-page-home",
+      "message": "Forms gate: critical no-endpoint: / (waitlist) has no action, so nothing is sent. Give the waitlist form the action and fields site/src/site.json forms names (the form contract in this task), keep everything else."
+    }
+  ],
+  "returnsToEarlierStages": [
+    {
+      "stage": "direction",
+      "problems": [
+        "design/direction.json is missing"
+      ]
+    },
+    {
+      "stage": "direction",
+      "problems": [
+        "Operator asked in chat on 2026-11-13 to rebuild forge-site with the new art-direction engine (PR 8), with APP-02, under a 20 USD cap",
+        "design/direction.json: artDirection is missing: decide the visual concept, storytelling, typography, layout, hero, navigation, footer, transitions, image treatment, gallery, background, shader and 3D, icons and micro-interactions before B2",
+        "design/direction.json: the operator chose APP-02 at the approach pause; the primary approach must be APP-02, not APP-06"
+      ]
+    },
+    {
+      "stage": "design-system",
+      "problems": [
+        "design/design-system.json: atmosphere is missing: define the surfaces, borders, radius, elevation, gradients, lighting, texture and motion, from the B2 colours"
+      ]
+    },
+    {
+      "stage": "section-plan",
+      "problems": [
+        "home-stage: pattern \"game-stage\" is not part of APP-02 (full-bleed, pinned-scene, horizontal-story, scene-stack, statement, overlap, chapter-opener); use one of those or give a patternReason",
+        "home-is-and-is-not: pattern \"list-editorial\" is not part of APP-02 (full-bleed, pinned-scene, horizontal-story, scene-stack, statement, overlap, chapter-opener); use one of those or give a patternReason",
+        "home-advantages: pattern \"list-editorial\" is not part of APP-02 (full-bleed, pinned-scene, horizontal-story, scene-stack, statement, overlap, chapter-opener); use one of those or give a patternReason",
+        "features-what-gates-catch: pattern \"list-editorial\" is not part of APP-02 (full-bleed, pinned-scene, horizontal-story, scene-stack, statement, overlap, chapter-opener); use one of those or give a patternReason",
+        "home-stage: describe how it looks in \"visual\": archetype, focal point, layers, image treatment, interaction, entrance and phone composition",
+        "home-is-and-is-not: describe how it looks in \"visual\": archetype, focal point, layers, image treatment, interaction, entrance and phone composition",
+        "home-operator-wants: describe how it looks in \"visual\": archetype, focal point, layers, image treatment, interaction, entrance and phone composition",
+        "home-cost-of-skipping: describe how it looks in \"visual\": archetype, focal point, layers, image treatment, interaction, entrance and phone composition",
+        "home-advantages: describe how it looks in \"visual\": archetype, focal point, layers, image treatment, interaction, entrance and phone composition",
+        "home-demo-proof: describe how it looks in \"visual\": archetype, focal point, layers, image treatment, interaction, entrance and phone composition",
+        "home-compare: describe how it looks in \"visual\": archetype, focal point, layers, image treatment, interaction, entrance and phone composition",
+        "home-faq: describe how it looks in \"visual\": archetype, focal point, layers, image treatment, interaction, entrance and phone composition",
+        "home-waitlist: describe how it looks in \"visual\": archetype, focal point, layers, image treatment, interaction, entrance and phone composition",
+        "features-hero: describe how it looks in \"visual\": archetype, focal point, layers, image treatment, interaction, entrance and phone composition",
+        "features-phase-rail: describe how it looks in \"visual\": archetype, focal point, layers, image treatment, interaction, entrance and phone composition",
+        "features-operator-role: describe how it looks in \"visual\": archetype, focal point, layers, image treatment, interaction, entrance and phone composition",
+        "features-what-gates-catch: describe how it looks in \"visual\": archetype, focal point, layers, image treatment, interaction, entrance and phone composition",
+        "features-advantages-tape: describe how it looks in \"visual\": archetype, focal point, layers, image treatment, interaction, entrance and phone composition",
+        "features-repair-loop: describe how it looks in \"visual\": archetype, focal point, layers, image treatment, interaction, entrance and phone composition",
+        "features-plain-limits: describe how it looks in \"visual\": archetype, focal point, layers, image treatment, interaction, entrance and phone composition",
+        "features-faq: describe how it looks in \"visual\": archetype, focal point, layers, image treatment, interaction, entrance and phone composition",
+        "features-waitlist: describe how it looks in \"visual\": archetype, focal point, layers, image treatment, interaction, entrance and phone composition",
+        "design/section-plan.json: plan the navigation and footer in \"chrome\", with their archetype, composition, phone layout and behaviour"
+      ]
+    },
+    {
+      "stage": "motion-plan",
+      "problems": [
+        "design/motion-plan.json: APP-02 needs at least one pinned scene (kind \"pin\")"
+      ]
+    },
+    {
+      "stage": "section-plan",
+      "problems": [
+        "The plan realises APP-06, not the chosen APP-02. home-stage (pattern 'game-stage') is an interactive Stamp / Send back claim card with decoy claims, keyboard game controls and a ledger tape, and its purpose says 'they are already the operator'. direction.json artDirection.hero requires a film-leader countdown frame: huge cropped P0 numeral bleeding off the right edge, frame-counter strip with sprocket ticks on the left, display headline lower left with the Join the waitlist button under it in the thumb zone, slate labels (SCENE 01, TAKE 1, GATE B1 PENDING) in the corners, countdown ring that sweeps on scroll. Rewrite home-stage as that hero (archetype custom, pattern full-bleed or chapter-opener, media none), drop claim-card-frame, ledger-tape-as-game, stamp-sound and the Stamp/Send back/Skip bars, and keep Join the waitlist as the one primary action. Mobile composition must still put the headline, the cropped P0, a visible frame counter and the Join button in the first 360 px screen.",
+        "The concept's central scene is missing. direction.json makes the pinned 16-phase reel on Home the heart of the story: phase codes P0 to P15 advance under a fixed viewfinder (about 250 vh desktop) and hold at seven gates B1 to B7, each frozen frame desaturating one step and taking the stamp, with the stamps scrubbed and the frame counter ticking. The plan has no such section on Home; the only pin is features-phase-rail, and the Home pipeline is never staged. Add a Home section, placed after home-is-and-is-not or home-operator-wants so the story is promise, then reel, then proof, as direction.scrollConcept orders it, using pattern pinned-scene (APP-02 requires 'pinned'), with seven held frames larger than the rest in the asymmetric-feature-gallery manner, a phone version that is an unpinned vertical sequence of full-height frames, and a reduced-motion version that is the same frames stacked and stamped. Then decide the role of features-phase-rail so the two pages do not repeat the same pinned scene: either Features gets the detailed one-gate-per-frame version the storytelling field describes (poster 14 per direction typography, or keep 16 and fix the direction note), or it is unpinned. Name the hand-over so the visitor does not scroll the same pin twice.",
+        "The visual world in every section's layers, background, imageTreatment and transition is railway signalling, not film: 'track', 'rail', 'lamps', 'derailed blocks', 'failure markers', 'wagons', 'station loop', enamel slate (#2B3440) and paper grounds, 'no gradient, no texture'. direction.json says film leader, sprocket-hole ticks, frame counter strip, slates, freeze-frames, projector wash, grain, near-black ground, and that borrowed railway diagrams are only one of three outside references for the stamp. Re-skin the sections in the film vocabulary: the track becomes the frame-counter strip with sprocket ticks (the shared left axis); lamps become the seven square frame marks / held frames; home-cost-of-skipping's derailed blocks become three failed frames (a torn or dropped frame on the strip) and features-repair-loop's rail loop becomes a film loop or re-take cycle; features-advantages-tape wagons become reel frames; home-demo-proof's terminal and home-compare's switch can stay. Keep the compositions, overlaps and cropped numerals, which are already varied and rhythmic, and change the names, background and layer text so a builder is not left to guess between two worlds. Section backgrounds must also use the projection-ground and paper alternation from direction (dark scene, paper scene, no three neighbours alike) with the one warm projector wash and 4 to 8 percent grain in the dark scenes.",
+        "The ending and the nav do not match the identity decided at B2. identity.navigation asks for a projector-strip bar with seven square frame marks (B1 to B7) filling as gates pass, a notched Join tab, Home and Features tabs; the chrome plan matches in shape but calls them signal-panel lamps and a 'track', 'enamel' bar; chrome and the footer are otherwise acceptable. Re-word chrome.navigation and chrome.footer to the film terms (projector strip, frame marks, FORGE cropped at the frame line) and set the footer ground to the dark projection ground, not 'enamel'. Also the final waitlist sections place the 'poster FORGE wordmark' inside the section while the footer plan also draws it: say once, in chrome.footer only, that the wordmark is cropped at the viewport bottom, and keep the waitlist sections to the form panel and the stamp, so it is not drawn twice."
+      ]
+    },
+    {
+      "stage": "motion-plan",
+      "problems": [
+        "design/motion-plan.json: motion stage-card-slide is not used by any section",
+        "design/motion-plan.json: motion send-back-push is not used by any section"
+      ]
+    },
+    {
+      "stage": "asset-plan",
+      "problems": [
+        "design/asset-plan.json: asset claim-card-frame is not used by any section",
+        "design/asset-plan.json: asset ledger-tape is not used by any section",
+        "design/asset-plan.json: asset stamp-sound is not used by any section",
+        "design/asset-plan.json: asset wordmark-plate is not used by any section",
+        "design/asset-plan.json: asset poster-wordmark is not used by any section"
+      ]
+    },
+    {
+      "stage": "copy",
+      "problems": [
+        "content/copy.json: section home-reel has no copy"
+      ]
+    },
+    {
+      "stage": "design-system",
+      "problems": [
+        "The type and atmosphere system does not match the approved direction, so the display type cannot be built as planned (Design scores 6). direction.json and every section's typography call for a heavy CONDENSED display face (tight 0.85 leading, 6 to 10 times body size), a calm HUMANIST SANS body and a MONOSPACED face for slate labels, counters and source chips. design-system.json sets Inter 700 for display (not condensed) and Lora (a serif) for body, says 'no third family is loaded', and uses Inter capitals for labels. Change: choose an open-licence heavy condensed display family, a humanist sans body and a mono label family (three families is allowed by direction; keep weights few and subset for the slow-4G target), rewrite typography.display, body and hierarchy (poster, h1, h2, h3, lead, body, ledger label, button label) to use them with the existing clamp sizes, and update pairingReason. Also remove the APP-06 game vocabulary: the 'stage claim card', 'Stamp and Send back bars', 'stage' layout and 'weak device collapses the stage' lines in components.buttons, responsive and surfaces; buttons are Join the waitlist, Skip to the waitlist and See the 7 gates. Atmosphere must carry the concept: add a warm projector wash (a radial from the upper right in a warm tone, fading by about 60 percent) beside stage-light, define the film-grain texture at 4 to 8 percent for the dark ground (texture currently only has 'paper' at 6 percent), and rename the lighting text from 'stage claim card' to the leader frame and the poster numeral. Keep the palette; it is fine."
+      ]
+    },
+    {
+      "stage": "motion-plan",
+      "problems": [
+        "Operator chose in chat on 2026-11-13 to fix the harness and retry: the motion plan is still the APP-06 game plan; rewrite it for APP-02 and the film-reel direction, as the design review lists"
+      ]
+    },
+    {
+      "stage": "section-plan",
+      "problems": [
+        "Operator chose in chat on 2026-11-13 to fix the harness and retry: the section visuals still use the railway vocabulary; rewrite them in the film-reel vocabulary of design/direction.json, keeping the compositions, as the design review lists"
+      ]
+    },
+    {
+      "stage": "copy",
+      "problems": [
+        "content/copy.json: section features-gate-frames has no copy",
+        "content/copy.json: section features-advantages-reel has no copy",
+        "content/copy.json: section features-retake-loop has no copy",
+        "content/copy.json: section features-phase-rail is not in the section plan",
+        "content/copy.json: section features-advantages-tape is not in the section plan",
+        "content/copy.json: section features-repair-loop is not in the section plan"
+      ]
+    },
+    {
+      "stage": "copy",
+      "problems": [
+        "Operator chose in chat on 2026-11-13 to retry the copy and continue: remove the APP-06 game copy from home-stage exactly as the design review lists (the items array, the stamp/send-back body sentence, the controls note), keep the eyebrow, headline and subheadline"
+      ]
+    },
+    {
+      "stage": "asset-plan",
+      "problems": [
+        "asset-plan.json still describes the abandoned APP-06 railway/signalling-board world and contradicts the film-leader art direction in direction.json, design-system.json and section-plan.json. Rewrite the treatment and every asset description in the film world, keeping the asset ids the section plan already references. Required changes: (1) treatment: replace 'flat, hard-edged signalling-board artwork', 'one control board' and 'never gradients' with the film-leader and freight-paperwork concept, and allow what the design system specifies: the one warm projector wash, 4 to 8 percent grain on the dark ground, 6 percent paper grain on paper, hard offset blocks only on buttons and the terminal, compare and form panels. (2) track-diagram: no railway sleepers or railway alt text; it is the sprocket-hole tick strip and 2 px frame line (ticks every 24 px as in section-plan home-stage), with a countdown-ring variant for the two heroes. (3) rail-diagram-16 must become the Features frame strip of seven large sprocket-edged frames, about 520 by 300 px, stepping 0 and 48 px, with P0 and P15 marked at the ends, as section-plan features-gate-frames describes it; the Home reel's sixteen-frame strip and fixed viewfinder bracket need a described asset (extend rail-diagram-16 or add 'reel-strip' and 'viewfinder-bracket' and list them in the home-reel assets). (4) failure-track-scenes: three strips of film with a torn or dropped ink frame slipped off the sprockets, not a derailed railway block. (5) approach-strip: eight clipped-corner paper plates on a sprocket-hole film strip, not 'wagons' with wheels on a track, and drop the pictograms that describe approaches the material does not describe; names and codes stay real text. (6) repair-loop-diagram: a loop of film strip with four take slates S1 to S4 and a 'passed' frame mark; fix the alt text. (7) poster-seven and poster-sixteen: Barlow Condensed 700 outlined to SVG paths, not Inter; the engraved inner outline is optional. (8) stamp-mark: ink rotated impression with a rough-edge mask and no SVG feTurbulence or displacement filter (the design system draws the stamp 'without filters'); square-cornered, not a rounded rectangle. (9) gate-lamp-set: the frame marks fill signal orange when a gate is passed (direction.json, motion-plan lamp-light), not paper; labels in JetBrains Mono, not Inter. (10) source-chip and terminal-readout: JetBrains Mono, not Inter 700; form-panel: body face Source Sans 3 not Lora, and the success line must read the copy's 'Stamped. Your email is on the waitlist.' and the error 'That email does not look right. Check it and try again.', not 'On the list' or 'Check this'. The section plan and design system do not change."
+      ]
+    },
+    {
+      "stage": "design-system",
+      "problems": [
+        "Operator chose in chat on 2026-11-13 to keep the B2 fonts: Inter is the display face (heavy weight and tight tracking give the condensed signage look) and Lora the body face; remove Barlow Condensed and Source Sans 3 everywhere"
+      ]
+    },
+    {
+      "stage": "direction",
+      "problems": [
+        "The operator said in chat that the theme and colour (Graphite, Inter) made the site look like a typical AI website and chose '1 Leader tape (Recommended)': palette leader-tape (manila #F1EBDF, carbon ink #1B1714, signal red #B8321A, stamp green #2F4A3A), Big Shoulders Display with Newsreader, now dir-leader-tape in design/directions.json. Keep the film-leader concept and art direction; rewrite every colour, font and identity reference for the new palette and faces; no navy, neon or glowing blue."
+      ]
+    },
+    {
+      "stage": "design-system",
+      "problems": [
+        "design/design-system.json: color.primary must be the B2 token #B8321A, not #2B3440",
+        "design/design-system.json: color.accent must be the B2 token #2F4A3A, not #C2410C",
+        "design/design-system.json: color.background must be the B2 token #F1EBDF, not #F6F7F8",
+        "design/design-system.json: color.surface must be the B2 token #e8e3d7, not #EDEEEF",
+        "design/design-system.json: color.text must be the B2 token #1B1714, not #16181B",
+        "design/design-system.json: color.muted must be the B2 token #5E564C, not #5B626B",
+        "design/design-system.json: the display face must be the B2 choice, Big Shoulders Display, named first (it names \"inter\")",
+        "design/design-system.json: the body face must be the B2 choice, Newsreader, named first (it names \"lora\")"
+      ]
+    },
+    {
+      "stage": "section-plan",
+      "problems": [
+        "home-is-and-is-not: a core section with media \"none\" is a wireframe. Give it a visual anchor: a photo or video, an authored visual (\"custom-authored\": a product mockup, terminal, browser frame, diagram, illustration) or a tool the visitor uses (\"x-factor-tool\"), and list its asset",
+        "home-operator-wants: a core section with media \"none\" is a wireframe. Give it a visual anchor: a photo or video, an authored visual (\"custom-authored\": a product mockup, terminal, browser frame, diagram, illustration) or a tool the visitor uses (\"x-factor-tool\"), and list its asset",
+        "home-advantages: a core section with media \"none\" is a wireframe. Give it a visual anchor: a photo or video, an authored visual (\"custom-authored\": a product mockup, terminal, browser frame, diagram, illustration) or a tool the visitor uses (\"x-factor-tool\"), and list its asset",
+        "features-hero: a core section with media \"none\" is a wireframe. Give it a visual anchor: a photo or video, an authored visual (\"custom-authored\": a product mockup, terminal, browser frame, diagram, illustration) or a tool the visitor uses (\"x-factor-tool\"), and list its asset",
+        "features-operator-role: a core section with media \"none\" is a wireframe. Give it a visual anchor: a photo or video, an authored visual (\"custom-authored\": a product mockup, terminal, browser frame, diagram, illustration) or a tool the visitor uses (\"x-factor-tool\"), and list its asset",
+        "features-what-gates-catch: a core section with media \"none\" is a wireframe. Give it a visual anchor: a photo or video, an authored visual (\"custom-authored\": a product mockup, terminal, browser frame, diagram, illustration) or a tool the visitor uses (\"x-factor-tool\"), and list its asset",
+        "features-advantages-reel: a core section with media \"none\" is a wireframe. Give it a visual anchor: a photo or video, an authored visual (\"custom-authored\": a product mockup, terminal, browser frame, diagram, illustration) or a tool the visitor uses (\"x-factor-tool\"), and list its asset",
+        "features-plain-limits: a core section with media \"none\" is a wireframe. Give it a visual anchor: a photo or video, an authored visual (\"custom-authored\": a product mockup, terminal, browser frame, diagram, illustration) or a tool the visitor uses (\"x-factor-tool\"), and list its asset"
+      ]
+    },
+    {
+      "stage": "asset-plan",
+      "problems": [
+        "The operator chose Leader Tape at B2 and asked for the plans to be redone from it (the old Graphite look 'made it typical AI website'). Rewrite the asset plan from scratch to the leader-tape design system, as the design review lists: carbon, manila, ledger tape, taupe, stamp green and signal red; Big Shoulders Display and Newsreader only (monospace inside the terminal readout only); no Barlow Condensed, JetBrains Mono or Source Sans 3."
+      ]
+    },
+    {
+      "stage": "motion-plan",
+      "problems": [
+        "motion-plan.json still describes the earlier APP-06 palette and contradicts the plan, the design system and the operator's palette decision (leader-tape: manila #F1EBDF, carbon #1B1714, signal red #B8321A, stamp green #2F4A3A, taupe decorative only). Rewrite these: (1) 'navigation' says the seven frame marks fill 'orange' and lamp-light says marks 'fill from steel outline to signal orange ... The orange is used only here, on stamps and on the primary action': passed marks and stations fill STAMP GREEN with a manila ring and tick (from a carbon outline on manila, a manila outline on carbon), red is only the pending tick, the countdown sweep and the Join fill; the stamp is green. (2) 'steel' becomes carbon or taupe, and 'paper' becomes manila (compare-switch-swap 'fills paper', pageTransitions 'ground shifts to paper', rail-stamp-on-reach 'ground shifts to paper'). (3) 'navigation' says the bar shrinks to 48 px; section-plan and design-system say 72 px to 56 px (56 px on a phone, which then does not shrink). (4) tape-strip-drag names 'features-advantages-tape'; the section id is features-advantages-reel. (5) rail-stamp-on-reach says the frame 'desaturates one step'; the design says it drops one step of tone toward carbon ink. (6) Pin length: the motion plan says about 250 vh desktop and 180 vh tablet, the section plan and design system say one viewport of scroll travel desktop and about half a viewport on tablet; use the section plan's figures and state them once. (7) track-draw says the Features hero has a countdown ring and a P0-to-P1 tick; the Features hero has the strip, the poster 16 and a lit first frame mark only, so scope the ring to the Home hero."
+      ]
+    },
+    {
+      "stage": "direction",
+      "problems": [
+        "The operator's redesign brief (2026-11-13), with the operator's answers in chat: build every section and effect of the brief in a dark palette of its own, not the stock navy and blue (\"Brief's sections, own dark palette\"); real facts only (\"Real facts only\"); Forge's own builds only in the showcase (\"Forge's own builds only\"). B2 becomes dir-darkroom: warm black #160F0D, light text #F2E6DA, safelight red #EC6A4F (primary actions), amber #D9A441 (pending approvals); a verified green for passed gates may be added as a status colour from the darkroom world. Faces: Familjen Grotesk (display, tight tracking, tabular numerals) and Instrument Sans (body). No Inter, Space Grotesk, navy, electric blue or neon glow.\n\nGoal: forge-site must read as an elite developer platform (the polish of Linear, Vercel, Origin UI), never a wireframe. No empty bordered cards, placeholder circles or text-only sections.\n\nSections, in order:\n1. Hero: an interactive canvas particle field behind it (drifts, gently repels from the pointer, off for reduced motion), a glowing eyebrow badge, the headline \"AI writes the code. You hold the stamp.\", a subhead on the 16-phase pipeline (P0 to P15), 14 quality gates and 7 human approvals (B1 to B7), and a live terminal window (window dots, typing) that runs real commands only: forge new <project>, forge run <project> --advance, a gate line such as \"B1 recorded (brief and estimate)\", \"14 quality gates checked\", forge preview <project> --port 4421. Use the starter's Terminal and Ambient showcase components.\n2. The B1 to B7 gate timeline: an interactive bar; hover or click each gate to see what it is and what defect it prevents. Use the real meanings: B1 brief and estimate, B2 design direction, B3 copy, B4 paid assets and spend, B5 integrations, B6 the preview, B7 production deploy. Use the PipelineStepper component.\n3. \"Built with Forge\": a showcase bento of real screenshots of Forge's own builds from sample briefs, in browser frames: assets/public/showcase/aerocraft-home.jpg (AeroCraft, a fictional hypersonic interceptor company, flagship brief), cold-cafe-spline-home.jpg and cold-cafe-cinematic-home.jpg (Cold Cafe Brew, sample showroom briefs). Provenance is in assets/evidence/showcase.md. Say plainly they were built from sample briefs. Tags only with facts that are true and sourced (for example the approach used, the 150 KB script budget the approaches enforce); no build times, scores or percentages that are not recorded. Use BrowserFrame and SpotlightGrid.\n4. Unguarded AI output against Forge-checked output: an interactive compare (CompareSlider or Tabs). Unguarded: overlapping headers, invented facts, purple gradient overload, heavy bundles, leaked secrets. Forge: a sourced claims ledger, Remember My Error memory, the 150 KB script cap, human sign-offs. A live check board (GateMatrix) of the 14 gates may sit here.\n5. The waitlist: a centred dark panel with a glowing edge in the brand colours, one email field and a high-contrast button \"Join the waitlist\". No invented counts such as \"480+ operators\": the badge says only what is true. A minimal footer with real facts (Astro 7.3.8 starter, 14 gates, multi-agent harness). Do not claim system status that is not measured.\n\nStandards: native Astro and the starter's showcase components (no Tailwind or DaisyUI); responsive from 360 px to 1440 px; no horizontal scroll; WCAG 2.2 AA contrast on all text and buttons."
+      ]
+    },
+    {
+      "stage": "design-system",
+      "problems": [
+        "design/design-system.json: color.primary must be the B2 token #EC6A4F, not #B8321A",
+        "design/design-system.json: color.accent must be the B2 token #D9A441, not #2F4A3A",
+        "design/design-system.json: color.background must be the B2 token #160F0D, not #F1EBDF",
+        "design/design-system.json: color.surface must be the B2 token #1f1815, not #e8e3d7",
+        "design/design-system.json: color.text must be the B2 token #F2E6DA, not #1B1714",
+        "design/design-system.json: color.muted must be the B2 token #B3A496, not #5E564C",
+        "design/design-system.json: the display face must be the B2 choice, Familjen Grotesk, named first (it names \"big shoulders display\")",
+        "design/design-system.json: the body face must be the B2 choice, Instrument Sans, named first (it names \"newsreader\")",
+        "design/design-system.json: atmosphere: gradient \"countdown-sweep\" uses #B8321A, which is not one of the B2 colours or a mix of them"
+      ]
+    },
+    {
+      "stage": "section-plan",
+      "problems": [
+        "home-stage: the hero's archetype is \"custom\", but the art direction chose \"terminal-hero\"",
+        "design/section-plan.json: chrome.navigation is \"corner-hud\", but the art direction chose \"floating-glass-pill\"",
+        "design/section-plan.json: chrome.footer is \"cropped-wordmark-footer\", but the art direction chose \"custom\""
+      ]
+    },
+    {
+      "stage": "copy",
+      "problems": [
+        "content/copy.json: section home-gate-timeline has no copy",
+        "content/copy.json: section home-built-with-forge has no copy",
+        "content/copy.json: section features-gate-stack has no copy",
+        "content/copy.json: section features-operator-fit has no copy",
+        "content/copy.json: section features-gate-board has no copy",
+        "content/copy.json: section features-approaches has no copy",
+        "content/copy.json: section features-repair-loop has no copy",
+        "content/copy.json: section home-reel is not in the section plan",
+        "content/copy.json: section home-demo-proof is not in the section plan",
+        "content/copy.json: section features-gate-frames is not in the section plan",
+        "content/copy.json: section features-operator-role is not in the section plan",
+        "content/copy.json: section features-what-gates-catch is not in the section plan",
+        "content/copy.json: section features-advantages-reel is not in the section plan",
+        "content/copy.json: section features-retake-loop is not in the section plan",
+        "content/copy.json: section features-faq is not in the section plan"
+      ]
+    },
+    {
+      "stage": "direction",
+      "problems": [
+        "The operator approved the storyboard in chat ('Yes, build it'): intake/material/storyboard-2026-11-13.html with STORYBOARD-README.md is now the plan. Keep B2 dir-darkroom. Primary approach APP-02, combined with APP-03 (vanilla Three.js after LCP, desktop only) for scenes 1-5 and the glass in scene 7, with the still-frame fallbacks for phones, reduced motion and no WebGL. Home page = the nine scenes in order; real facts only; Forge's own builds only."
+      ]
+    },
+    {
+      "stage": "direction",
+      "problems": [
+        "The approach is now APP-03 primary, combined with APP-02 (the operator's storyboard: 'APP-02 cinematic scroll + APP-03 3D scenes'). Put APP-02 in the combination; artDirection.threeD use true with vanilla Three.js (loaded after LCP, desktop-class only) for scenes 1 to 5 and the glass in scene 7, with the storyboard's still-frame fallbacks. Keep everything else from the storyboard and B2 dir-darkroom.",
+        "design/direction.json: the operator chose APP-03 at the approach pause; the primary approach must be APP-03, not APP-02"
+      ]
+    },
+    {
+      "stage": "direction",
+      "problems": [
+        "design/direction.json: artDirection.threeD: when it is used, name a technique from design/reference/craft/techniques.json, where it goes, and its fallback"
+      ]
+    },
+    {
+      "stage": "design-system",
+      "problems": [
+        "The operator approved the storyboard ('Yes, build it'): intake/material/storyboard-2026-11-13.html and STORYBOARD-README.md are the plan. Approach APP-03 primary with APP-02 (direction.json). Home page = the storyboard's nine scenes in order, using APP-03 patterns (object-stage, annotated-object, full-bleed, editorial-split, statement) or a patternReason, and the showcase components where they fit. Real facts only; Forge's own builds only (assets/public/showcase). Rewrite this stage from scratch for the storyboard."
+      ]
+    },
+    {
+      "stage": "section-plan",
+      "problems": [
+        "The operator approved the storyboard ('Yes, build it'): intake/material/storyboard-2026-11-13.html and STORYBOARD-README.md are the plan. Approach APP-03 primary with APP-02 (direction.json). Home page = the storyboard's nine scenes in order, using APP-03 patterns (object-stage, annotated-object, full-bleed, editorial-split, statement) or a patternReason, and the showcase components where they fit. Real facts only; Forge's own builds only (assets/public/showcase). Rewrite this stage from scratch for the storyboard.",
+        "home-is-and-is-not: pattern \"overlap\" is not part of APP-03 (object-stage, annotated-object, full-bleed, editorial-split, statement); use one of those or give a patternReason",
+        "home-gate-timeline: pattern \"pinned-scene\" is not part of APP-03 (object-stage, annotated-object, full-bleed, editorial-split, statement); use one of those or give a patternReason",
+        "home-cost-of-skipping: pattern \"horizontal-story\" is not part of APP-03 (object-stage, annotated-object, full-bleed, editorial-split, statement); use one of those or give a patternReason",
+        "home-advantages: pattern \"scene-stack\" is not part of APP-03 (object-stage, annotated-object, full-bleed, editorial-split, statement); use one of those or give a patternReason",
+        "home-compare: pattern \"overlap\" is not part of APP-03 (object-stage, annotated-object, full-bleed, editorial-split, statement); use one of those or give a patternReason",
+        "features-hero: pattern \"chapter-opener\" is not part of APP-03 (object-stage, annotated-object, full-bleed, editorial-split, statement); use one of those or give a patternReason",
+        "features-gate-stack: pattern \"scene-stack\" is not part of APP-03 (object-stage, annotated-object, full-bleed, editorial-split, statement); use one of those or give a patternReason",
+        "features-gate-board: pattern \"overlap\" is not part of APP-03 (object-stage, annotated-object, full-bleed, editorial-split, statement); use one of those or give a patternReason",
+        "features-approaches: pattern \"horizontal-story\" is not part of APP-03 (object-stage, annotated-object, full-bleed, editorial-split, statement); use one of those or give a patternReason",
+        "home-stage: the hero's archetype is \"terminal-hero\", but the art direction chose \"custom\""
+      ]
+    },
+    {
+      "stage": "motion-plan",
+      "problems": [
+        "The operator approved the storyboard ('Yes, build it'): intake/material/storyboard-2026-11-13.html and STORYBOARD-README.md are the plan. Approach APP-03 primary with APP-02 (direction.json). Home page = the storyboard's nine scenes in order, using APP-03 patterns (object-stage, annotated-object, full-bleed, editorial-split, statement) or a patternReason, and the showcase components where they fit. Real facts only; Forge's own builds only (assets/public/showcase). Rewrite this stage from scratch for the storyboard."
+      ]
+    },
+    {
+      "stage": "asset-plan",
+      "problems": [
+        "The operator approved the storyboard ('Yes, build it'): intake/material/storyboard-2026-11-13.html and STORYBOARD-README.md are the plan. Approach APP-03 primary with APP-02 (direction.json). Home page = the storyboard's nine scenes in order, using APP-03 patterns (object-stage, annotated-object, full-bleed, editorial-split, statement) or a patternReason, and the showcase components where they fit. Real facts only; Forge's own builds only (assets/public/showcase). Rewrite this stage from scratch for the storyboard."
+      ]
+    },
+    {
+      "stage": "asset-plan",
+      "problems": [
+        "design/asset-plan.json: asset repair-loop-diagram is not used by any section"
+      ]
+    },
+    {
+      "stage": "copy",
+      "problems": [
+        "The operator approved the storyboard ('Yes, build it'): intake/material/storyboard-2026-11-13.html is the plan. Write the copy from scratch for the new section plan, scene by scene, using the storyboard's lines where they are real (Forge turns a brief into a finished website; AI agents research, design, write and build it; you approve it at seven gates; one brief, four websites; AI writes it, you hold the stamp). Real facts only, every number sourced in content/claims.json; no invented counts.",
+        "content/copy.json: section home-what-forge-is has no copy",
+        "content/copy.json: section home-into-the-screen has no copy",
+        "content/copy.json: section home-reel-opens has no copy",
+        "content/copy.json: section home-seven-frames has no copy",
+        "content/copy.json: section home-one-brief-four-films has no copy",
+        "content/copy.json: section home-screening-room has no copy",
+        "content/copy.json: section home-contact-sheet has no copy",
+        "content/copy.json: section home-last-stamp has no copy",
+        "content/copy.json: section features-pipeline has no copy",
+        "content/copy.json: section features-gates has no copy",
+        "content/copy.json: section features-repair-memory has no copy",
+        "content/copy.json: section features-questions has no copy",
+        "content/copy.json: section home-is-and-is-not is not in the section plan",
+        "content/copy.json: section home-operator-wants is not in the section plan",
+        "content/copy.json: section home-gate-timeline is not in the section plan",
+        "content/copy.json: section home-cost-of-skipping is not in the section plan",
+        "content/copy.json: section home-advantages is not in the section plan",
+        "content/copy.json: section home-built-with-forge is not in the section plan",
+        "content/copy.json: section home-compare is not in the section plan",
+        "content/copy.json: section home-faq is not in the section plan",
+        "content/copy.json: section home-waitlist is not in the section plan",
+        "content/copy.json: section features-gate-stack is not in the section plan",
+        "content/copy.json: section features-operator-fit is not in the section plan",
+        "content/copy.json: section features-gate-board is not in the section plan",
+        "content/copy.json: section features-repair-loop is not in the section plan",
+        "content/copy.json: section features-plain-limits is not in the section plan"
+      ]
+    },
+    {
+      "stage": "media-prompts",
+      "problems": [
+        "The operator approved the storyboard ('Yes, build it'): intake/material/storyboard-2026-11-13.html is the plan. Write the copy from scratch for the new section plan, scene by scene, using the storyboard's lines where they are real (Forge turns a brief into a finished website; AI agents research, design, write and build it; you approve it at seven gates; one brief, four websites; AI writes it, you hold the stamp). Real facts only, every number sourced in content/claims.json; no invented counts."
+      ]
+    },
+    {
+      "stage": "section-plan",
+      "problems": [
+        "Operator (2026-11-13): 'i want real image, objects and videos to be used not the patterns or the one like animated'. The real media are downloaded and licensed: intake/material/MEDIA-README.md maps them to the storyboard scenes, files in assets/public/media/, licences in assets/evidence/media.md. Keep every section id, order and the approved copy; change each section's media to photo or video (or the 3D stage) and its visual and assets to the real files; no section may rely on SVG or CSS art as its visual."
+      ]
+    },
+    {
+      "stage": "asset-plan",
+      "problems": [
+        "Operator (2026-11-13): 'i want real image, objects and videos to be used not the patterns or the one like animated'. The real media are downloaded and licensed: intake/material/MEDIA-README.md maps them to the storyboard scenes, files in assets/public/media/, licences in assets/evidence/media.md. Rewrite the asset plan from scratch around these real files (kind photo, video or 3d with source licensed, file under assets/public/media/, licence and evidence), the showcase screenshots, and the fonts. No authored SVG or CSS-art asset as a visual anchor."
+      ]
+    },
+    {
+      "stage": "media-prompts",
+      "problems": [
+        "design/media-prompts.json: home-stage needs a prompt for gate-lamp-set",
+        "design/media-prompts.json: home-stage needs a prompt for compare-slate",
+        "design/media-prompts.json: home-stage needs a prompt for source-chip",
+        "design/media-prompts.json: home-what-forge-is needs a prompt for compare-slate",
+        "design/media-prompts.json: home-what-forge-is needs a prompt for source-chip",
+        "design/media-prompts.json: home-what-forge-is needs a prompt for gate-lamp-set",
+        "design/media-prompts.json: home-into-the-screen needs a prompt for track-diagram",
+        "design/media-prompts.json: home-into-the-screen needs a prompt for compare-slate",
+        "design/media-prompts.json: home-reel-opens needs a prompt for rail-diagram-16",
+        "design/media-prompts.json: home-reel-opens needs a prompt for poster-seven",
+        "design/media-prompts.json: home-seven-frames needs a prompt for form-panel",
+        "design/media-prompts.json: home-seven-frames needs a prompt for poster-sixteen",
+        "design/media-prompts.json: home-seven-frames needs a prompt for terminal-readout",
+        "design/media-prompts.json: home-seven-frames needs a prompt for failure-track-scenes",
+        "design/media-prompts.json: home-seven-frames needs a prompt for source-chip",
+        "design/media-prompts.json: home-one-brief-four-films needs a prompt for approach-strip",
+        "design/media-prompts.json: home-one-brief-four-films needs a prompt for compare-slate",
+        "design/media-prompts.json: features-hero needs a prompt for failure-track-scenes",
+        "design/media-prompts.json: features-pipeline needs a prompt for rail-diagram-16",
+        "design/media-prompts.json: features-pipeline needs a prompt for form-panel",
+        "design/media-prompts.json: features-pipeline needs a prompt for poster-sixteen",
+        "design/media-prompts.json: features-pipeline needs a prompt for source-chip",
+        "design/media-prompts.json: features-gates needs a prompt for form-panel",
+        "design/media-prompts.json: features-gates needs a prompt for poster-sixteen",
+        "design/media-prompts.json: features-approaches needs a prompt for approach-strip",
+        "design/media-prompts.json: features-approaches needs a prompt for poster-seven"
+      ]
+    },
+    {
+      "stage": "media-review",
+      "problems": [
+        "design/media-review.json: gate-lamp-set was not looked at",
+        "design/media-review.json: compare-slate was not looked at",
+        "design/media-review.json: source-chip was not looked at",
+        "design/media-review.json: track-diagram was not looked at",
+        "design/media-review.json: poster-seven was not looked at",
+        "design/media-review.json: rail-diagram-16 was not looked at",
+        "design/media-review.json: stamp-mark was not looked at",
+        "design/media-review.json: approach-strip was not looked at",
+        "design/media-review.json: poster-sixteen was not looked at",
+        "design/media-review.json: failure-track-scenes was not looked at",
+        "design/media-review.json: terminal-readout was not looked at",
+        "design/media-review.json: strike-rule was not looked at",
+        "design/media-review.json: form-panel was not looked at"
+      ]
+    },
+    {
+      "stage": "asset-plan",
+      "problems": [
+        "design/asset-plan.json treatment ends 'The Poly Haven glTF models (desk, lamp, television) are in the folder but the media step chose real footage for scene 1, so no 3D asset is planned.' This contradicts design/direction.json artDirection.threeD (use true, technique three-scene, one GLB under 3 MB), design/motion-plan.json (three-scene, about 191 KB gzip of script) and design/section-plan.json home-stage desktop ('the real Poly Haven glTF set replaces it in Three.js') and home-into-the-screen (the Three.js camera flies through the monitor plane). The primary approach APP-03 is then followed without its 3D, and no licence row exists for the models. Change the asset plan, not the plan or the build: add the Poly Haven desk, lamp and television models as assets, each with source 'licensed', its Poly Haven URL and CC0 licence, its folder path and a size so the set stays under 3 MB with compressed textures. Give them the home-stage section and the footage as their fallback and poster, and delete the 'no 3D asset is planned' sentence. Keep the footage as the first paint and as the plate for phones, tablets, reduced motion and no WebGL, exactly as the section plan already says."
+      ]
+    },
+    {
+      "stage": "asset-plan",
+      "problems": [
+        "No 3D model assets: the media step never chose a 3D object, and the operator wants real imagery. Scenes 1 to 5 are one Three.js (WebGL) stage built from REAL media used as textures on planes in 3D space: video/creator-desk-8888780.mp4 as the room, the six real build screenshots in assets/public/showcase/ on the monitor plane, video/projector-mechanism-856593.mp4 and video/reel-winding-4292567.mp4 for the pass-through and the reel, the real photos as the frame plates. List only photo, video and screenshot assets (assets/public/media/, assets/public/showcase/) and the fonts; every one used by a section. Licences: assets/evidence/media.md and showcase.md.",
+        "design/asset-plan.json: asset stage-desk-model is not used by any section",
+        "design/asset-plan.json: asset stage-lamp-model is not used by any section",
+        "design/asset-plan.json: asset stage-television-model is not used by any section",
+        "design/asset-plan.json: stage-desk-model is a 3D asset the operator did not choose; 3D appears only when the media step chose it",
+        "design/asset-plan.json: stage-lamp-model is a 3D asset the operator did not choose; 3D appears only when the media step chose it",
+        "design/asset-plan.json: stage-television-model is a 3D asset the operator did not choose; 3D appears only when the media step chose it"
+      ]
+    },
+    {
+      "stage": "section-plan",
+      "problems": [
+        "No 3D model assets (see the asset plan): the Three.js stage for scenes 1 to 5 uses the real video and screenshots as textures. Keep every section id, order and the approved copy; list only the real photo, video and screenshot assets each section uses."
+      ]
+    }
+  ],
+  "spentThisSiteUsd": 63.5713,
+  "spentTotalUsd": 22.5533,
+  "costByTask": {
+    "asset-plan": 0.32,
+    "asset-plan-fix-1": 0.35,
+    "asset-plan-fix-2": 0.35,
+    "asset-plan-fix-3": 0.49,
+    "asset-plan-fix-4": 0.58,
+    "asset-plan-fix-5": 0.24,
+    "asset-plan-fix-6": 0.5,
+    "asset-plan-fix-7": 0.66,
+    "asset-plan-fix-8": 0.44,
+    "asset-register": 0.19,
+    "build-foundation": 2.3,
+    "build-foundation-fix-1": 2.08,
+    "build-foundation-fix-2": 0.62,
+    "build-foundation-fix-3": 0.72,
+    "build-foundation-fix-4": 2.59,
+    "build-foundation-fix-5": 1.58,
+    "build-page-features": 3.29,
+    "build-page-features-fix-1": 2.67,
+    "build-page-features-fix-10": 0.29,
+    "build-page-features-fix-11": 0.71,
+    "build-page-features-fix-3": 1.68,
+    "build-page-features-fix-4": 0.51,
+    "build-page-features-fix-5": 1.58,
+    "build-page-features-fix-6": 1.17,
+    "build-page-features-fix-7": 0.72,
+    "build-page-features-fix-9": 1.95,
+    "build-page-home": 2.78,
+    "build-page-home-fix-1": 2.51,
+    "build-page-home-fix-10": 0.59,
+    "build-page-home-fix-11": 0.73,
+    "build-page-home-fix-12": 0.35,
+    "build-page-home-fix-3": 1.71,
+    "build-page-home-fix-4": 0.49,
+    "build-page-home-fix-5": 3.21,
+    "build-page-home-fix-6": 0.85,
+    "build-page-home-fix-7": 0.67,
+    "build-page-home-fix-9": 1.78,
+    "copy": 0.94,
+    "copy-fix-1": 0.33,
+    "copy-fix-2": 0.36,
+    "copy-fix-3": 0.22,
+    "copy-fix-4": 1.08,
+    "copy-fix-5": 1.15,
+    "design-review-1": 0.58,
+    "design-review-10": 0.86,
+    "design-review-11": 0.72,
+    "design-review-12": 0.67,
+    "design-review-13": 0.67,
+    "design-review-2": 0.7,
+    "design-review-3": 0.66,
+    "design-review-4": 0.68,
+    "design-review-5": 0.63,
+    "design-review-6": 0.66,
+    "design-review-7": 0.56,
+    "design-review-8": 0.72,
+    "design-review-9": 0.7,
+    "design-system": 0.43,
+    "design-system-fix-1": 0.25,
+    "design-system-fix-2": 0.68,
+    "design-system-fix-3": 0.28,
+    "design-system-fix-4": 0.51,
+    "design-system-fix-5": 0.5,
+    "design-system-fix-6": 0.67,
+    "direction": 0.41,
+    "direction-fix-1": 0.35,
+    "direction-fix-2": 0.67,
+    "direction-fix-3": 0.33,
+    "direction-fix-4": 0.52,
+    "direction-fix-5": 1.27,
+    "direction-fix-6": 0.67,
+    "direction-fix-7": 0.24,
+    "media-prompts": 0.32,
+    "media-prompts-fix-1": 0.34,
+    "media-prompts-fix-2": 0.33,
+    "media-review": 0.17,
+    "media-review-fix-1": 0.44,
+    "motion-plan": 0.34,
+    "motion-plan-fix-1": 0.27,
+    "motion-plan-fix-2": 0.26,
+    "motion-plan-fix-3": 0.49,
+    "motion-plan-fix-4": 0.34,
+    "motion-plan-fix-5": 0.58,
+    "repair-1-design": 1.43,
+    "repair-2-design": 0.2,
+    "repair-3-design": 0.58,
+    "research": 1.27,
+    "section-plan": 0.98,
+    "section-plan-fix-1": 0.69,
+    "section-plan-fix-2": 1.31,
+    "section-plan-fix-3": 1.44,
+    "section-plan-fix-4": 2.13,
+    "section-plan-fix-5": 2.24,
+    "section-plan-fix-6": 1.81,
+    "section-plan-fix-7": 1.29,
+    "section-plan-fix-8": 0.3,
+    "section-plan-sync-1": 0.6,
+    "section-plan-sync-2": 0.4,
+    "section-plan-sync-3": 0.42,
+    "section-plan-sync-4": 0.56,
+    "section-plan-sync-5": 0.66,
+    "visual-review-1": 0.76,
+    "visual-review-2": 0.72,
+    "visual-review-3": 0.8,
+    "visual-review-4": 0.79,
+    "visual-review-5": 0.69,
+    "visual-review-6": 0.91,
+    "visual-review-7": 1.07
+  }
+}

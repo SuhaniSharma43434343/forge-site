@@ -1,0 +1,51 @@
+{
+  "approach_modules": [],
+  "depends_on": [],
+  "evidence": [
+    "design/design-system.json",
+    "evidence/tasks/design-system/attempt-1-verify.log"
+  ],
+  "status": "done",
+  "idempotency_key": "forge-site:design-system:v1",
+  "budget": {
+    "minutes": 20,
+    "retries": 1
+  },
+  "id": "design-system",
+  "agent": "creative-director",
+  "inputs": [
+    "intake/brief.json",
+    "intake/material/**",
+    "research/positioning.json",
+    "research/crux.json",
+    "research/summary.md",
+    "design/reference/design-spec.schema.json",
+    "design/direction.json",
+    "design/direction.md",
+    "design/directions.json",
+    "design/reference/methodologies/**",
+    "design/reference/craft/**"
+  ],
+  "owns_files": [
+    "design/design-system.json"
+  ],
+  "must_not_touch": [
+    "design/directions.json",
+    "design/direction.json",
+    "site/**",
+    "content/**"
+  ],
+  "acceptance": [
+    "Use the direction chosen at B2 in design/directions.json without changing it: its primary, accent, bg, surface, fg and muted colours and its display and body fonts. Add a secondary colour and say where each colour may be used",
+    "Give a type hierarchy with at least five levels, each with a real size (use clamp for display), weight and line height, following the approach's typography",
+    "Define the spacing scale, section rhythm, grid (columns, gutter, max width and how sections break it), borders, shadows, radius and surface treatments",
+    "State 3 or more rules of the visual language: the specific recurring devices that make this site recognisable",
+    "Give separate desktop, tablet and mobile rules",
+    "Read design/reference/craft/awwwards.md. Display type is at least 6 times the body size on desktop, one moment of type may be poster-scale, one dominant colour with one sharp accent, and the visual-language rules name at least one device that breaks the grid",
+    "Build the identity as components in \"components\": \"navigation\" (style, desktop, mobile, scroll) and \"buttons\" (shape, primary, secondary, and states: hover, active, focus, and disabled if used). They follow design/direction.json identity; the shape says what makes these buttons this brand's",
+    "The file must match the \"designSystem\" definition in design/reference/design-spec.schema.json"
+  ],
+  "verify": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\sharm\\Downloads\\forge-harness\\src\\cli\\index.mjs\" check design-system",
+  "attempts": 1,
+  "heartbeat_at": "2026-11-12T14:48:42.060Z"
+}

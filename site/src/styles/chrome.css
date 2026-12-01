@@ -1,0 +1,190 @@
+/* The floating glass pill (navigation) and the end-credits footer, from design/section-plan.json "chrome".
+   Behaviour is wired by data attributes in src/lib/motion.js: data-scrolled on the header, data-open on the
+   menu panel, data-motion="credits-roll" on the footer, data-skip-reel on the Skip the reel link.
+   The pill is the one glass surface: the .glass class is on the outer element and no inner container
+   draws a background, border or padding of its own (no ghost double outline). */
+
+.site-header {
+  position: fixed;
+  top: var(--nav-top);
+  left: 50%;
+  z-index: 50;
+  width: min(100% - 2 * var(--margin), 1100px);
+  height: var(--nav-h);
+  margin: 0;
+  padding: 0 var(--s-3) 0 var(--s-4);
+  border-radius: 999px;
+  transform: translateX(-50%);
+  view-transition-name: forge-nav;
+  transition: width var(--dur-base) var(--ease-out), padding var(--dur-base) var(--ease-out);
+}
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  height: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.brand { display: inline-flex; align-items: center; flex: none; min-height: 44px; color: inherit; text-decoration: none; view-transition-name: forge-plate; }
+
+.site-nav { display: none; }
+.site-nav ul { display: flex; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
+.site-nav a {
+  position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--s-4);
+  color: var(--color-ink); text-decoration: none;
+  font: 700 var(--t-button)/1 var(--font-display); letter-spacing: 0.01em;
+}
+/* A 2 px red underline on the current page; hover draws it. */
+.site-nav a::after {
+  content: ""; position: absolute; left: var(--s-4); right: var(--s-4); bottom: 8px; height: 2px; border-radius: 2px; background: var(--color-signal);
+  transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-base) var(--ease-out);
+}
+.site-nav a[aria-current="page"]::after, .site-nav a:hover::after { transform: scaleX(1); }
+
+.site-header__lamps { margin-inline: auto; }
+.site-header__cta { flex: none; padding: 0 var(--s-4); min-height: 44px; gap: 0; } /* hand fix: no flex gap between "Join" and "the waitlist" */
+.site-header__cta-rest { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-reel { display: none; flex: none; min-height: 36px; padding: 0 var(--s-3); font-size: 0.9375rem; }
+.menu-toggle { flex: none; padding: 0 var(--s-3); min-height: 44px; }
+
+.menu-shell { position: absolute; top: calc(100% + 8px); left: 0; right: 0; pointer-events: none; }
+/* The Menu panel: a full-width dark panel (#1f1815 with grain) that slides down in 240 ms ease-out. It is
+   display none while closed, so nothing inside it renders or collides with the Menu button. */
+.menu-panel {
+  pointer-events: auto;
+  position: relative; isolation: isolate; overflow: clip;
+  background: var(--color-raised);
+  color: var(--color-ink);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-3);
+  padding: var(--s-4);
+  display: none;
+}
+.menu-panel::after { content: none; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--grain-paper); background-size: 96px 96px; opacity: var(--grain-opacity); }
+.menu-panel[data-open="true"] { display: block; animation: menu-in var(--dur-base) var(--ease-out) both; }
+@keyframes menu-in { from { transform: translateY(-12px); opacity: 0; } to { transform: none; opacity: 1; } }
+.menu-panel ul { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.menu-panel li > a:not(.btn) {
+  display: flex; align-items: center; width: 100%; min-height: 56px; padding: 0 var(--s-4);
+  color: var(--color-ink); text-decoration: none; border-radius: var(--radius-sm);
+  font: 700 var(--t-h4)/1 var(--font-display);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+.menu-panel a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--color-signal), inset 0 -1px 0 var(--border-subtle); }
+.menu-panel .btn { min-height: 56px; }
+
+/* No script: the menu is a plain list under the pill and there is no Menu button. */
+html:not([data-js]) .menu-toggle { display: none; }
+html:not([data-js]) .menu-shell { position: static; }
+html:not([data-js]) .menu-panel { display: block; animation: none; }
+html:not([data-js]) .site-header { height: auto; min-height: var(--nav-h); border-radius: var(--radius-lg); }
+
+/* Scrolled (after 80 px): the pill condenses to the wordmark, the gate lights and Join, dropping the
+   page tabs, in a short width and opacity ease-out. */
+@media (min-width: 640px) {
+  .site-header[data-scrolled] { width: min(100% - 2 * var(--margin), 720px); }
+  .site-header[data-scrolled] .site-nav { opacity: 0; visibility: hidden; pointer-events: none; position: absolute; transition: opacity var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base); }
+}
+.site-nav { transition: opacity var(--dur-base) var(--ease-out), visibility 0s linear 0s; }
+
+/* On a phone the wordmark stays, at 20 px, and the gate lights tighten to make room (visual review, 2026-11-14). */
+@media (max-width: 479px) {
+  .site-header .brand .wordmark { --wm: 20px; }
+  .site-header .lamps { --lamp: 6px; --lamp-gap: 4px; }
+}
+@media (min-width: 640px) {
+  .site-header { padding: 0 var(--s-3) 0 var(--s-5); }
+  .site-header__bar { gap: var(--s-4); }
+  .site-nav { display: block; }
+  .menu-toggle, .menu-shell { display: none; }
+  .site-header .brand .wordmark { --wm: 28px; }
+}
+/* The full "Join the waitlist" label only once the pill has room beside three tabs and seven lights; at 768 to 959
+   px it ran off the right edge (operator, 2026-11-16). */
+@media (min-width: 960px) {
+  .site-header__cta { padding: 0 var(--s-5); }
+  .site-header__cta-rest { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+}
+@media (min-width: 1024px) {
+  .site-header.has-reel .skip-reel:not([hidden]) { display: inline-flex; }
+}
+/* Corner slate labels (SCENE, GATE) in the bottom corners of the viewport, wide screens only, in the page
+   margin outside the content column. */
+.site-hud { display: none; }
+@media (min-width: 1500px) {
+  .site-hud {
+    display: block; position: fixed; bottom: var(--s-5); z-index: 40; margin: 0; pointer-events: none;
+    font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase;
+    font-variant-numeric: tabular-nums; color: var(--color-muted); writing-mode: vertical-rl;
+  }
+  .site-hud--l { left: var(--s-4); transform: rotate(180deg); }
+  .site-hud--r { right: var(--s-4); }
+}
+
+/* Footer: the end credits of the film, on the same warm-black ground, so the page ends as one dark canvas.
+   Wordmark with its red lamp square overlapping the 1 px top hairline by 4 px, the real facts as credit
+   lines, the links, the contact and legal line, the media-credit line and FORGE cropped by the bottom
+   edge. A clip of the reel winding is cropped by the lower-right corner (its poster on a phone). */
+.site-footer {
+  position: relative; isolation: isolate; overflow: clip;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font-size: var(--t-caption);
+}
+.site-footer__top { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7); padding-block: var(--pad-dense) var(--s-7); }
+.site-footer__credits { position: relative; display: grid; gap: var(--s-6); padding-top: var(--s-6); max-width: 46rem; }
+/* The hairline hangs from the lamp square. */
+.site-footer__credits::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--border-strong); }
+.site-footer__brand { position: relative; display: flex; align-items: center; gap: var(--s-3); margin-top: calc(var(--s-6) * -1 - 4px); }
+.site-footer__lamp { flex: none; width: 12px; height: 12px; border-radius: 2px; background: var(--color-signal); position: relative; top: -4px; }
+.site-footer__name { font: 700 28px/1 var(--font-display); letter-spacing: -0.03em; text-transform: uppercase; }
+.site-footer__facts { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.site-footer__facts li { color: var(--color-muted); max-width: 52ch; margin: 0; }
+.site-footer__links { display: flex; flex-wrap: wrap; gap: 0 var(--s-6); margin: 0; padding: 0; list-style: none; }
+.site-footer__links li { margin: 0; }
+.site-footer__links a, .site-footer a {
+  display: inline-flex; align-items: center; min-height: 48px; color: var(--color-muted); text-decoration: none;
+  font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.site-footer a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
+.site-footer a:focus-visible { outline-color: var(--color-ink); }
+/* The last link, Join the waitlist, is the one underlined red text link. */
+.site-footer .site-footer__join, .site-footer a[href$="#home-last-stamp"] { color: var(--color-signal); text-decoration: underline; text-underline-offset: 0.35em; }
+.site-footer .site-footer__join:hover, .site-footer a[href$="#home-last-stamp"]:hover { color: var(--color-ink); }
+.site-footer__notes { display: grid; gap: var(--s-2); margin: 0; }
+.site-footer__notes p, .site-footer__notes li { margin: 0; max-width: 60ch; font-size: 0.8125rem; line-height: 1.5; color: var(--color-muted); }
+.site-footer__notes ul { margin: 0; padding: 0; list-style: none; }
+
+/* The reel clip: cropped by the lower-right corner, played only while in view (motion.js), still on a phone. */
+.site-footer__reel {
+  display: none; position: absolute; right: -6vw; bottom: 0; z-index: -1; width: min(46vw, 640px); aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md) 0 0 0; overflow: clip;
+}
+.site-footer__reel img, .site-footer__reel video { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.35) saturate(0.7) brightness(0.7) contrast(1.1); }
+.site-footer__reel::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 80%, rgba(236, 106, 79, 0.28), transparent 60%), linear-gradient(90deg, var(--color-paper), transparent 55%); }
+
+/* The closing wordmark: FORGE at poster scale, drawn here once, whole. */
+/* Shown whole (operator, 2026-11-14: "footer forge word is cutted"). */
+.site-footer__poster { position: relative; padding-block: 0.06em 0.08em; font-size: 26vw; line-height: 0.8; }
+.site-footer__word {
+  display: block; margin: 0 0 0 var(--margin); font: 700 1em/0.8 var(--font-display);
+  letter-spacing: -0.04em; text-transform: uppercase; color: rgba(242, 230, 218, 0.16); white-space: nowrap; user-select: none;
+}
+/* The credits roll up once and stop; static without script, on a phone and under reduced motion. */
+@media (min-width: 640px) {
+  html[data-motion="on"] [data-motion="credits-roll"]:not([data-state="in"]) .site-footer__credits { transform: translateY(32px); }
+  [data-motion="credits-roll"] .site-footer__credits { transition: transform 700ms var(--ease-out); }
+  .site-footer__poster { font-size: 22vw; }
+}
+html[data-motion="on"] [data-motion="footer-rise"]:not([data-state="in"]) { transform: translateY(24px); }
+[data-motion="footer-rise"] { transition: transform 500ms var(--ease-out); }
+@media (min-width: 640px) {
+  .site-footer__reel { display: block; }
+}
+@media (min-width: 1024px) {
+  .site-footer__poster { font-size: 20vw; }
+}

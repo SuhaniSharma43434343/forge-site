@@ -1,0 +1,19 @@
+---
+// The Forge mark: a small safelight-red filled square, like a lit lamp (the desk lamp of scene 1), then the
+// word FORGE in Familjen Grotesk 700 capitals with tight tracking. The lamp square is drawn here in CSS
+// and glows softly. Props: size (lamp-and-word height in px; left out, it follows --wm: 24 px on a phone,
+// 28 px in the desktop pill), word (false for the lamp alone).
+import site from '../site.json';
+
+const { size, word = true } = Astro.props;
+const name = String(site.name).split(' ')[0].toUpperCase();
+---
+<span class="wordmark" style={size ? `--wm: ${size}px` : undefined}>
+  <span class="wordmark__plate" aria-hidden="true"></span>
+  {word && <span class="wordmark__word">{name}</span>}
+</span>
+<style>
+  .wordmark { --wm-size: var(--wm, 24px); display: inline-flex; align-items: center; gap: calc(var(--wm-size) * 0.4); }
+  .wordmark__plate { flex: none; width: calc(var(--wm-size) * 0.4); height: calc(var(--wm-size) * 0.4); border-radius: 2px; background: var(--color-signal); }
+  .wordmark__word { font: 700 var(--wm-size)/1 var(--font-display); letter-spacing: -0.03em; text-transform: uppercase; }
+</style>

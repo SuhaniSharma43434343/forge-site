@@ -1,0 +1,58 @@
+---
+// features-hero. Redesigned by hand (operator, 2026-11-14: "complete change required ... quality design visual
+// is poor and content is too much"). One short headline and one sentence on the left; on the right a large plate of
+// real footage, a stamp coming down on paper, which is what "you sign it" means; under both, the three real
+// numbers of the pipeline, ruled. No dot grid, no cropped poster numeral, no pattern: warm black and one soft light.
+// Props: id, eyebrow, headline, subheadline, items (three figures), cta.
+const { id = 'features-hero', eyebrow, headline = '', subheadline, items = [], cta } = Astro.props;
+---
+<section class="fh" id={id} aria-labelledby={`${id}-title`} data-archetype="custom">
+  <div class="wrap fh__grid">
+    <div class="fh__copy">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1 id={`${id}-title`}>{headline}</h1>
+      {subheadline && <p class="fh__lead">{subheadline}</p>}
+      {cta && <p class="fh__actions"><a class="btn btn--stage" href={cta.href} data-motion="button-press" data-magnetic>{cta.label}</a></p>}
+    </div>
+    <figure class="fh__plate" data-asset="failure-track-scenes">
+      <img src="/media/posters/stamp-paper-3838403.jpg" alt="A rubber stamp coming down on a sheet of paper" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async" />
+      <video muted loop playsinline preload="none" aria-hidden="true" data-poster="/media/posters/stamp-paper-3838403.jpg" data-inview-video><source src="/media/video/stamp-paper-3838403.mp4" type="video/mp4" /></video>
+    </figure>
+  </div>
+  <div class="wrap">
+    <dl class="fh__figures">
+      {items.map((it) => (
+        <div class="fh__fig"><dt>{it.title}</dt><dd>{it.text}</dd></div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .fh { position: relative; isolation: isolate; color: var(--color-ink); background: radial-gradient(60% 70% at 78% 30%, rgba(236, 106, 79, 0.14), transparent 70%), var(--color-paper, #140d0b); padding-block: calc(var(--nav-h) + var(--s-8)) var(--s-8); }
+  .fh__grid { display: grid; gap: var(--s-7); align-items: center; }
+  .fh h1 { margin: var(--s-3) 0 var(--s-5); font: 700 clamp(2.8rem, 1.6rem + 5vw, 6.2rem)/0.95 var(--font-display); letter-spacing: -0.035em; max-width: 11ch; text-wrap: balance; }
+  .fh__lead { margin: 0; max-width: 40ch; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem); line-height: 1.5; color: var(--color-muted); }
+  .fh__actions { margin: var(--s-6) 0 0; }
+  .fh__plate { position: relative; margin: 0; aspect-ratio: 4 / 5; max-width: 100%; overflow: hidden; border: 1px solid var(--color-rule); box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.9); }
+  /* Graded into the darkroom palette (visual review, 2026-11-14). */
+  .fh__plate img, .fh__plate video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(0.5) saturate(0.8) brightness(0.62) contrast(1.1); }
+  .fh__copy { position: relative; z-index: 2; }
+  .fh__figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: var(--s-8) 0 0; border-top: 1px solid var(--color-rule); }
+  .fh__fig { padding: var(--s-5) var(--s-4) 0 0; }
+  .fh__fig + .fh__fig { padding-left: var(--s-4); border-left: 1px solid var(--color-rule); }
+  .fh__fig dt { font: 700 clamp(2.4rem, 1.6rem + 3vw, 4.4rem)/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .fh__fig dd { margin: var(--s-2) 0 0; color: var(--color-muted); font-size: 0.95rem; }
+  /* Desktop: the plate bleeds off the right edge and the headline runs over its left edge, so the opening is one
+     composition, not a headline beside a photo (visual review, 2026-11-14). */
+  @media (min-width: 900px) {
+    .fh__grid { grid-template-columns: minmax(0, 1fr); min-height: 64vh; }
+    .fh__copy { max-width: 72%; }
+    .fh__lead { max-width: 30ch; }
+    .fh__plate { position: absolute; z-index: 1; right: 0; top: calc(var(--nav-h) + var(--s-6)); width: 64vw; mask-image: linear-gradient(90deg, transparent, #000 12%); height: min(72vh, 760px); aspect-ratio: auto; border-right: 0; }
+    /* At least a whole word of the h1 sits over the plate (visual review, 2026-11-16). */
+    .fh h1 { max-width: 12ch; font-size: clamp(3.4rem, 1.6rem + 5.2vw, 7rem); text-shadow: 0 2px 24px rgba(14, 9, 7, 0.8); }
+    .fh__figures { position: relative; z-index: 2; background: var(--color-paper, #140d0b); }
+  }
+  @media (max-width: 899px) { .fh__plate { aspect-ratio: 16 / 10; } }
+</style>

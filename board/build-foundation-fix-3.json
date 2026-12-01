@@ -1,0 +1,77 @@
+{
+  "approach_modules": [
+    "APP-02"
+  ],
+  "depends_on": [],
+  "evidence": [
+    "site/src/styles/fonts.css",
+    "site/src/styles/system.css",
+    "site/src/styles/parts.css",
+    "site/src/styles/chrome.css",
+    "site/src/styles/atmosphere.css",
+    "site/src/components/Header.astro",
+    "site/src/components/Footer.astro",
+    "site/src/components/Stamp.astro",
+    "site/src/lib/motion.js",
+    "site/package.json",
+    "evidence/tasks/build-foundation-fix-3/attempt-1-verify.log"
+  ],
+  "status": "done",
+  "idempotency_key": "forge-site:build-foundation-fix-3:v1",
+  "budget": {
+    "minutes": 30,
+    "retries": 1
+  },
+  "id": "build-foundation-fix-3",
+  "agent": "builder",
+  "inputs": [
+    "design/direction.json",
+    "design/direction.md",
+    "design/design-system.json",
+    "design/section-plan.json",
+    "design/motion-plan.json",
+    "design/asset-plan.json",
+    "design/review.json",
+    "design/reference/methodologies/**",
+    "design/reference/skill/**",
+    "design/reference/craft/**",
+    "content/copy.json",
+    "site/src/layouts/**",
+    "site/src/components/**",
+    "site/src/styles/**",
+    "site/src/lib/**",
+    "assets/public/**",
+    "assets/unsplash-photos.json",
+    "errors/rules/builder.md"
+  ],
+  "owns_files": [
+    "site/src/layouts/**",
+    "site/src/components/**",
+    "site/src/styles/**",
+    "site/src/lib/**",
+    "site/public/**",
+    "site/package.json"
+  ],
+  "must_not_touch": [
+    "content/**",
+    "design/**",
+    "intake/**",
+    "research/**",
+    "site/src/content/**",
+    "site/dist/**",
+    "site/node_modules/**"
+  ],
+  "acceptance": [
+    "Rebuild: the specification changed after this was built (a new direction, plans or copy). Build it again from the current files, replacing the earlier work; nothing from the earlier build is approved",
+    "Turn design/design-system.json into the site's foundation: site/src/styles/ holds the system as custom properties and base type (secondary colour, hierarchy, spacing, grid, surfaces). tokens.json stays as it is",
+    "Rewrite the Header and Footer to the direction, reading their text from site/src/copy.json (a copy of content/copy.json): nav, navCta, footer. The header behaves as the motion plan's navigation says, and the footer is a designed part of the site, not a copyright line",
+    "Under workflow 2, build the Header as design/section-plan.json chrome.navigation and the Footer as chrome.footer describe, and mark each outer element with data-archetype=\"<its archetype>\". Keep site/src/styles/atmosphere.css as the harness wrote it and style buttons, surfaces, cards and panels with its variables (radius, elevation, glass, glow, gradients, light, grain) and the utilities in global.css (.surface-raised, .glass, .glow-border, .mesh-bg, .radial-light, .grain, .lift). The primary button's radius and depth are design-system components.buttons; do not flatten or square what the system did not",
+    "Add site/src/lib/motion.js: the motion plan's shared behaviour for this approach, wired from data-motion attributes. Reduced motion shows every word, fully visible. Use the approach's recipes in site/src/lib/ when they fit",
+    "Keep the starter's page routes and the skip link. Do not write page sections: each page is built next, in parallel, by its own task, and none of them may edit these shared files, so put everything the pages share here",
+    "Prepare site/public for every page: only the files design/asset-plan.json lists, and any image rendered under 300 px wide gets its own small file (a -thumb variant or sized copy). Add the packages the approaches need to site/package.json",
+    "Read errors/rules/builder.md before you start: rules learned from this agent's past mistakes. Follow every one"
+  ],
+  "verify": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\sharm\\Downloads\\forge-harness\\src\\cli\\index.mjs\" check foundation",
+  "attempts": 1,
+  "heartbeat_at": "2026-11-12T20:46:37.503Z"
+}

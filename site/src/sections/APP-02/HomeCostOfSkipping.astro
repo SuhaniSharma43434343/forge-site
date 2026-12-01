@@ -1,0 +1,146 @@
+---
+// "Three ways an unguarded AI build jumps the rail": a full-bleed band of three failed frames on one
+// film strip. Each scene is a piece of strip with an ink frame that has slipped off the sprockets, torn
+// at the edges, 160 px, offset 40 px below the strip; the third is cropped by the right viewport edge.
+// Under each frame: a Heading 3, the description, and the "what stops it" gate label as a chip. A heavy
+// 4 px carbon rule crosses the section boundary 16 px into the section above. Authored SVG in carbon and
+// taupe on lit manila leader tape, no red (red is kept for live and pending things), no photograph. The h2
+// overlaps the first scene's strip by 24 px. Phone: scenes stack down the left strip, a 120 px frame with
+// its text beside it.
+// Props: id, eyebrow, headline, subheadline, items.
+import FrameStrip from '../../components/FrameStrip.astro';
+
+const { id = 'home-cost-of-skipping', eyebrow, headline, subheadline, items = [] } = Astro.props;
+// The same torn outline for every dropped frame; the glyph inside tells the scene apart.
+const torn = 'M6 10 L30 4 L52 11 L78 3 L104 9 L132 2 L154 8 L157 52 L153 96 L156 150 L128 158 L100 150 L72 157 L46 151 L20 158 L5 150 L8 100 L4 54 Z';
+const tilt = [-4, 3, 6];
+// `code` spans in the copy render as <code>; the text itself stays unbroken.
+const rich = (s) => String(s ?? '').split('`').map((t, i) => ({ t, code: i % 2 === 1 }));
+---
+<section class="section section--paper radial-light grain cost" id={id} aria-labelledby={`${id}-title`} data-archetype="custom">
+  <span class="cost__rule" aria-hidden="true" data-motion="track-draw"></span>
+  <div class="cost__strip" data-asset="track-diagram" aria-hidden="true"><FrameStrip /></div>
+
+  <header class="wrap wrap--stage cost__head">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2 id={`${id}-title`}>{headline}</h2>
+    {subheadline && <p class="lead">{subheadline}</p>}
+  </header>
+
+  <ol class="cost__scenes" data-asset="failure-track-scenes">
+    {items.map((item, i) => (
+      <li class="scene">
+        <div class="scene__reel" aria-hidden="true" style={`--tilt: ${tilt[i % 3]}deg`}>
+          <span class="scene__band" data-motion="track-draw"></span>
+          <svg class="scene__frame" viewBox="0 0 160 160" width="160" height="160" focusable="false" data-visual="dropped-frame">
+            <path class="fr-body" d={torn} />
+            <path class="fr-inner" d="M16 18 H144 V142 H16 Z" />
+            <g class="fr-solid">
+              <rect x="6" y="30" width="5" height="9" />
+              <rect x="6" y="56" width="5" height="9" />
+              <rect x="6" y="82" width="5" height="9" />
+              <rect x="6" y="108" width="5" height="9" />
+            </g>
+            {i % 3 === 0 && (
+              <g class="fr-line" fill="none" stroke-width="5" stroke-linecap="square">
+                <path d="M32 38 H110" />
+                <path d="M32 56 H128" />
+                <path d="M32 74 H96" />
+                <rect x="32" y="94" width="44" height="30" stroke-width="3" />
+                <path d="M32 94 L76 124 M76 94 L32 124" stroke-width="2" />
+              </g>
+            )}
+            {i % 3 === 1 && (
+              <g class="fr-line" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+                <path d="M40 84 L68 112 L120 48" stroke-width="9" />
+                <path d="M92 28 L82 62 L102 74 L88 106 L100 132" stroke-width="3" stroke-dasharray="none" />
+              </g>
+            )}
+            {i % 3 === 2 && (
+              <g class="fr-line" fill="none" stroke-width="7" stroke-linecap="square">
+                <circle cx="56" cy="66" r="20" />
+                <path d="M76 66 H126 M108 66 V88 M126 66 V96" />
+                <path d="M40 118 H122" stroke-width="3" />
+              </g>
+            )}
+          </svg>
+        </div>
+        <h3>{item.title}</h3>
+        <p>{rich(item.text).map((x) => (x.code ? <code>{x.t}</code> : x.t))}</p>
+        <span class="chip scene__stop" data-asset="source-chip">{item.meta}</span>
+      </li>
+    ))}
+  </ol>
+  <div class="cost__fade" aria-hidden="true"></div>
+</section>
+
+<style>
+  .cost { z-index: 2; overflow-x: clip; padding-block: var(--pad-dense); --light-x: 30%; --light-y: 60%; }
+  .cost__rule { position: absolute; z-index: 5; top: -16px; left: 0; right: 0; height: 4px; background: var(--color-ink); transform-origin: 0 50%; }
+  .cost__strip { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .cost__head { position: relative; z-index: 2; margin-bottom: calc(var(--s-7) - 24px); }
+  /* The h2's box runs 24 px onto the first scene's strip; its letters stay clear of it. */
+  .cost__head h2 { max-width: 14ch; padding-bottom: 24px; margin-bottom: -24px; }
+  .cost__head .lead { position: relative; margin-top: var(--s-5); }
+  /* Graded step from leader tape to projection ground (a cut on a phone). */
+  .cost__fade { display: none; }
+  @media (min-width: 640px) {
+    .cost { padding-bottom: calc(var(--pad-dense) + var(--s-8)); }
+    .cost__fade { display: block; position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: calc(var(--s-10) + var(--s-6)); pointer-events: none; background: linear-gradient(to bottom, transparent, var(--color-enamel)); }
+  }
+  .fr-body { fill: var(--color-ink); }
+  .fr-inner { fill: none; stroke: var(--color-paper); stroke-width: 1.5; opacity: 0.7; }
+  .fr-solid { fill: var(--color-paper); }
+  .fr-line { stroke: var(--color-paper); }
+  .cost__head .lead { color: var(--muted-now); margin-bottom: 0; }
+
+  .cost__scenes { position: relative; z-index: 1; display: grid; gap: var(--s-7); margin: 0; padding: 0; list-style: none; }
+  .scene { position: relative; display: grid; align-content: start; row-gap: var(--s-3); padding-inline: calc(var(--margin) + var(--strip-w) + var(--s-3)) var(--margin); }
+  .scene__reel { position: relative; grid-column: 1; width: 120px; height: 150px; margin-bottom: var(--s-3); }
+  .scene__band { display: none; }
+  .scene__frame { position: absolute; left: 0; top: 0; width: 120px; height: 120px; transform: rotate(var(--tilt)); transform-origin: 50% 0; }
+  .scene h3 { margin: 0; grid-column: 2; }
+  .scene p { margin: 0; grid-column: 2; font-size: 1.0625rem; }
+  .scene__stop { grid-column: 2; justify-self: start; margin-top: var(--s-2); }
+
+  /* Phone: a 120 px frame with its text beside it; the third frame is cropped by the right edge by 24 px. */
+  @media (max-width: 639px) {
+    .scene { grid-template-columns: 120px minmax(0, 1fr); column-gap: var(--s-4); }
+    .scene__reel { grid-row: 1 / span 3; }
+    .scene:nth-child(3) { grid-template-columns: minmax(0, 1fr) 120px; padding-right: 0; }
+    .scene:nth-child(3) .scene__reel { grid-column: 2; grid-row: 1 / span 3; }
+    .scene:nth-child(3) .scene__frame { transform: translateX(24px) rotate(var(--tilt)); }
+    .scene:nth-child(3) h3, .scene:nth-child(3) p, .scene:nth-child(3) .scene__stop { grid-column: 1; }
+    .scene:nth-child(3) h3 { grid-row: 1; }
+    .scene:nth-child(3) p { grid-row: 2; }
+    .scene:nth-child(3) .scene__stop { grid-row: 3; }
+    .scene__stop { word-break: break-word; }
+  }
+  @media (min-width: 640px) {
+    .cost__scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) 0; }
+    .scene { display: block; padding-inline: var(--gutter); padding-top: 0; }
+    .scene:first-child { padding-left: calc(var(--margin) + var(--strip-w) + var(--s-3)); }
+    .scene__reel { width: auto; height: 260px; margin-bottom: var(--s-5); }
+    .scene__band {
+      display: block; position: absolute; left: 0; right: 0; top: 0; height: 44px; transform-origin: 0 50%;
+      background:
+        repeating-linear-gradient(90deg, var(--color-paper) 0 10px, transparent 10px 24px) 0 6px / 100% 8px no-repeat,
+        repeating-linear-gradient(90deg, var(--color-paper) 0 10px, transparent 10px 24px) 0 30px / 100% 8px no-repeat,
+        var(--color-secondary);
+    }
+    .scene__frame { top: 84px; width: 160px; height: 160px; transform-origin: 50% 0; }
+    .scene h3, .scene p, .scene__stop { max-width: 36ch; }
+    .scene p { margin-bottom: var(--s-4); }
+    .scene__stop { display: inline-flex; }
+    /* The band of the second scene reaches the third on the row beneath. */
+    .scene:nth-child(3) { grid-column: 1 / -1; padding-right: 0; }
+    .scene:nth-child(3) .scene__frame { left: auto; right: -56px; }
+  }
+  @media (min-width: 1024px) {
+    .cost__head h2 { max-width: 16ch; }
+    .cost__scenes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+    .scene:nth-child(3) { grid-column: auto; padding-right: 0; }
+    .scene:nth-child(3) .scene__frame { right: -64px; }
+    .scene:nth-child(3) h3, .scene:nth-child(3) p, .scene:nth-child(3) .scene__stop { max-width: 32ch; }
+  }
+</style>

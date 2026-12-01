@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forest, immersive: Forge Harness</title>
+<style>
+
+
+:root {
+  color-scheme: light;
+  --color-bg: #F5F8F4;
+  --color-fg: #14201A;
+  --color-primary: #1E5B3C;
+  --color-accent: #A04A1C;
+  --color-muted: #56635B;
+  --color-surface: #ecefeb;
+  --color-border: #cdd1cd;
+  --color-on-primary: #F5F8F4;
+  --color-on-accent: #F5F8F4;
+  --color-link: #1E5B3C;
+  --font-display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Lora", Georgia, serif;
+  --weight-display: 700;
+  --step-n2: 0.633rem;
+  --step-n1: 0.844rem;
+  --step-0: 1.125rem;
+  --step-1: 1.5rem;
+  --step-2: 1.999rem;
+  --step-3: 2.665rem;
+  --step-4: 3.552rem;
+  --step-5: 4.735rem;
+  --line-height: 1.6;
+  --measure: 68ch;
+  --space: 1rem;
+  --radius: 0.5rem;
+  --motion-duration: 0ms;
+  --motion-distance: 0px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-duration: 0ms; --motion-distance: 0px; }
+}
+
+*{box-sizing:border-box}body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-body);font-size:var(--step-0);line-height:var(--line-height)}
+.wrap{max-width:72rem;margin:0 auto;padding:calc(var(--space)*2)}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--color-border);padding-bottom:var(--space)}
+nav a{color:var(--color-link);margin-left:var(--space);text-decoration:none}
+h1,h2,.brand{font-family:var(--font-display);font-weight:var(--weight-display);line-height:1.1}
+h1{font-size:var(--step-5);margin:calc(var(--space)*3) 0 var(--space);max-width:18ch}
+h2{font-size:var(--step-2)}.lead{font-size:var(--step-1);color:var(--color-muted);max-width:var(--measure)}
+.btn{display:inline-block;background:var(--color-primary);color:var(--color-on-primary);padding:.8em 1.4em;border-radius:var(--radius);text-decoration:none}
+.btn.alt{background:var(--color-accent);color:var(--color-on-accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:var(--space);margin-top:calc(var(--space)*2)}
+.card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius);padding:var(--space)}
+label{display:block;font-size:var(--step-n1);color:var(--color-muted)}input{width:100%;padding:.6em;border:1px solid var(--color-border);border-radius:var(--radius);background:var(--color-bg);color:var(--color-fg)}
+.meta{font-size:var(--step-n1);color:var(--color-muted);margin-top:calc(var(--space)*3)}.note{font-size:var(--step-n2);color:var(--color-muted)}
+.layout-editorial main{max-width:46rem}.layout-editorial .cards{grid-template-columns:1fr}
+.layout-split main{display:grid;grid-template-columns:1.2fr 1fr;gap:calc(var(--space)*2);align-items:start}.layout-split .cards{margin-top:calc(var(--space)*3)}
+.layout-immersive header{border:0}.layout-immersive h1{font-size:calc(var(--step-5)*1.2);max-width:none}.layout-immersive main>h1,.layout-immersive main>.lead{text-align:center;margin-left:auto;margin-right:auto}.layout-immersive main>p:first-of-type+p{text-align:center}
+.layout-minimal .card{border:0;background:none;padding:0}.layout-minimal h1{font-weight:400}
+.layout-modular .card{border-top:4px solid var(--color-accent)}.layout-grid .cards{grid-template-columns:repeat(4,1fr)}
+@media (max-width:600px){nav{display:none}h1{font-size:var(--step-4)}.layout-split main,.layout-grid .cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="layout-immersive"><div class="wrap">
+<header><span class="brand">Forge Harness</span><nav><a href="#">Home</a><a href="#">Features</a></nav></header>
+<main>
+<h1>Tell the launch story</h1>
+<p class="lead">Build a waitlist before launch day</p>
+<p><a class="btn" href="#">Join the waitlist</a> <a class="btn alt" href="#">Join the waitlist</a></p>
+<div class="cards"><div class="card"><h2>Home</h2><p>Tell the launch story</p></div><div class="card"><h2>Features</h2><p>Show what the product does</p></div>
+<div class="card"><label for="e">Email</label><input id="e" type="email" placeholder="name@example.com"></div></div>
+<p class="meta">Forest, immersive: IBM Plex Sans and Lora, immersive layout, motion 0.</p>
+<p class="note">Fonts shown with fallbacks: install the Fontsource packages to see the real faces.</p>
+</main></div></body></html>

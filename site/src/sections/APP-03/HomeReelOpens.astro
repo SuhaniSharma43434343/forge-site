@@ -1,0 +1,96 @@
+---
+// Scene 4, The reel opens. Redesigned by hand (2026-11-14, operator: "improvise this section"): the
+// sixteen phases are a real 35mm strip of sixteen frames, each a real image (the build screenshots and
+// the licensed darkroom and cinema media) named with its phase; the seven approval frames carry their
+// gate stamp (B4 and B5 are given at the action: paid assets at P7, integrations at P10). The strip runs
+// sideways as the visitor scrolls (--p from data-scrub) over the real winding-reel footage.
+// Props: id, eyebrow, headline, items (16 / 7 figures with labels).
+const {
+  id = 'home-reel-opens',
+  eyebrow = 'The reel',
+  headline = 'Sixteen phases. Seven approvals. One reel.',
+  items = [{ title: '16', text: 'phases, P0 to P15' }, { title: '7', text: 'approvals, B1 to B7' }],
+} = Astro.props;
+// The phases of src/core/project.mjs, each on a real image.
+const frames = [
+  ['P0', 'Created', '/media/posters/creator-desk-8888780-thumb.jpg', ''],
+  ['P1', 'Intake', '/media/posters/stamp-paper-3838403-thumb.jpg', 'B1'],
+  ['P2', 'Research', '/media/photo/negatives-loupe-29751956-thumb.jpg', ''],
+  ['P3', 'Approach', '/media/photo/film-reel-34084909-thumb.jpg', ''],
+  ['P4', 'Directions', '/showcase/cold-cafe-cinematic-home-thumb.jpg', 'B2'],
+  ['P5', 'Design system', '/showcase/cold-cafe-showroom-home-thumb.jpg', ''],
+  ['P6', 'Content', '/media/posters/darkroom-developing-10276358-thumb.jpg', 'B3'],
+  ['P7', 'Assets', '/media/photo/prints-drying-8114086-thumb.jpg', 'B4'],
+  ['P8', 'Technical plan', '/media/posters/projector-mechanism-856593-thumb.jpg', ''],
+  ['P9', 'Build', '/showcase/harbor-home-thumb.jpg', ''],
+  ['P10', 'Integration', '/showcase/saltline-home-thumb.jpg', 'B5'],
+  ['P11', 'Quality review', '/media/posters/lighttable-negatives-10276474-thumb.jpg', ''],
+  ['P12', 'Repair', '/media/posters/reel-winding-4292567-thumb.jpg', ''],
+  ['P13', 'Preview', '/media/posters/cinema-empty-7988642-thumb.jpg', 'B6'],
+  ['P14', 'Deploy', '/showcase/aerocraft-home-thumb.jpg', 'B7'],
+  ['P15', 'Handoff', '/showcase/cold-cafe-spline-home-thumb.jpg', ''],
+];
+---
+<section class="reel grain" id={id} aria-labelledby={`${id}-title`} data-archetype="scroll-drives-scene" data-scrub="section">
+  <div class="reel__plate">
+    <img src="/media/posters/reel-winding-4292567.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async" />
+    <video data-inview-video muted loop playsinline preload="none" data-poster="/media/posters/reel-winding-4292567.jpg" aria-hidden="true" tabindex="-1"><source src="/media/video/reel-winding-4292567.mp4" type="video/mp4" /></video>
+    <div class="reel__beam" aria-hidden="true"></div>
+  </div>
+
+  <div class="wrap reel__copy">
+    <p class="reel__eyebrow">{eyebrow}</p>
+    <h2 id={`${id}-title`} data-motion="reveal-lines"><span data-line>{headline}</span></h2>
+    <ul class="reel__figures" data-asset="poster-seven">
+      {items.map((it) => <li><span class="reel__num">{it.title}</span><span class="reel__label">{it.text}</span></li>)}
+    </ul>
+  </div>
+
+  <div class="reel__track" data-asset="rail-diagram-16" tabindex="0" role="region" aria-label="The film strip: sixteen frames from Forge builds">
+    <ol class="reel__strip" aria-label="The sixteen phases, P0 to P15">
+      {frames.map(([code, name, src, gate]) => (
+        <li class:list={['reel__frame', { 'is-gate': gate }]}>
+          <div class="reel__shot"><img src={src} width="480" height="300" alt="" loading="lazy" decoding="async" />{gate && <span class="reel__stamp">{gate}</span>}</div>
+          <p class="reel__edge"><b>{code}</b> {name}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="reel__rule" data-motion="track-draw" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+  .reel { position: relative; min-height: 100svh; overflow: clip; background: var(--color-sunken); color: var(--color-ink); scroll-margin-top: 6.5rem; display: grid; align-content: space-between; padding-block: calc(var(--nav-h) + var(--s-7)) var(--s-8); --p: 1; }
+  .reel__plate, .reel__plate > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .reel__plate img, .reel__plate video { object-fit: cover; filter: brightness(0.38) saturate(0.8); }
+  .reel__beam { background: linear-gradient(200deg, rgba(242, 230, 218, 0.2), transparent 50%), radial-gradient(100% 100% at 50% 50%, transparent 45%, rgba(10, 6, 5, 0.85)); }
+  .reel__copy { position: relative; z-index: 2; display: grid; gap: var(--s-5); }
+  .reel__eyebrow { font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); margin: 0; }
+  .reel__copy h2 { font: 700 var(--t-h2)/1 var(--font-display); letter-spacing: -0.03em; margin: 0; max-width: 14ch; text-shadow: 0 2px 24px rgba(10, 6, 5, 0.9); }
+  .reel__figures { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--s-7); }
+  .reel__num { display: block; font: 700 clamp(2.6rem, 2rem + 2vw, 4rem)/0.9 var(--font-display); font-variant-numeric: tabular-nums; }
+  .reel__label { font: 700 var(--t-label)/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
+
+  /* The strip: black film base with sprocket holes, sixteen real frames, moved sideways by scroll. */
+  .reel__track { position: relative; z-index: 2; margin-top: var(--s-7); overflow: hidden; }
+  .reel__strip { list-style: none; margin: 0; padding: 22px 0 26px var(--margin); display: flex; gap: 10px; width: max-content; background-color: #0b0705; background-image: radial-gradient(circle, #e9ddcf 2.4px, transparent 2.8px), radial-gradient(circle, #e9ddcf 2.4px, transparent 2.8px); background-size: 18px 12px, 18px 12px; background-repeat: repeat-x; background-position: 0 4px, 0 calc(100% - 6px); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8); transform: translateX(calc(var(--p, 1) * -1 * (100% - 100vw + var(--margin) * 2))); transition: transform 120ms linear; }
+  .reel__rule { height: 2px; margin: 10px var(--margin) 0; background: linear-gradient(90deg, var(--color-signal), var(--color-amber), transparent); transform-origin: left; }
+  .reel__frame { flex: none; width: clamp(150px, 14vw, 220px); }
+  .reel__shot { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 2px; background: #1b1310; }
+  .reel__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .is-gate .reel__shot { box-shadow: 0 0 0 2px var(--color-signal); }
+  /* Thumbnails carry no CSS filter (hand fix, 2026-11-14): 30 filtered images cost style and paint time on phones. */
+  .reel__stamp { position: absolute; right: 8px; bottom: 8px; padding: 4px 8px; border: 2px solid var(--color-stamp, #8fb59a); border-radius: 3px; color: var(--color-stamp, #8fb59a); background: rgba(11, 7, 5, 0.75); font: 700 0.8rem/1 var(--font-display); letter-spacing: 0.06em; transform: rotate(-6deg); }
+  .reel__edge { margin: 8px 0 0; font: 600 0.78rem/1.2 var(--font-body); color: #d9c9b6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .reel__edge b { color: var(--color-amber); margin-right: 4px; font-variant-numeric: tabular-nums; }
+  .is-gate .reel__edge { color: var(--color-ink); }
+
+  @media (max-width: 639px) {
+    .reel { min-height: auto; }
+    .reel__figures { gap: var(--s-5); }
+    .reel__track { overflow-x: auto; scroll-snap-type: x mandatory; }
+    .reel__strip { transform: none; }
+    .reel__frame { width: 44vw; scroll-snap-align: start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .reel__plate video { display: none; } .reel__strip { transform: none; transition: none; } .reel__track { overflow-x: auto; } }
+</style>

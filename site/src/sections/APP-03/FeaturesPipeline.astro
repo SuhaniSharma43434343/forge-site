@@ -1,0 +1,306 @@
+---
+// features-pipeline, "The line" (Upgrade 3, storyboard approved by the operator 2026-11-14, copy locked at B3
+// the same day). All 16 phases by their real names from src/core/project.mjs. Five of them end at a stamp
+// (B1, B2, B3, B6, B7); B4 and B5 sit off the line, because Forge asks for them at the moment it would spend
+// money or use a credential. P11 opens into the 14 gates by name and P12 draws the repair loop back to Build.
+// Each stamp station carries a real artefact from a Forge run: no stock photo and no decorative pattern.
+//
+// On a wide screen with motion allowed the section pins and scroll moves a playhead along the line; the
+// moment shown is the last one the playhead reached. Everywhere else (a phone, reduced motion, no script)
+// the line is a plain vertical list with every moment open in place.
+// Props: id, eyebrow, headline, subheadline, stations, items (B1..B7), tokens, captions, note.
+import Stamp from '../../components/Stamp.astro';
+
+const { id = 'features-pipeline', eyebrow, headline = '', subheadline, stations = [], items = [], tokens = [], captions = {}, note } = Astro.props;
+const byCode = Object.fromEntries(items.map((it) => [it.title.slice(0, 2), it]));
+// Which phase each stamp closes, from src/core/project.mjs (exitApproval).
+const closes = { P1: 'B1', P4: 'B2', P6: 'B3', P13: 'B6', P14: 'B7' };
+// The 13 gate files in src/gates plus the visual review: the 14 gates, by name.
+const gates = ['Content parity', 'Claims', 'Licences', 'Secrets', 'Dependencies', 'Routes', 'SEO', 'Accessibility', 'Forms', 'Interactions', 'Responsive', 'Performance', 'Design fidelity', 'Visual review'];
+// From workspace/cold-cafe-brew/intake/brief.json (a Forge sample brief).
+const brief = [
+  ['Business', 'Cold Cafe Brew, Alkapuri, Vadodara'],
+  ['Goal', 'Orders through WhatsApp, Swiggy and Zomato'],
+  ['Tone', 'Warm, cozy, premium but not fancy'],
+];
+// Headlines from workspace/cold-cafe-brew/content/copy.json, as locked at its B3.
+const lockedLines = ['Her recipe. Your cold coffee.', 'A great-grandmother started it. We still pour her coffee.', 'She wrote the recipe. We pour it.'];
+// Real artefacts for the phases between the stamps, all from this website's own workspace (forge-site).
+const extra = {
+  P0: { kind: 'term', head: 'terminal', lines: ['$ forge new forge-site', 'workspace/forge-site/', '  project.json', '  ledger.jsonl'] },
+  P2: { kind: 'list', head: 'research/sources.json · forge-site', lines: ['Forge README', 'Getting started with Forge', 'Relume homepage', 'Durable homepage', 'Astro homepage and Why Astro docs', 'Stripe website design analysis'] },
+  P3: { kind: 'rows', head: 'design/direction.json · forge-site', rows: [['Primary', 'APP-03 Interactive 3D'], ['With', 'APP-02 Cinematic scroll'], ['Needs', 'WebGL, pinned scroll']] },
+  P5: { kind: 'swatch', head: 'design/design-system.json · forge-site', colours: [['#160F0D', 'Ground'], ['#F2E6DA', 'Text'], ['#EC6A4F', 'Primary'], ['#8FB59A', 'Approved'], ['#D9A441', 'Accent']], font: 'Familjen Grotesk' },
+  P7: { kind: 'rows', head: 'assets/register.json · forge-site', rows: [['media/video/*.mp4', 'Pexels License'], ['media/photo/*.jpg', 'Pexels License'], ['showcase/*.jpg', 'Forge own work'], ['Familjen Grotesk', 'OFL-1.1']] },
+  P8: { kind: 'rows', head: 'board · forge-site', rows: [['build-foundation', 'done'], ['build-page-home', 'done'], ['build-page-features', 'done']] },
+  P9: { kind: 'term', head: 'terminal', lines: ['$ npm run build', '[build] Complete!'] },
+  P10: { kind: 'rows', head: 'evidence/gates · forge-site', rows: [['forms', 'pass · 2 forms'], ['routes', 'pass · 2 routes, 0 console errors'], ['interactions', 'pass · 16 states']] },
+  P15: { kind: 'list', head: 'reports/ · forge-site', lines: ['qa-report.md', 'qa-log.md', 'defects.json', 'release-checks.json', 'spend.json'] },
+};
+const parts = stations.map((s) => { const [pid, ...rest] = s.split(' '); return { pid, name: rest.join(' ') }; });
+---
+<section class="ln" id={id} aria-labelledby={`${id}-title`} data-archetype="pipeline-stepper" data-line-scene>
+  <div class="ln__pin">
+    <div class="ln__reel" aria-hidden="true">
+      <video muted loop playsinline preload="none" data-poster="/media/posters/reel-winding-4292567.jpg" data-inview-video><source src="/media/video/reel-winding-4292567.mp4" type="video/mp4" /></video>
+    </div>
+    <div class="wrap ln__head">
+      <div class="ln__copy">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h2 id={`${id}-title`}>{headline}</h2>
+        {subheadline && <p class="ln__lead">{subheadline}</p>}
+      </div>
+      <aside class="ln__off" data-asset="source-chip" aria-label="Approvals off the line">
+        <p class="ln__off-label">{byCode.B4?.meta ?? 'Off the line'}</p>
+        {[byCode.B4, byCode.B5].map((it, k) => it && (
+          <p class="ln__token"><strong>{tokens[k]}</strong> <span>{it.text}</span></p>
+        ))}
+        {note && <p class="ln__note">{note}</p>}
+      </aside>
+    </div>
+
+    <div class="wrap ln__wrap">
+      <div class="ln__body" data-ln-body>
+        <span class="ln__done" aria-hidden="true"></span>
+        <span class="ln__mark" aria-hidden="true"></span>
+        <span class="ln__base" data-motion="track-draw" aria-hidden="true"></span>
+        <ol class="ln__track" data-asset="rail-diagram-16" aria-label="The sixteen phases, P0 to P15">
+          {parts.map(({ pid, name }, i) => {
+            const code = closes[pid];
+            const it = code && byCode[code];
+            return (
+              <li class:list={['ln__st', { 'ln__st--stamp': code }]} data-i={i}>
+                <span class="ln__dot" aria-hidden="true"></span>
+                <span class="ln__label"><span class="ln__pid">{pid}</span>{' '}<span class="ln__name">{name}</span></span>
+
+                {it && (
+                  <article class="ln__mo" data-at={i} data-asset={code === 'B1' ? 'form-panel' : code === 'B3' ? 'poster-sixteen' : undefined} data-light={code.slice(1)} data-motion={code === 'B1' ? 'lamp-light' : undefined}>
+                    <div class="ln__art">
+                      {code === 'B1' && (
+                        <div class="ln__doc" role="group" aria-label="A Forge brief: Cold Cafe Brew, a sample brief">
+                          <p class="ln__doc-head">Brief · Cold Cafe Brew · sample</p>
+                          <dl>{brief.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+                        </div>
+                      )}
+                      {code === 'B2' && <img src="/showcase/cold-cafe-cinematic-home.jpg" width="1440" height="900" alt="The cinematic direction Forge built for the Cold Cafe Brew sample brief" loading="lazy" decoding="async" />}
+                      {code === 'B3' && (
+                        <div class="ln__doc" role="group" aria-label="Copy locked for the Cold Cafe Brew sample site">
+                          <p class="ln__doc-head">copy.json · Cold Cafe Brew · locked</p>
+                          {lockedLines.map((l) => <p class="ln__quote">{l}</p>)}
+                        </div>
+                      )}
+                      {code === 'B6' && <img src="/showcase/harbor-home.jpg" width="1440" height="900" alt="The Harbor Home Renovations sample site Forge built, as seen on its preview" loading="lazy" decoding="async" />}
+                      {code === 'B7' && (
+                        <div class="ln__doc ln__doc--term" role="group" aria-label="The production deploy command">
+                          <p class="ln__doc-head">terminal</p>
+                          <p class="ln__cmd"><span aria-hidden="true">$ </span>forge deploy &lt;project&gt; --production</p>
+                        </div>
+                      )}
+                    </div>
+                    <div class="ln__text">
+                      <h3>{it.title}</h3>
+                      <p>{it.text}</p>
+                      <Stamp gate={code} rot={-6} on="manual" class="ln__stamp" />
+                    </div>
+                  </article>
+                )}
+
+                {extra[pid] && (
+                  <article class="ln__mo" data-at={i}>
+                    <div class="ln__art">
+                      <div class:list={['ln__doc', { 'ln__doc--term': extra[pid].kind === 'term' }]} role="group" aria-label={extra[pid].head}>
+                        <p class="ln__doc-head">{extra[pid].head}</p>
+                        {extra[pid].kind === 'term' && extra[pid].lines.map((l) => <p class="ln__cmd">{l}</p>)}
+                        {extra[pid].kind === 'list' && <ul class="ln__list">{extra[pid].lines.map((l) => <li>{l}</li>)}</ul>}
+                        {extra[pid].kind === 'rows' && <dl>{extra[pid].rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+                        {extra[pid].kind === 'swatch' && (
+                          <div class="ln__swatches">
+                            {extra[pid].colours.map(([hex, name]) => <figure><span style={`background:${hex}`}></span><figcaption>{name}<br />{hex}</figcaption></figure>)}
+                            <p class="ln__specimen">{extra[pid].font} 700</p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    <div class="ln__text"><h3>{stations[i]}</h3><p>{captions[pid]}</p></div>
+                  </article>
+                )}
+
+                {pid === 'P11' && (
+                  <article class="ln__mo" data-at={i}>
+                    <ul class="ln__gates" aria-label="The 14 gates">{gates.map((g) => <li>{g}</li>)}</ul>
+                    <div class="ln__text"><h3>{stations[i]}</h3><p>{captions.P11}</p></div>
+                  </article>
+                )}
+
+                {pid === 'P12' && (
+                  <article class="ln__mo" data-at={i}>
+                    <div class="ln__art ln__loop" aria-hidden="true">
+                      <svg viewBox="0 0 400 160" width="400" height="160">
+                        <path d="M330 118 C 330 18, 70 18, 70 118" />
+                        <path class="ln__arrow" d="M58 102 L70 120 L84 104" />
+                        <text x="70" y="148" text-anchor="middle">P9 Build</text>
+                        <text x="330" y="148" text-anchor="middle">P12 Repair</text>
+                        <text x="200" y="14" text-anchor="middle">at most 3 loops</text>
+                      </svg>
+                    </div>
+                    <div class="ln__text"><h3>{stations[i]}</h3><p>{captions.P12}</p></div>
+                  </article>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { lightLamp } from '../../lib/frames.js';
+  // Pins the line on a wide screen with motion allowed and moves the playhead with scroll. Reads layout once
+  // per resize; per frame it reads only scrollY and writes one custom property and a few classes.
+  const mq = matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+  for (const root of document.querySelectorAll<HTMLElement>('[data-line-scene]')) {
+    const body = root.querySelector<HTMLElement>('[data-ln-body]')!;
+    const st = [...root.querySelectorAll<HTMLElement>('.ln__st')];
+    const moments = [...root.querySelectorAll<HTMLElement>('.ln__mo')];
+    const last = st.length - 1;
+    let top = 0, span = 1, frame = 0, shown = -1, reached = -1;
+    const measure = () => { top = root.getBoundingClientRect().top + scrollY; span = Math.max(1, root.offsetHeight - innerHeight); };
+    const paint = () => {
+      frame = 0;
+      const p = Math.min(1, Math.max(0, (scrollY - top) / span));
+      const x = p * last;
+      body.style.setProperty('--x', x.toFixed(3));
+      const at = Math.round(x);
+      if (at === reached) return;
+      reached = at;
+      st.forEach((s, k) => s.classList.toggle('is-done', k <= at));
+      let pick = 0;
+      moments.forEach((m, k) => { const on = Number(m.dataset.at) <= at; if (on) pick = k; m.classList.toggle('is-stamped', on); if (on && m.dataset.light) lightLamp(Number(m.dataset.light)); });
+      if (pick !== shown) { shown = pick; moments.forEach((m, k) => m.classList.toggle('is-on', k === pick)); }
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(paint); };
+    const onResize = () => { measure(); onScroll(); };
+    const sync = () => {
+      if (mq.matches) {
+        root.dataset.live = '';
+        measure(); reached = -1; paint();
+        addEventListener('scroll', onScroll, { passive: true });
+        addEventListener('resize', onResize);
+      } else {
+        delete root.dataset.live;
+        removeEventListener('scroll', onScroll);
+        removeEventListener('resize', onResize);
+      }
+    };
+    mq.addEventListener('change', sync);
+    // Measured when the page is idle, never during load: an early layout read forced a full layout of the page.
+    if ('requestIdleCallback' in window) requestIdleCallback(sync, { timeout: 1200 }); else setTimeout(sync, 300);
+  }
+</script>
+
+<style>
+  .ln { position: relative; isolation: isolate; background: radial-gradient(70% 55% at 88% 0%, rgba(236, 106, 79, 0.1), transparent 70%), var(--color-paper, #140d0b); color: var(--color-ink); padding-block: var(--s-9); scroll-margin-top: 6.5rem; }
+  .ln h2 { margin: 0 0 var(--s-4); max-width: 18ch; }
+  .ln__lead { margin: 0; color: var(--color-muted); max-width: 56ch; font-size: 1.0625rem; }
+  .ln__head { display: grid; gap: var(--s-6); align-items: start; margin-bottom: var(--s-7); }
+  .ln__off { display: grid; gap: var(--s-3); padding-left: var(--s-4); border-left: 2px solid var(--color-amber); max-width: 34rem; }
+  .ln__off-label { margin: 0; font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-amber); }
+  .ln__token { margin: 0; font-size: 0.95rem; line-height: 1.45; }
+  .ln__token strong { display: block; font-weight: 700; }
+  .ln__token span { color: var(--color-muted); }
+  .ln__note { margin: 0; font-size: 0.9rem; color: var(--color-muted); }
+
+  /* The list (default: phone, reduced motion, no script). */
+  .ln__body { position: relative; }
+  .ln__track { list-style: none; margin: 0; padding: 0; display: grid; }
+  .ln__st { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: var(--s-3); padding-block: var(--s-3); }
+  .ln__st::before { content: ''; position: absolute; left: 11px; top: 0; bottom: 0; width: 2px; background: var(--color-rule); }
+  .ln__dot { position: relative; z-index: 1; width: 10px; height: 10px; margin: 6px 0 0 6px; border-radius: 50%; background: var(--color-muted); }
+  .ln__st--stamp .ln__dot { width: 18px; height: 18px; margin: 2px 0 0 2px; border-radius: 2px; box-sizing: border-box; background: var(--color-paper, #140d0b); border: 2px solid var(--color-stamp); transform: rotate(-6deg); }
+  .ln__label { font: 700 1rem/1.3 var(--font-body); }
+  .ln__pid { color: var(--color-amber); font-variant-numeric: tabular-nums; margin-right: 4px; }
+  .ln__mo { grid-column: 2; display: grid; gap: var(--s-4); margin-top: var(--s-4); }
+  .ln__art img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--color-rule); }
+  .ln__text { position: relative; }
+  .ln__text h3 { margin: 0 0 var(--s-2); font: 700 var(--t-h3)/1.15 var(--font-display); }
+  .ln__text p { margin: 0; max-width: 46ch; }
+  :global(.ln__stamp) { display: block; width: 132px; height: auto; margin-top: var(--s-4); color: var(--color-stamp); }
+
+  .ln__doc { background: #f2e6da; color: #1b1310; padding: var(--s-5); border-radius: 2px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
+  .ln__doc-head { margin: 0 0 var(--s-4); padding-bottom: var(--s-2); border-bottom: 1px solid rgba(27, 19, 16, 0.25); font: 700 var(--t-label)/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: #5c463b; }
+  .ln__doc dl { margin: 0; display: grid; gap: var(--s-3); }
+  .ln__doc dl div { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s-3); }
+  .ln__doc dt, .ln__doc dd { min-width: 0; overflow-wrap: break-word; }
+  @media (max-width: 639px) { .ln__doc dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+  .ln__doc dt { font-weight: 700; }
+  .ln__doc dd { margin: 0; }
+  .ln__quote { margin: 0 0 var(--s-3); font: 700 clamp(1.1rem, 1rem + 0.6vw, 1.5rem)/1.2 var(--font-display); }
+  .ln__doc--term { background: #0b0705; color: var(--color-ink); border: 1px solid var(--color-rule); }
+  .ln__doc--term .ln__doc-head { color: var(--color-muted); border-color: var(--color-rule); }
+  .ln__cmd { margin: 0; font: 500 1.05rem/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+  .ln__cmd span { color: var(--color-signal); }
+
+  .ln__list { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: 1rem; }
+  .ln__doc--term .ln__cmd:first-of-type { color: var(--color-ink); }
+  .ln__doc--term .ln__cmd + .ln__cmd { color: var(--color-muted); }
+  .ln__swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-3); }
+  .ln__swatches figure { margin: 0; display: grid; gap: 6px; }
+  .ln__swatches span { display: block; aspect-ratio: 1; border: 1px solid rgba(27, 19, 16, 0.3); }
+  .ln__swatches figcaption { font: 700 0.75rem/1.3 var(--font-body); }
+  .ln__specimen { grid-column: 1 / -1; margin: var(--s-3) 0 0; font: 700 clamp(1.6rem, 1.2rem + 1.5vw, 2.6rem)/1 var(--font-display); }
+  .ln__gates { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-content: start; }
+  .ln__gates li { padding: 8px 10px; border-left: 2px solid var(--color-stamp); background: rgba(143, 181, 154, 0.08); font: 700 0.9rem/1.2 var(--font-body); }
+  .ln__loop svg { width: 100%; max-width: 420px; height: auto; display: block; }
+  .ln__loop path { fill: none; stroke: var(--color-signal); stroke-width: 2.5; stroke-dasharray: 8 6; }
+  .ln__loop .ln__arrow { stroke-dasharray: none; }
+  .ln__loop text { fill: var(--color-ink); font: 700 13px var(--font-body); }
+
+  .ln__done, .ln__mark, .ln__base { display: none; }
+  /* A dim band of real reel footage behind the heading, as the section plan asks. */
+  .ln__pin { position: relative; }
+  .ln__reel { position: absolute; inset: 0 0 auto 0; height: 420px; z-index: -1; opacity: 0.16; pointer-events: none; mask-image: linear-gradient(180deg, #000 30%, transparent); }
+  .ln__reel video { width: 100%; height: 100%; object-fit: cover; }
+
+  @media (min-width: 1024px) {
+    .ln__head { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+    .ln__mo { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+    .ln__gates { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  /* Live: the pinned line. Station i sits at i/16 of the width; the playhead at x/16. */
+  .ln[data-live] { height: 820vh; padding-block: 0; }
+  .ln[data-live] .ln__pin { position: sticky; top: 0; height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr); padding-top: calc(var(--nav-h) + var(--s-7)); padding-bottom: var(--s-5); box-sizing: border-box; overflow: hidden; }
+  .ln[data-live] h2 { font-size: clamp(2rem, 1.2rem + 2.2vw, 3.2rem); }
+  .ln[data-live] .ln__head { margin-bottom: var(--s-4); }
+  .ln[data-live] h2 { max-width: 24ch; }
+  .ln[data-live] .ln__wrap { height: 100%; min-height: 0; }
+  .ln[data-live] .ln__body { --track-h: 104px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+  .ln[data-live] .ln__track { grid-template-columns: repeat(16, minmax(0, 1fr)); min-height: var(--track-h); box-sizing: border-box; }
+  .ln[data-live] .ln__st { position: static; display: block; padding: 18px 6px 0 0; }
+  .ln[data-live] .ln__st::before { display: none; }
+  .ln[data-live] .ln__dot { position: absolute; margin: 0; top: auto; bottom: calc(var(--track-h) - 5px); transform: translateX(-4px); }
+  .ln[data-live] .ln__st--stamp .ln__dot { bottom: calc(var(--track-h) - 9px); transform: translateX(-8px) rotate(-6deg); }
+  .ln[data-live] .ln__st.is-done .ln__dot { background: var(--color-signal); }
+  .ln[data-live] .ln__st--stamp.is-done .ln__dot { background: var(--color-paper, #140d0b); }
+  .ln[data-live] .ln__label { display: grid; font-size: 0.78rem; line-height: 1.2; color: var(--color-muted); }
+  .ln[data-live] .ln__st.is-done .ln__label { color: var(--color-ink); }
+  .ln[data-live] .ln__pid { margin: 0 0 2px; }
+  /* Switched instantly and wiped in, never cross-faded, so no check ever reads half-faded text (2026-11-14). */
+  .ln[data-live] .ln__mo { position: absolute; left: 0; right: 0; top: 0; bottom: calc(var(--track-h) + var(--s-6)); margin: 0; visibility: hidden; }
+  .ln[data-live] .ln__mo.is-on { visibility: visible; animation: ln-wipe 340ms var(--ease-out) both; }
+  @keyframes ln-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  .ln[data-live] .ln__mo > * { height: 100%; min-height: 0; }
+  .ln[data-live] .ln__text { height: auto; }
+  .ln[data-live] .ln__art img { height: 100%; aspect-ratio: auto; }
+  .ln[data-live] .ln__doc { max-height: 100%; box-sizing: border-box; overflow: hidden; }
+  .ln[data-live] .ln__loop { display: grid; align-items: center; }
+  .ln[data-live] :global(.ln__stamp) { opacity: 0; transform: scale(1.35); transition: opacity 160ms, transform 260ms var(--ease-out); }
+  .ln[data-live] .ln__mo.is-stamped :global(.ln__stamp) { opacity: 1; transform: none; }
+  .ln[data-live] .ln__base { display: block; position: absolute; left: 0; right: 0; bottom: calc(var(--track-h) - 2px); height: 2px; background: var(--color-rule); transform-origin: left; }
+  .ln[data-live] .ln__done, .ln[data-live] .ln__mark { display: block; position: absolute; pointer-events: none; left: 0; }
+  .ln[data-live] .ln__done { bottom: calc(var(--track-h) - 2px); height: 2px; width: calc(100% * var(--x, 0) / 16); background: var(--color-signal); z-index: 1; }
+  .ln[data-live] .ln__mark { bottom: calc(var(--track-h) - 26px); height: 50px; width: 2px; left: calc(100% * var(--x, 0) / 16); background: var(--color-signal); z-index: 2; }
+  @media (prefers-reduced-motion: reduce) { .ln :global(.ln__stamp) { transition: none; } }
+</style>

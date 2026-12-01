@@ -1,0 +1,117 @@
+---
+// Features gate frames (features-gate-frames), archetype scroll-drives-scene: the Home reel at rest.
+// Seven gate frames (B1 to B7) on a paper ground, stepping 0 and 48 px along the frame-counter strip
+// (P0 at the top, P15 at the bottom). Ordinary scroll, no pin: each frame carries data-motion="gate-frame"
+// and src/lib/motion.js stamps it once as it crosses the middle of the viewport and ticks the counter.
+// Without script, or under reduced motion, all seven stamps are already on and the counter reads 7 of 7.
+// Layers: back = paper, grain, strip; mid = the seven frames; front = stamps and the counter.
+// Props (src/copy.json): id, eyebrow, headline, subheadline, items [{ title, text, meta }], note.
+import FrameStrip from '../../components/FrameStrip.astro';
+import PipelineStepper from '../../components/showcase/PipelineStepper.astro';
+import Lamp from '../../components/Lamp.astro';
+import Lamps from '../../components/Lamps.astro';
+import Stamp from '../../components/Stamp.astro';
+
+const { id = 'features-gate-frames', eyebrow, headline = '', subheadline, items = [], note } = Astro.props;
+// The gate code is the first part of the meta ("B3 · getting-started"); the full meta stays in the chip.
+const code = (meta = '') => meta.split(' · ')[0];
+const rotations = [4, 5, 3, 6, 4, 5, 3];
+// The showcase stepper reads the same seven gates: code, title and the sentence for each.
+const steps = items.map((item) => ({ id: code(item.meta), label: item.title, detail: item.text }));
+---
+<section class="section section--paper grain ft-gf" id={id} aria-labelledby={`${id}-title`} data-archetype="pipeline-stepper">
+  <div class="wrap wrap--stage ft-gf__head">
+    {eyebrow && <p class="label">{eyebrow}</p>}
+    <h2 id={`${id}-title`}>{headline}</h2>
+    {subheadline && <p class="lead">{subheadline}</p>}
+    {note && <p class="ft-gf__note">{note}</p>}
+  </div>
+
+  <div class="wrap wrap--stage ft-gf__rail16" data-asset="rail-diagram-16">
+    <PipelineStepper steps={steps} autoplay={0} label="The seven approval gates, B1 to B7" />
+  </div>
+
+  <div class="wrap wrap--stage ft-gf__diagram">
+    <div class="ft-gf__strip" data-asset="track-diagram">
+      <FrameStrip steel end lit count="P0" draw={false} />
+      <span class="ft-gf__p15" aria-hidden="true">P15</span>
+    </div>
+
+    <div class="ft-gf__rail">
+      <div class="ft-gf__count panel panel--enamel panel--square">
+        <p class="ft-gf__num"><span data-rail-count>7</span> of 7</p>
+        <span data-asset="gate-lamp-set"><Lamps size="sm" codes={false} /></span>
+      </div>
+    </div>
+
+    <ol class="ft-gf__frames">
+      {items.map((item, i) => (
+        <li class="ft-gf__plate stamp-host" data-motion="gate-frame" data-gate={i + 1}>
+          <div class="panel panel--square panel--flush ft-gf__frame">
+            <div class="ft-gf__film sprockets">
+              <div class="ft-gf__top">
+                <span class="ft-gf__code" aria-hidden="true">{code(item.meta)}</span>
+                <Lamp gate={i + 1} size="md" code={false} motion />
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <span class="chip">{item.meta}</span>
+            </div>
+          </div>
+          <span data-asset="stamp-mark"><Stamp gate={i + 1} rot={rotations[i % rotations.length]} place="tr" on="manual" /></span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .ft-gf { z-index: 1; padding-bottom: var(--pad-empty); }
+  .ft-gf__head { padding-left: var(--s-5); margin-bottom: var(--s-8); }
+  .ft-gf__head h2 { max-width: 18ch; }
+  .ft-gf__note { max-width: 56ch; margin-top: var(--s-4); font-size: var(--t-label); line-height: 1.6; color: var(--color-secondary); }
+
+  .ft-gf__rail16 { padding-left: var(--s-5); margin-bottom: var(--s-8); }
+  .ft-gf__diagram { position: relative; padding-left: var(--s-5); }
+  .ft-gf__strip { position: absolute; inset-block: calc(var(--s-6) * -1) 0; left: 0; width: var(--strip-w); pointer-events: none; }
+  .ft-gf__p15 {
+    position: absolute; bottom: var(--s-4); left: calc(var(--strip-w) + var(--s-2));
+    font: 500 var(--t-label)/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--color-ink);
+  }
+  .ft-gf__strip :global(.frame-strip__count) { color: var(--color-ink); }
+
+  .ft-gf__frames { display: grid; gap: var(--s-7); margin: 0; padding: 0; list-style: none; padding-block: var(--s-5) var(--s-8); }
+  .ft-gf__plate { width: min(100%, 520px); }
+  .ft-gf__frame { --panel-bg: var(--color-surface); min-height: 300px; }
+  .ft-gf__film { --sprocket: var(--color-secondary); padding: 36px var(--s-5); }
+  .ft-gf__top { display: flex; align-items: center; gap: var(--s-4); min-height: 96px; margin-bottom: var(--s-3); }
+  .ft-gf__code {
+    font: 700 clamp(4.5rem, 3rem + 5vw, 6.5rem)/0.8 var(--font-display);
+    letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--color-ink);
+  }
+  .ft-gf__film h3 { margin-bottom: var(--s-2); }
+  .ft-gf__film p { margin: 0 0 var(--s-4); }
+
+  .ft-gf__rail { display: none; }
+  .ft-gf__count { --off: 4px; padding: var(--s-4) var(--s-5); }
+  .ft-gf__num { margin: 0 0 var(--s-3); font: 700 clamp(3rem, 2rem + 3vw, 4.5rem)/0.9 var(--font-display); font-variant-numeric: tabular-nums; text-transform: uppercase; }
+
+  @media (min-width: 640px) {
+    .ft-gf__head, .ft-gf__diagram, .ft-gf__rail16 { padding-left: var(--s-7); }
+    .ft-gf__rail { display: block; margin-bottom: var(--s-7); }
+    .ft-gf__count { display: inline-block; min-width: 14rem; }
+  }
+  @media (min-width: 1024px) {
+    .ft-gf__head, .ft-gf__diagram, .ft-gf__rail16 { padding-left: 0; }
+    .ft-gf__diagram { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .ft-gf__frames { grid-column: 2 / span 7; grid-row: 1; }
+    .ft-gf__rail { grid-column: 10 / span 3; grid-row: 1; margin: 0; }
+    .ft-gf__count { position: sticky; top: calc(var(--nav-h) + var(--s-6)); display: block; min-width: 0; }
+    .ft-gf__plate:nth-child(even) { margin-left: 48px; }
+  }
+  @media (max-width: 639px) {
+    .ft-gf__strip { left: 0; }
+    .ft-gf__plate { width: 100%; }
+  }
+</style>

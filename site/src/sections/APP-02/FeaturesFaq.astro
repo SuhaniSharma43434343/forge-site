@@ -1,0 +1,119 @@
+---
+// Features FAQ (features-faq), archetype split-faq-index: on paper, the accordion (F1 to F6) in columns
+// 1 to 8 with 56 px question rows and hard-square plus/minus marks, and a side note in columns 9 to 12
+// holding the `forge demo` no-spend line with a stamp mark over its top-left corner (it drops once as the
+// note enters). The h2 runs across the frame-counter track and its last letter is cropped by the section
+// edge. Every answer is open without script; src/lib/motion.js (data-motion="faq-open") closes them and
+// keeps one open at a time. Under reduced motion every answer stays open.
+// Props (src/copy.json): id, eyebrow, headline, items [{ title, text, meta }], note, cta { label, href }.
+import Stamp from '../../components/Stamp.astro';
+import Track from '../../components/Track.astro';
+import Lamps from '../../components/Lamps.astro';
+
+const { id = 'features-faq', eyebrow, headline = '', items = [], note, cta } = Astro.props;
+// The ledger code is the first part of the meta ("F3 · getting-started"); the chip keeps the full meta.
+const code = (meta = '') => meta.split(' · ')[0];
+// Backtick spans in the copy become <code>, so the visible text carries no backticks.
+const md = (s = '') => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/`([^`]+)`/g, '<code>$1</code>');
+---
+<section class="section section--paper section--crop grain ft-faq" id={id} aria-labelledby={`${id}-title`} data-archetype="split-faq-index">
+  <div class="wrap wrap--stage">
+    <header class="ft-faq__head">
+      {eyebrow && <p class="label">{eyebrow}</p>}
+      <div class="ft-faq__title">
+        <h2 id={`${id}-title`}>{headline}</h2>
+        <div class="ft-faq__track" data-asset="track-diagram"><Track steel end /></div>
+      </div>
+    </header>
+
+    <div class="ft-faq__grid">
+      <ol class="qa ft-faq__qa" data-motion="faq-open">
+        {items.map((item, i) => (
+          <li class="qa__row" data-open="true">
+            <h3 class="ft-faq__q">
+              <button class="qa__q" type="button" aria-expanded="true" aria-controls={`${id}-a${i + 1}`} id={`${id}-q${i + 1}`}>
+                <span class="qa__code" aria-hidden="true">{code(item.meta)}</span>
+                <span class="qa__text" set:html={md(item.title)} />
+                <span class="qa__mark" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="qa__panel" id={`${id}-a${i + 1}`} role="region" aria-labelledby={`${id}-q${i + 1}`}>
+              <div class="qa__inner">
+                <p set:html={md(item.text)} />
+                <span class="chip" data-asset="source-chip">{item.meta}</span>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <aside class="ft-faq__side">
+        <div class="stamp-host ft-faq__note">
+          <div class="panel panel--tr ft-faq__panel">
+            <div class="ft-faq__lamps" data-asset="gate-lamp-set"><Lamps size="sm" codes={false} /></div>
+            {note && <p class="ft-faq__notetext" set:html={md(note)} />}
+            {cta && <a class="btn btn--secondary btn--block" href={cta.href}>{cta.label}</a>}
+          </div>
+          <span data-asset="stamp-mark"><Stamp variant="neutral" gate="DEMO" rot={-4} class="ft-faq__stamp" on="view" /></span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { reducedMotion } from '../../lib/motion.js';
+
+  // The rows start closed once the motion script has wired them. Reduced motion keeps every answer
+  // open (nothing is hidden); otherwise the first answer is open so the page shows how a row looks.
+  const rows = [...document.querySelectorAll<HTMLElement>('.ft-faq .qa__row')];
+  for (const [i, row] of rows.entries()) {
+    if (!reducedMotion() && i > 0) continue;
+    row.dataset.open = 'true';
+    row.querySelector('.qa__q')?.setAttribute('aria-expanded', 'true');
+  }
+</script>
+
+<style>
+  .ft-faq { z-index: 1; }
+  .ft-faq__head { margin-bottom: var(--s-7); }
+  .ft-faq__title { position: relative; margin-top: var(--s-3); white-space: nowrap; }
+  .ft-faq__title h2 {
+    position: relative; z-index: 1; margin: 0; white-space: nowrap;
+    font-size: min(12vw, 11rem); line-height: 0.9; letter-spacing: -0.015em;
+  }
+  .ft-faq__track { position: absolute; z-index: 0; left: 0; right: calc(var(--margin) * -1); bottom: calc(min(12vw, 11rem) * 0.1); color: var(--color-secondary); pointer-events: none; }
+
+  .ft-faq__grid { display: grid; gap: var(--s-7); }
+  .ft-faq__qa { min-width: 0; margin: 0; padding: 0; list-style: none; }
+  .ft-faq__q { margin: 0; font-size: inherit; line-height: inherit; text-transform: none; }
+  .ft-faq__qa .qa__q { font-size: var(--t-h3); }
+  .ft-faq__qa .qa__inner p { max-width: 62ch; }
+  .ft-faq__qa .qa__inner .chip { margin-bottom: var(--s-4); }
+
+  .ft-faq__side { min-width: 0; padding-top: var(--s-9); }
+  /* The mark sits on the note's top edge, 24 px over the border, clear of the lamps and the first line. */
+  .ft-faq__note :global(.ft-faq__stamp) { position: absolute; z-index: 2; left: var(--s-4); bottom: calc(100% - 24px); }
+  .ft-faq__panel { --panel-bg: var(--color-surface); padding: var(--s-6) var(--s-5) var(--s-5); display: grid; gap: var(--s-5); }
+  .ft-faq__notetext { margin: 0; font-size: var(--t-body); line-height: 1.55; }
+
+  @media (min-width: 640px) {
+    .ft-faq__side { max-width: 34rem; }
+  }
+  @media (min-width: 1024px) {
+    .ft-faq { padding-block: var(--s-10) var(--s-9); }
+    .ft-faq__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .ft-faq__qa { grid-column: 1 / span 8; }
+    .ft-faq__side { grid-column: 9 / -1; max-width: none; }
+    .ft-faq__title { margin-right: calc(var(--margin) * -1); }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .ft-faq__side { order: -1; }
+  }
+  @media (max-width: 639px) {
+    .ft-faq__track { display: none; }
+    .ft-faq__title h2 { font-size: min(12.5vw, 3.25rem); white-space: normal; }
+    .ft-faq__qa .qa__q { font-size: var(--t-lead); }
+    .ft-faq__side { padding-top: var(--s-8); }
+  }
+</style>

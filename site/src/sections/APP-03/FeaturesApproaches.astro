@@ -1,0 +1,178 @@
+---
+// features-approaches, "The approach chart" (Upgrade 5, storyboard approved by the operator 2026-11-14, copy
+// locked at B3 the same day). One row per approach: its idea, what it needs, never uses or allows (the
+// required and forbidden signals in registry/methodologies/APP-0N.json), and the builds Forge made with it
+// (workspace/<project>/site/src/content/pages). Choosing a row opens its build screenshots full width; an
+// approach with no build opens to a dark screen that says so. Every word of the copy stays visible in the
+// rows; the panel only adds the large screenshots. No decorative pattern, no stock image.
+// Props: id, eyebrow, headline, subheadline, legend, items (8), empty, note.
+const { id = 'features-approaches', eyebrow, headline = '', subheadline, legend = ['Needs', 'Never uses', 'Allowed'], items = [], empty = '', note } = Astro.props;
+const COLS = [['pinned', 'Pinned scroll'], ['webgl', 'WebGL'], ['canvas', 'Canvas'], ['game', 'Game']];
+const SIGNALS = {
+  'APP-01': { need: [], never: ['pinned', 'webgl'] },
+  'APP-02': { need: ['pinned'], never: ['webgl'] },
+  'APP-03': { need: ['webgl'], never: [] },
+  'APP-04': { need: ['webgl'], never: ['pinned'] },
+  'APP-05': { need: ['webgl'], never: ['pinned'] },
+  'APP-06': { need: ['game'], never: ['pinned'] },
+  'APP-07': { need: ['pinned', 'webgl'], never: [] },
+  'APP-08': { need: ['pinned', 'canvas'], never: [] },
+};
+const BUILDS = {
+  'APP-01': [['cold-cafe-brew-home', 'Cold Cafe Brew, built with APP-01'], ['harbor-home', 'Harbor Home Renovations, built with APP-01']],
+  'APP-02': [['cold-cafe-cinematic-home', 'Cold Cafe Brew (cinematic), built with APP-02'], ['saltline-home', 'Saltline Chocolate, built with APP-02']],
+  'APP-03': [['cold-cafe-showroom-home', 'Cold Cafe Brew (showroom), built with APP-03']],
+  'APP-04': [['cold-cafe-spline-home', 'Cold Cafe Brew (Spline), built with APP-04']],
+  'APP-07': [['aerocraft-home', 'AeroCraft, built with APP-07']],
+};
+const rows = items.map((it) => {
+  const code = it.title.slice(0, 6);
+  const sig = SIGNALS[code] ?? { need: [], never: [] };
+  return { ...it, code, name: it.title.slice(7), builds: BUILDS[code] ?? [], state: (c) => (sig.need.includes(c) ? 0 : sig.never.includes(c) ? 1 : 2) };
+});
+---
+<section class="ac" id={id} aria-labelledby={`${id}-title`} data-archetype="spotlight-bento" data-chart>
+  <div class="wrap">
+    <header class="ac__head">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 id={`${id}-title`}>{headline}</h2>
+      {subheadline && <p class="ac__lead">{subheadline}</p>}
+      <p class="ac__legend">
+        <span><i class="ac__mark ac__mark--0" aria-hidden="true"></i>{legend[0]}</span>
+        <span><i class="ac__mark ac__mark--1" aria-hidden="true"></i>{legend[1]}</span>
+        <span><i class="ac__mark ac__mark--2" aria-hidden="true"></i>{legend[2]}</span>
+      </p>
+    </header>
+
+    <div class="ac__cols" aria-hidden="true">
+      <span>Approach</span>
+      {COLS.map(([, label]) => <span class="ac__colname">{label}</span>)}
+      <span>Builds</span>
+    </div>
+    <ol class="ac__rows" data-asset="approach-strip">
+      {rows.map((r, i) => (
+        <li class:list={['ac__row', { 'is-open': i === 0 }]}>
+          <button type="button" class="ac__btn" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`${id}-panel-${i}`} id={`${id}-row-${i}`}>
+            <span class="ac__name"><span class="ac__code">{r.code}</span> <span class="ac__title">{r.name}</span></span>
+            <span class="ac__idea">{r.text}</span>
+            {COLS.map(([c, label]) => (
+              <span class="ac__cell"><i class={`ac__mark ac__mark--${r.state(c)}`} aria-hidden="true"></i><span class="sr-only">{label}: {legend[r.state(c)]}</span><span class="ac__cell-label" aria-hidden="true">{label}</span></span>
+            ))}
+            <span class="ac__builds">
+              {r.builds.length > 0 && <span class="ac__thumbs" aria-hidden="true">{r.builds.map(([f]) => <img src={`/showcase/${f}-thumb.jpg`} width="160" height="100" alt="" fetchpriority="low" decoding="async" />)}</span>}
+              <span class:list={['ac__meta', { 'is-none': r.builds.length === 0 }]}>{r.meta}</span>
+            </span>
+          </button>
+          <div class="ac__panel tape" data-motion="tape-strip-drag" id={`${id}-panel-${i}`} role="region" aria-labelledby={`${id}-row-${i}`} hidden={i !== 0} data-asset={i === 0 ? 'poster-seven' : undefined}>
+            {r.builds.length > 0
+              ? r.builds.map(([f, alt]) => <figure class="ac__shot" data-tilt data-plate style={`background-image:url(/showcase/${f}-thumb.jpg)`}><img src={`/showcase/${f}.jpg`} width="1440" height="900" alt={alt} loading="lazy" decoding="async" /></figure>)
+              : <div class="ac__dark"><p>{empty}</p></div>}
+          </div>
+        </li>
+      ))}
+    </ol>
+    {note && <p class="ac__note">{note}</p>}
+  </div>
+</section>
+
+<script>
+  import { warmImages } from '../../lib/warm.js';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-chart]')) {
+    warmImages(root);
+    const rows = [...root.querySelectorAll<HTMLElement>('.ac__row')];
+    const set = (row: HTMLElement, open: boolean) => {
+      row.classList.toggle('is-open', open);
+      row.querySelector('.ac__btn')!.setAttribute('aria-expanded', String(open));
+      (row.querySelector('.ac__panel') as HTMLElement).hidden = !open;
+    };
+    rows.forEach((row) => row.querySelector('.ac__btn')!.addEventListener('click', () => {
+      const open = !row.classList.contains('is-open');
+      rows.forEach((r) => set(r, r === row ? open : false));
+    }));
+    // The build screenshots rise into place as they come into view (the planned tape-strip entrance).
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.dataset.live = '';
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      }, { threshold: 0.2 });
+      root.querySelectorAll('[data-plate]').forEach((p) => io.observe(p));
+      root.querySelectorAll('.ac__btn').forEach((btn) => btn.addEventListener('click', () => requestAnimationFrame(() => root.querySelectorAll('.ac__panel:not([hidden]) [data-plate]').forEach((p) => io.observe(p)))));
+    }
+    // The glass-plate lean, as on Home: a few degrees with the pointer, never with reduced motion.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(pointer: fine)').matches) {
+      root.addEventListener('pointermove', (e) => {
+        // The faint light behind the chart follows the pointer.
+        root.style.setProperty('--mx', `${e.clientX}px`);
+        root.style.setProperty('--my', `${e.pageY - root.offsetTop}px`);
+        const shot = (e.target as HTMLElement).closest<HTMLElement>('[data-tilt]');
+        if (!shot) return;
+        const b = shot.getBoundingClientRect();
+        const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
+        shot.style.transform = `perspective(1200px) rotateY(${(x * 5).toFixed(2)}deg) rotateX(${(-y * 4).toFixed(2)}deg)`;
+      });
+      root.addEventListener('pointerout', (e) => {
+        const shot = (e.target as HTMLElement).closest<HTMLElement>('[data-tilt]');
+        if (shot && !shot.contains(e.relatedTarget as Node)) shot.style.transform = '';
+      });
+    }
+  }
+</script>
+
+<style>
+  .ac { position: relative; background: radial-gradient(640px circle at var(--mx, 75%) var(--my, 120px), rgba(236, 106, 79, 0.09), transparent 65%), var(--color-paper, #140d0b); color: var(--color-ink); padding-block: var(--s-9); scroll-margin-top: 6.5rem; }
+  .ac__head { display: grid; gap: var(--s-3); margin-bottom: var(--s-6); max-width: 52rem; }
+  .ac__head h2 { margin: 0; max-width: 20ch; }
+  .ac__lead { margin: 0; color: var(--color-muted); font-size: 1.0625rem; max-width: 58ch; }
+  .ac__legend { display: flex; flex-wrap: wrap; gap: var(--s-5); margin: var(--s-2) 0 0; font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
+  .ac__legend span { display: inline-flex; align-items: center; gap: 8px; }
+
+  /* The three marks: a filled dot needs, a dash never, a ring allows. */
+  .ac__mark { display: inline-block; flex: none; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; }
+  .ac__mark--0 { background: var(--color-signal); }
+  .ac__mark--1 { height: 2px; border-radius: 0; background: var(--color-muted); }
+  .ac__mark--2 { border: 2px solid var(--color-muted); opacity: 0.7; }
+
+  .ac__cols { display: none; }
+  .ac__rows { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--color-signal); }
+  .ac__row { border-bottom: 1px solid var(--color-rule); }
+  .ac__btn { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2) var(--s-3); padding-block: var(--s-4); }
+  .ac__btn:hover .ac__title, .ac__row.is-open .ac__title { color: var(--color-signal); }
+  .ac__btn:focus-visible { outline: 3px solid var(--color-signal); outline-offset: 2px; }
+  .ac__name { grid-column: 1 / -1; font: 700 var(--t-h3)/1.15 var(--font-display); }
+  .ac__code { color: var(--color-amber); font-variant-numeric: tabular-nums; margin-right: 6px; }
+  .ac__title { transition: color var(--dur-base); }
+  .ac__idea { grid-column: 1 / -1; color: var(--color-muted); max-width: 52ch; }
+  .ac__cell { display: inline-flex; align-items: center; gap: 6px; font: 700 0.75rem/1.2 var(--font-body); color: var(--color-muted); }
+  .ac__builds { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+  .ac__thumbs { display: flex; gap: 6px; }
+  .ac__thumbs img { width: 64px; height: 40px; object-fit: cover; object-position: top; display: block; border: 1px solid var(--color-rule); }
+  .ac__meta { font-size: 0.95rem; }
+  .ac__meta.is-none { font: 700 var(--t-label)/1.3 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-amber); }
+
+  .ac__panel { padding-bottom: var(--s-6); animation: ac-in 320ms var(--ease-out); }
+  .ac__panel[hidden] { display: none; }
+  .ac[data-live] .ac__shot:not(.is-in) { translate: 0 36px; scale: 0.97; }
+  .ac[data-live] .ac__shot { transition: translate 600ms var(--ease-out), scale 600ms var(--ease-out), transform 200ms var(--ease-out); }
+  .ac__shot { width: min(86%, 860px); margin: 0; background: var(--color-sunken) center top / cover no-repeat; transition: transform 200ms var(--ease-out); will-change: transform; }
+  .ac__shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--color-rule); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9); }
+  .ac__panel > .ac__shot:only-child { width: 100%; }
+  .ac__dark { width: 100%; display: grid; place-items: center; aspect-ratio: 16 / 7; max-width: 100%; background: #0b0705; border: 1px dashed var(--color-rule); }
+  .ac__dark p { margin: 0; font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-amber); }
+  .ac__note { margin: var(--s-6) 0 0; color: var(--color-muted); max-width: 70ch; font-size: 0.95rem; }
+  @keyframes ac-in { from { opacity: 0; transform: translateY(8px); } }
+
+  @media (min-width: 900px) {
+    .ac__cols, .ac__btn { display: grid; grid-template-columns: minmax(0, 4.2fr) repeat(4, minmax(0, 0.8fr)) minmax(0, 3fr); column-gap: var(--s-4); align-items: center; }
+    .ac__cols { padding-bottom: var(--s-2); font: 700 var(--t-label)/1.2 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); }
+    .ac__colname { text-align: center; }
+    .ac__name { grid-column: 1; grid-row: 1; }
+    .ac__idea { grid-column: 1; grid-row: 2; font-size: 0.95rem; }
+    .ac__cell { grid-row: 1 / span 2; justify-content: center; }
+    .ac__cell-label { display: none; }
+    .ac__builds { grid-column: 6; grid-row: 1 / span 2; }
+    .ac__shot { width: calc(50% - var(--s-5) / 2); }
+    .ac__panel > .ac__shot:only-child { width: min(100%, 860px); }
+    .ac__dark { aspect-ratio: 16 / 5; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ac__panel { animation: none; } .ac__shot { transition: none; } }
+</style>

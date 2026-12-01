@@ -1,0 +1,72 @@
+---
+// Accessible tabs with a glowing indicator that slides to the chosen tab. Each tab's content goes in a
+// named slot with the tab's id: <Tabs tabs={[{ id: 'build', label: 'Build' }]}><div slot="build">…</div></Tabs>
+// Arrow keys, Home and End move between tabs.
+// Props: tabs: [{ id, label }], label (the tab list's name).
+const { tabs = [], label = 'Tabs' } = Astro.props;
+const uid = `tabs-${Math.random().toString(36).slice(2, 8)}`;
+const panels = await Promise.all(tabs.map((t) => Astro.slots.render(t.id)));
+---
+<div class="tabs" data-tabs data-visual="tabs">
+  <div class="tabs__list" role="tablist" aria-label={label}>
+    {tabs.map((t, i) => (
+      <button class="tabs__tab" role="tab" type="button" id={`${uid}-tab-${t.id}`} aria-controls={`${uid}-panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t.label}</button>
+    ))}
+    <span class="tabs__ink" aria-hidden="true"></span>
+  </div>
+  {tabs.map((t, i) => (
+    <div class="tabs__panel" role="tabpanel" id={`${uid}-panel-${t.id}`} aria-labelledby={`${uid}-tab-${t.id}`} hidden={i !== 0} tabindex="0" set:html={panels[i]} />
+  ))}
+</div>
+
+<style>
+  /* Tabs share the button shape: slate type in capitals, a 2 px carbon border, the active tab filled with a
+     carbon-on-manila inversion; the sliding ink is a hard-edged plate, not a glowing pill. */
+  .tabs__list { position: relative; display: inline-flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.3rem; border-radius: var(--radius-sm, 2px); background: var(--surface-2, #E3DCCC); border: 2px solid var(--color-ink, #1B1714); }
+  .tabs__tab { all: unset; position: relative; z-index: 1; cursor: pointer; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 1.1rem; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink, #1B1714); transition: color var(--dur-base, 220ms); }
+  .tabs__tab[aria-selected='true'] { color: var(--color-paper, #F1EBDF); }
+  .tabs__tab:focus-visible { outline: 3px solid var(--color-ink, #1B1714); outline-offset: 3px; }
+  .tabs__ink { position: absolute; z-index: 0; top: var(--ink-y, 0.3rem); left: var(--ink-x, 0.3rem); width: var(--ink-w, 0); height: var(--ink-h, 44px); border-radius: 0; background: var(--color-ink, #1B1714); transition: left var(--dur-base, 220ms) var(--ease-out, ease-out), top var(--dur-base, 220ms) var(--ease-out, ease-out), width var(--dur-base, 220ms) var(--ease-out, ease-out), height var(--dur-base, 220ms) var(--ease-out, ease-out); }
+  /* Phone: the two tabs share the width, 56 px tall, labels wrap; the ink follows the chosen tab's own box. */
+  @media (max-width: 639px) {
+    .tabs__list { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; box-sizing: border-box; }
+    .tabs__tab { min-height: 56px; justify-content: center; text-align: center; padding: 0 0.5rem; font-size: 1.125rem; line-height: 1.05; }
+  }
+  .tabs__panel { margin-top: 1.25rem; animation: tabs-in var(--dur-base, 220ms) var(--ease-out, ease-out); }
+  .tabs__panel:focus-visible { outline: 3px solid var(--color-ink, #1B1714); outline-offset: 4px; border-radius: var(--radius-md, 6px); }
+  @keyframes tabs-in { from { transform: translateY(6px); } }
+  @media (prefers-reduced-motion: reduce) { .tabs__ink { transition: none; } .tabs__panel { animation: none; } }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
+    const list = root.querySelector<HTMLElement>('.tabs__list')!;
+    const tabs = [...list.querySelectorAll<HTMLButtonElement>('.tabs__tab')];
+    const panels = [...root.querySelectorAll<HTMLElement>(':scope > .tabs__panel')];
+    const ink = () => {
+      const t = tabs.find((x) => x.getAttribute('aria-selected') === 'true')!;
+      list.style.setProperty('--ink-x', `${t.offsetLeft}px`);
+      list.style.setProperty('--ink-w', `${t.offsetWidth}px`);
+      list.style.setProperty('--ink-y', `${t.offsetTop}px`);
+      list.style.setProperty('--ink-h', `${t.offsetHeight}px`);
+    };
+    const select = (i: number, focus = true) => {
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+      panels.forEach((p, k) => (p.hidden = k !== i));
+      if (focus) tabs[i].focus();
+      ink();
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => select(i, false)));
+    list.addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      if (i < 0) return;
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      select((to + tabs.length) % tabs.length);
+    });
+    ink();
+    addEventListener('resize', ink, { passive: true });
+    document.fonts?.ready.then(ink);
+  }
+</script>

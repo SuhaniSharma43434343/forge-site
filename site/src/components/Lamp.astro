@@ -1,0 +1,17 @@
+---
+// One gate lamp on its own, for the end of a track or a plate. With motion="lamp-light" it lights
+// (and lights the matching gate in every lamp row) once it is 60 per cent in view.
+// Props: gate (1 to 7, shown as its code), lit, size ("sm" | "md" | "lg"), code (show the code),
+// motion (false to keep it still), class.
+const { gate = 1, lit = false, size = 'md', code = true, motion = false, class: extra = '' } = Astro.props;
+---
+<span
+  class:list={['lamp', `lamps--${size}`, extra]}
+  data-gate={gate}
+  data-lit={lit ? 'true' : 'false'}
+  data-motion={motion ? 'lamp-light' : undefined}
+>
+  <span class="lamp__box" aria-hidden="true"></span>
+  {code ? <span class="lamp__code">B{gate}</span> : <span class="sr-only">B{gate}</span>}
+  <span class="sr-only lamp__state">{lit ? 'passed' : 'pending'}</span>
+</span>

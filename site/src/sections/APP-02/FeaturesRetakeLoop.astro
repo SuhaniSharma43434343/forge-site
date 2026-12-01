@@ -1,0 +1,180 @@
+---
+// Features re-take loop (features-retake-loop), archetype custom: the repair cycle drawn as a loop of
+// film strip in slate and ink on paper. Four take slates S1 to S4 sit at the corners of a square-cornered
+// rectangle of strip (S1 bottom left, then clockwise: S2 top left, S3 top right, S4 bottom right); the
+// strip returns from S4 to S1 along the bottom and the exit runs right from S4 into a 'passed' frame mark
+// that fills when the APPROVED stamp lands on it (src/lib/motion.js stamp-drop). The strip enters from the
+// left edge (track-draw). Phone: the takes stack on the left strip with a return line at the right.
+// Layers: back = paper, grain; mid = the loop and slates; front = h2 with the track through its last
+// word, the stamp and the qa-report.md line. Props (src/copy.json): id, eyebrow, headline, subheadline,
+// items [{ title, text, meta }], body [], note.
+import FrameStrip from '../../components/FrameStrip.astro';
+import Stamp from '../../components/Stamp.astro';
+import Track from '../../components/Track.astro';
+
+const { id = 'features-retake-loop', eyebrow, headline = '', subheadline, items = [], body = [], note } = Astro.props;
+// Backtick spans in the copy become <code>, so the visible text carries no backticks.
+const md = (s = '') => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/`([^`]+)`/g, '<code>$1</code>');
+---
+<section class="section section--paper section--crop grain ft-rl" id={id} aria-labelledby={`${id}-title`} data-archetype="custom">
+  <div class="ft-rl__edge" data-asset="track-diagram"><FrameStrip steel end draw={false} /></div>
+
+  <div class="wrap wrap--stage ft-rl__grid">
+    <div class="ft-rl__copy">
+      {eyebrow && <p class="label">{eyebrow}</p>}
+      <div class="ft-rl__title">
+        <h2 id={`${id}-title`}>{headline}</h2>
+        <div class="ft-rl__track" data-asset="track-diagram"><Track steel end /></div>
+      </div>
+      {subheadline && <p class="lead" set:html={md(subheadline)} />}
+      {body.map((line) => <p class="ft-rl__handover">{line}</p>)}
+      {note && <p class="ft-rl__note">{note}</p>}
+    </div>
+
+    <div class="ft-rl__loop" data-asset="repair-loop-diagram">
+      <div class="ft-rl__entry" aria-hidden="true"><Track steel /></div>
+      <div class="ft-rl__frame">
+        <span class="ft-rl__band" aria-hidden="true"></span>
+        <svg class="ft-rl__arrow ft-rl__arrow--l" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3L21 15H15V21H9V15H3Z" fill="var(--color-paper)" /></svg>
+        <svg class="ft-rl__arrow ft-rl__arrow--t" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M21 12L9 21V15H3V9H9V3Z" fill="var(--color-paper)" /></svg>
+        <svg class="ft-rl__arrow ft-rl__arrow--r" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 21L3 9H9V3H15V9H21Z" fill="var(--color-paper)" /></svg>
+        <svg class="ft-rl__arrow ft-rl__arrow--b" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 12L15 3V9H21V15H15V21Z" fill="var(--color-paper)" /></svg>
+
+        <ol class="ft-rl__takes">
+          {items.map((item) => (
+            <li class="ft-rl__take">
+              <span class="chip" data-asset="source-chip">{item.meta}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ol>
+
+        <span class="ft-rl__exit" aria-hidden="true"></span>
+        <span class="ft-rl__passed" data-asset="gate-lamp-set" data-motion="lamp-light" aria-hidden="true"></span>
+      </div>
+      <div class="ft-rl__stamp">
+        <span data-asset="stamp-mark"><Stamp gate="PASSED" rot={4} on="view" /></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { reducedMotion } from '../../lib/motion.js';
+
+  // The passed frame mark fills when the APPROVED stamp lands on it; under reduced motion it is filled.
+  for (const loop of document.querySelectorAll<HTMLElement>('.ft-rl__loop')) {
+    const mark = loop.querySelector<HTMLElement>('.ft-rl__passed');
+    if (!mark) continue;
+    if (reducedMotion()) mark.dataset.lit = 'true';
+    else loop.addEventListener('forge:stamp', () => (mark.dataset.lit = 'true'), { once: true });
+  }
+</script>
+
+<style>
+  .ft-rl { --band: 36px; --exit-pad: 150px; z-index: 0; }
+  .ft-rl__edge { position: absolute; inset-block: 0; left: 0; width: var(--strip-w); z-index: 0; pointer-events: none; }
+  .ft-rl__grid { position: relative; z-index: 1; display: grid; gap: var(--s-8); padding-left: var(--s-5); }
+  .ft-rl__title { position: relative; margin-top: var(--s-3); }
+  .ft-rl__title h2 { position: relative; z-index: 1; margin: 0 0 var(--s-5); }
+  .ft-rl__track { display: none; }
+  .ft-rl__handover { max-width: 44ch; }
+  .ft-rl__note { max-width: 44ch; margin-top: var(--s-5); font-size: var(--t-label); line-height: 1.6; color: var(--color-secondary); }
+
+  .ft-rl__loop { position: relative; padding: 0 0 var(--s-9); }
+  .ft-rl__entry { display: none; }
+  .ft-rl__frame { position: relative; }
+  .ft-rl__band, .ft-rl__exit { display: none; }
+  .ft-rl__arrow { display: none; }
+  .ft-rl__takes { position: relative; display: grid; gap: var(--s-4); margin: 0; padding: 0 var(--s-8) 0 0; list-style: none; }
+  .ft-rl__takes::before {
+    content: ""; position: absolute; right: 12px; top: 24px; bottom: calc(var(--s-6) * -1); width: 24px;
+    border: 2px solid var(--color-ink); border-left: 0; border-bottom: 0; pointer-events: none;
+  }
+  .ft-rl__takes::after {
+    content: ""; position: absolute; right: 30px; top: 16px; border: 8px solid transparent; border-right: 12px solid var(--color-ink); border-left: 0; pointer-events: none;
+  }
+  .ft-rl__take {
+    position: relative; padding: var(--s-5) var(--s-4) var(--s-4); background: var(--color-surface); color: var(--color-ink);
+    outline: 2px solid var(--color-ink); outline-offset: -2px; display: grid; gap: var(--s-2); align-content: start; --chip-fg: var(--color-secondary);
+  }
+  .ft-rl__take::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px;
+    background: repeating-linear-gradient(115deg, var(--color-ink) 0 12px, var(--color-surface) 12px 24px);
+  }
+  .ft-rl__take .chip { justify-self: start; margin-top: var(--s-2); }
+  .ft-rl__take h3 { margin: 0; font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.5rem); }
+  .ft-rl__take p { margin: 0; font-size: 1rem; line-height: 1.45; }
+
+  .ft-rl__passed {
+    display: block; width: 40px; height: 40px; margin: var(--s-6) 0 0 auto; margin-right: 4px;
+    background: var(--color-accent); box-shadow: inset 0 0 0 2px var(--color-ink);
+  }
+  html[data-motion="on"] .ft-rl__passed:not([data-lit="true"]) { background: var(--color-paper); }
+  .ft-rl__stamp { position: relative; display: flex; justify-content: flex-end; margin-top: calc(var(--s-5) * -1); z-index: 2; }
+
+  @media (min-width: 640px) {
+    .ft-rl__grid { padding-left: var(--s-7); }
+    .ft-rl__loop { max-width: 46rem; }
+  }
+  @media (min-width: 1024px) {
+    .ft-rl { padding-block: var(--s-10); }
+    .ft-rl__edge { display: none; }
+    .ft-rl__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-left: 0; align-items: start; }
+    .ft-rl__copy { grid-column: 1 / span 4; }
+    .ft-rl__title h2 { margin-bottom: var(--s-6); }
+    .ft-rl__track { display: block; position: absolute; z-index: 0; left: 0; right: calc(var(--gutter) * -1); bottom: calc(var(--t-h2) * 0.08); color: var(--color-secondary); pointer-events: none; }
+
+    .ft-rl__loop { grid-column: 5 / -1; max-width: none; margin-right: calc(var(--margin) * -1); padding: 0 130px var(--exit-pad) 0; }
+    .ft-rl__entry { display: block; position: absolute; right: 100%; bottom: calc(var(--exit-pad) + 6px); width: 100vw; color: var(--color-secondary); pointer-events: none; }
+    .ft-rl__frame { padding: calc(var(--band) + var(--s-4)); }
+    .ft-rl__band, .ft-rl__exit { display: block; position: absolute; box-sizing: border-box; pointer-events: none; }
+    /* The strip: a slate band 36 px thick round the rectangle, ink edges, punched holes on both edges. */
+    .ft-rl__band {
+      inset: 0; border: var(--band) solid var(--color-secondary);
+      box-shadow: 0 0 0 2px var(--color-ink), inset 0 0 0 2px var(--color-ink);
+    }
+    .ft-rl__band::before, .ft-rl__band::after { content: ""; position: absolute; pointer-events: none; }
+    .ft-rl__band::before {
+      inset: calc(var(--band) * -1 + 6px);
+      background:
+        repeating-linear-gradient(to right, var(--color-paper) 0 8px, transparent 8px var(--tick)) 0 0 / 100% 6px no-repeat,
+        repeating-linear-gradient(to right, var(--color-paper) 0 8px, transparent 8px var(--tick)) 0 100% / 100% 6px no-repeat,
+        repeating-linear-gradient(to bottom, var(--color-paper) 0 8px, transparent 8px var(--tick)) 0 0 / 6px 100% no-repeat,
+        repeating-linear-gradient(to bottom, var(--color-paper) 0 8px, transparent 8px var(--tick)) 100% 0 / 6px 100% no-repeat;
+    }
+    .ft-rl__band::after {
+      inset: -6px -6px;
+      background:
+        repeating-linear-gradient(to right, var(--color-paper) 0 8px, transparent 8px var(--tick)) 0 0 / 100% 6px no-repeat,
+        repeating-linear-gradient(to right, var(--color-paper) 0 8px, transparent 8px var(--tick)) 0 100% / 100% 6px no-repeat,
+        repeating-linear-gradient(to bottom, var(--color-paper) 0 8px, transparent 8px var(--tick)) 0 0 / 6px 100% no-repeat,
+        repeating-linear-gradient(to bottom, var(--color-paper) 0 8px, transparent 8px var(--tick)) 100% 0 / 6px 100% no-repeat;
+    }
+    .ft-rl__exit {
+      left: 100%; bottom: 0; width: 70px; height: var(--band); margin-left: 2px;
+      background: var(--color-secondary); box-shadow: 0 0 0 2px var(--color-ink);
+    }
+    .ft-rl__arrow { display: block; position: absolute; z-index: 1; }
+    .ft-rl__arrow--l { left: calc((var(--band) - 24px) / 2); top: 50%; margin-top: -12px; }
+    .ft-rl__arrow--t { top: calc((var(--band) - 24px) / 2); left: 50%; margin-left: -12px; }
+    .ft-rl__arrow--r { right: calc((var(--band) - 24px) / 2); top: 50%; margin-top: -12px; }
+    .ft-rl__arrow--b { bottom: calc((var(--band) - 24px) / 2); left: 50%; margin-left: -12px; }
+
+    /* Takes: S1 bottom left, S2 top left, S3 top right, S4 bottom right (clockwise round the loop). */
+    .ft-rl__takes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); padding: 0; }
+    .ft-rl__takes::before, .ft-rl__takes::after { display: none; }
+    .ft-rl__take:nth-child(1) { grid-column: 1; grid-row: 2; }
+    .ft-rl__take:nth-child(2) { grid-column: 1; grid-row: 1; }
+    .ft-rl__take:nth-child(3) { grid-column: 2; grid-row: 1; }
+    .ft-rl__take:nth-child(4) { grid-column: 2; grid-row: 2; }
+
+    .ft-rl__passed { position: absolute; left: calc(100% + 76px); bottom: -2px; margin: 0; }
+    .ft-rl__stamp { position: absolute; right: 4px; bottom: calc(var(--exit-pad) - 94px); margin: 0; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .ft-rl__takes { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-right: 0; }
+    .ft-rl__takes::before, .ft-rl__takes::after { display: none; }
+  }
+</style>

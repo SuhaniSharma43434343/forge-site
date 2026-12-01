@@ -1,0 +1,79 @@
+---
+// A conversation between the operator and Forge (operator, 2026-11-14: "a person and a robot/harness
+// explaining those one by one"). The operator is a real Pexels clip still, a man at his computer seen
+// from behind; Forge is a real still of a projector mechanism, the machine that runs the film. Each
+// exchange arrives as it enters the view, the question first and the answer after a beat. Every word is
+// in the HTML and visible without script or with reduced motion.
+// Props: speakers [operator, forge], items [{ title, text, meta?, source? }], sourceLabel, idPrefix.
+const { speakers = ['You, the operator', 'Forge'], items = [], sourceLabel = '', idPrefix = 'q', showTopic = true } = Astro.props;
+---
+<ol class="dlg" data-dialogue>
+  {items.map((it, i) => (
+    <li class="dlg__ex" id={`${idPrefix}-${i}`} data-q={`${it.title} ${it.text}`.toLowerCase()}>
+      <div class="dlg__line dlg__line--q">
+        <span class="dlg__face dlg__face--op" data-asset="questions-faces" aria-hidden="true"><img src="/media/posters/creator-desk-8888780-thumb.jpg" width="96" height="96" alt="" loading="lazy" decoding="async" /></span>
+        <div class="dlg__bubble">
+          <p class="dlg__who">{speakers[0]}{showTopic && it.meta && <span class="dlg__topic">{it.meta}</span>}</p>
+          <p class="dlg__q">{it.title}</p>
+        </div>
+      </div>
+      <div class="dlg__line dlg__line--a">
+        <div class="dlg__bubble">
+          <p class="dlg__who">{speakers[1]}</p>
+          {it.meta === 'Not decided yet' && <span class="dlg__tag">PENDING</span>}
+          <p class="dlg__a">{it.text}</p>
+          {it.source && <p class="dlg__src">{sourceLabel ? `${sourceLabel}: ` : ''}{it.source}</p>}
+        </div>
+        <span class="dlg__face dlg__face--forge" aria-hidden="true"><img src="/media/posters/projector-mechanism-856593-thumb.jpg" width="96" height="96" alt="" loading="lazy" decoding="async" /></span>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<script>
+  // One by one: an exchange is marked in when a third of it is in view. Without IntersectionObserver, or
+  // with reduced motion, nothing is held back.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      // An exchange already scrolled past (a fast scroll can skip it in one frame) counts as shown too.
+      for (const e of entries) if ((e.isIntersecting && e.intersectionRatio >= 0.3) || e.boundingClientRect.top < 0) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }, { threshold: [0, 0.35] });
+    for (const list of document.querySelectorAll<HTMLElement>('[data-dialogue]')) {
+      list.dataset.live = '';
+      list.querySelectorAll('.dlg__ex').forEach((ex) => io.observe(ex));
+    }
+  }
+</script>
+
+<style>
+  .dlg { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-7); }
+  .dlg__ex { display: grid; gap: var(--s-3); scroll-margin-top: 7rem; }
+  .dlg__line { display: flex; align-items: flex-end; gap: var(--s-3); }
+  .dlg__line--a { justify-content: flex-end; padding-left: clamp(0px, 8vw, 120px); }
+  .dlg__line--q { padding-right: clamp(0px, 12vw, 200px); }
+  .dlg__face { flex: none; position: relative; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; border: 2px solid var(--color-rule); }
+  /* Cropped in on the subject (media review, 2026-11-14): the person at the desk, the projector's lit gate. */
+  .dlg__face img { position: absolute; width: 330%; height: auto; max-width: none; left: -118%; top: -40%; }
+  .dlg__face--forge img { width: 260%; left: -100%; top: -48%; }
+  .dlg__face--forge { border-color: var(--color-amber); }
+  .dlg__bubble { min-width: 0; padding: var(--s-4) var(--s-5); border-radius: 18px 18px 18px 4px; background: var(--color-raised, #1f1815); }
+  .dlg__line--a .dlg__bubble { border-radius: 18px 18px 4px 18px; background: #f2e6da; color: #1b1310; max-width: 62ch; }
+  .dlg__who { margin: 0 0 6px; font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
+  .dlg__line--a .dlg__who { color: #8a4a2c; }
+  .dlg__topic { margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--color-rule); color: var(--color-amber); }
+  .dlg__q { margin: 0; font: 700 clamp(1.15rem, 1rem + 0.6vw, 1.5rem)/1.25 var(--font-display); }
+  .dlg__a { margin: 0; font-size: 1.0625rem; line-height: 1.6; }
+  .dlg__src { margin: var(--s-3) 0 0; padding-top: var(--s-2); border-top: 1px solid rgba(27, 19, 16, 0.18); font: 700 0.75rem/1.3 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: #6b5547; }
+  .dlg__tag { display: inline-block; margin-bottom: var(--s-2); padding: 4px 8px; border-radius: 3px; background: var(--color-amber); color: #1b1310; font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.14em; }
+
+  /* One by one. */
+  /* Held back with a clip, not opacity, so a contrast check never reads half-faded text. */
+  .dlg[data-live] .dlg__line { transition: clip-path 420ms var(--ease-out), transform 420ms var(--ease-out); }
+  .dlg[data-live] .dlg__ex:not(.is-in) .dlg__line { clip-path: inset(0 0 100% 0); transform: translateY(14px); }
+  .dlg[data-live] .dlg__ex.is-in .dlg__line--a { transition-delay: 520ms; }
+
+  @media (max-width: 639px) {
+    .dlg__face { width: 36px; height: 36px; }
+    .dlg__line--a, .dlg__line--q { padding: 0; }
+  }
+</style>

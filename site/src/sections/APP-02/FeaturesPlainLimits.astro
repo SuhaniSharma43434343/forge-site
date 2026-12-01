@@ -1,0 +1,109 @@
+---
+// Features plain limits (features-plain-limits), archetype editorial-split-overlap: two columns on the
+// dark ground. Left, columns 1 to 5: the claims Forge will not make, each in Heading 3 with a 4 px paper
+// strike line that draws through it and runs past the text on both sides. Right, columns 6 to 12, dropped
+// 64 px: the stated limits as ledger entries with codes L1 to L6 and sources. A heavy 4 px paper rule
+// bleeds off both edges above the columns; the h2 sits over the frame-counter strip. Stacked on a phone.
+// The items split on their meta: "Not claimed" is a struck claim, anything else is a limit.
+// Props (src/copy.json): id, eyebrow, headline, subheadline, items [{ title, text, meta }], note.
+import FrameStrip from '../../components/FrameStrip.astro';
+
+const { id = 'features-plain-limits', eyebrow, headline = '', subheadline, items = [], note } = Astro.props;
+const claims = items.filter((item) => item.meta === 'Not claimed');
+const limits = items.filter((item) => item.meta !== 'Not claimed');
+// Backtick spans in the copy become <code>, so the visible text carries no backticks.
+const md = (s = '') => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/`([^`]+)`/g, '<code>$1</code>');
+---
+<section class="section section--enamel section--crop mesh-bg grain ft-pl" id={id} aria-labelledby={`${id}-title`} data-archetype="editorial-split-overlap">
+  <div class="ft-pl__edge" data-asset="track-diagram"><FrameStrip steel /></div>
+  <svg class="ft-pl__mark" data-visual="struck-frame" viewBox="0 0 160 100" width="160" height="100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+    <rect x="4" y="4" width="152" height="92" /><rect x="16" y="16" width="128" height="68" stroke-width="1" />
+    <path d="M0 50h160" stroke-width="4" />
+  </svg>
+
+  <div class="wrap wrap--stage ft-pl__inner">
+    <header class="ft-pl__head">
+      {eyebrow && <p class="label">{eyebrow}</p>}
+      <h2 id={`${id}-title`}>{headline}</h2>
+      {subheadline && <p class="lead">{subheadline}</p>}
+    </header>
+  </div>
+
+  <span class="rule ft-pl__rule" data-motion="track-draw" data-scrub-css aria-hidden="true"></span>
+
+  <div class="wrap wrap--stage ft-pl__cols">
+    <ul class="ft-pl__claims">
+      {claims.map((item) => (
+        <li class="ft-pl__claim">
+          <h3><span class="strike" data-motion="strike-draw" data-asset="strike-rule">{item.title}</span></h3>
+          <p>{item.text}</p>
+          <span class="chip" data-asset="source-chip">{item.meta}</span>
+        </li>
+      ))}
+    </ul>
+
+    <ul class="ft-pl__limits">
+      {limits.map((item, i) => (
+        <li class="ft-pl__slip" style={`--tilt: ${[-0.8, 0.6, -0.4, 0.9, -0.6, 0.5][i % 6]}deg`}>
+          <span class="chip" data-asset="source-chip">{item.meta}</span>
+          <h3>{item.title}</h3>
+          <p set:html={md(item.text)} />
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  {note && <div class="wrap wrap--stage"><p class="ft-pl__note">{note}</p></div>}
+</section>
+
+<style>
+  .ft-pl { overflow-x: clip; --ledger-code: 11rem; }
+  .ft-pl__mark { position: absolute; z-index: 0; right: var(--s-6); top: var(--s-9); width: min(26vw, 16rem); height: auto; color: var(--color-secondary); opacity: 0.6; pointer-events: none; }
+  @media (max-width: 1023px) { .ft-pl__mark { display: none; } }
+  .ft-pl__edge { position: absolute; inset-block: 0; left: 0; width: var(--strip-w); z-index: 0; pointer-events: none; }
+  .ft-pl__inner, .ft-pl__cols { position: relative; z-index: 1; padding-left: var(--s-5); }
+  .ft-pl__head { margin-bottom: var(--s-7); }
+  .ft-pl__head h2 { max-width: 16ch; margin-top: var(--s-3); }
+  .ft-pl__head .lead { max-width: 40rem; }
+  .ft-pl__rule { position: relative; z-index: 1; display: block; height: 4px; width: 100%; background: var(--color-paper); margin-bottom: var(--s-7); }
+
+  .ft-pl__claims { display: grid; gap: var(--s-7); margin: 0 0 var(--s-8); padding: 0 var(--s-6) 0 var(--s-6); list-style: none; }
+  .ft-pl__claim { display: grid; gap: var(--s-2); justify-items: start; }
+  .ft-pl__claim h3 { margin: 0; }
+  .ft-pl__claim p { margin: 0; }
+  /* The limits are raised manila paper slips, overlapped by 16 px and tilted at most 1 degree. */
+  .ft-pl__limits { display: grid; margin: 0; padding: 0; list-style: none; }
+  .ft-pl__slip {
+    position: relative; display: grid; gap: var(--s-2); justify-items: start;
+    padding: var(--s-5); background: var(--surface-1); color: var(--color-ink); --chip-fg: var(--color-muted);
+    /* A torn-corner slip: the cut is a clip-path and the shadow a drop-shadow on the stack, so the slips are paper, not boxed cards. */
+    clip-path: polygon(0 0, calc(100% - var(--cut, 14px)) 0, 100% var(--cut, 14px), 100% 100%, 0 100%);
+    transform: rotate(var(--tilt, 0deg));
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .ft-pl__limits { filter: drop-shadow(0 6px 10px rgba(27, 23, 20, 0.28)); }
+  .ft-pl__slip + .ft-pl__slip { margin-top: -16px; }
+  .ft-pl__slip:hover { transform: rotate(0deg) translateY(-3px); z-index: 1; }
+  .ft-pl__slip h3 { margin: 0; font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem); }
+  .ft-pl__slip p { margin: 0; }
+  .ft-pl__note { position: relative; z-index: 1; max-width: 56ch; margin: var(--s-8) 0 0; padding-left: var(--s-5); font-size: var(--t-label); line-height: 1.6; }
+
+  @media (min-width: 640px) {
+    .ft-pl__inner, .ft-pl__cols, .ft-pl__note { padding-left: var(--s-7); }
+    .ft-pl__claims { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--gutter); }
+  }
+  @media (min-width: 1024px) {
+    .ft-pl { padding-block: var(--s-10); }
+    .ft-pl__inner, .ft-pl__cols, .ft-pl__note { padding-left: 0; }
+    .ft-pl__cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .ft-pl__claims { grid-column: 1 / span 5; grid-template-columns: minmax(0, 1fr); margin: 0; padding-left: var(--s-6); }
+    .ft-pl__limits { grid-column: 6 / -1; margin-top: var(--s-8); margin-right: calc(var(--margin) * -0.5); }
+    .ft-pl__claims { margin-left: calc(var(--margin) * -0.5); }
+    .ft-pl__claim h3 { font-size: clamp(2rem, 1.2rem + 2.4vw, 3.25rem); }
+  }
+  @media (max-width: 639px) {
+    .ft-pl__claims { padding-inline: var(--s-4); }
+    .ft-pl__slip + .ft-pl__slip { margin-top: -8px; }
+    .ft-pl__claim h3 { font-size: clamp(2rem, 9vw, 2.5rem); }
+  }
+</style>

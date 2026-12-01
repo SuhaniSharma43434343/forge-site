@@ -1,0 +1,55 @@
+---
+// The footer (archetype custom, design/section-plan.json chrome.footer): the end credits of the film on the
+// same warm-black ground, a designed part of the site and not a copyright line. The FORGE wordmark with its
+// red lamp square overlaps the credits' 1 px top hairline by 4 px; below it the real facts as credit lines
+// (from src/copy.json "footer".tagline), the links (footer.columns: Home, Features, then Join the waitlist as
+// the one underlined red text link), the contact and legal line exactly as copy.json gives it, and the
+// media-credit line (assets/evidence/media.md). A real clip of the film reel winding is cropped by the
+// lower-right corner and plays only while in view (poster is the still). The very last credit is FORGE at
+// poster scale, cropped by the bottom edge, drawn here once. No social icons, no invented legal text.
+import copy from '../copy.json';
+import site from '../site.json';
+
+const { tagline = '', contact = [], columns = [], legal } = copy.footer;
+const word = String(site.name).split(' ')[0].toUpperCase();
+const facts = String(tagline).split(/(?<=\.)\s+/).filter(Boolean);
+const links = columns.flatMap((col) => col.links);
+const last = links.length - 1;
+---
+<footer class="site-footer mesh-bg radial-light grain on-enamel" data-archetype="custom" data-motion="credits-roll" style="--light-x: 12%; --light-y: 85%; --light-size: 50%">
+  <div class="site-footer__reel" aria-hidden="true">
+    <video muted loop playsinline preload="none" data-poster="/media/posters/reel-winding-4292567.jpg" data-inview-video>
+      <source src="/media/video/reel-winding-4292567.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="wrap wrap--stage site-footer__top">
+    <div class="site-footer__credits">
+      <div class="site-footer__brand">
+        <span class="site-footer__lamp" aria-hidden="true"></span>
+        <span class="site-footer__name">{word}</span>
+      </div>
+      {facts.length > 0 && (
+        <ul class="site-footer__facts">
+          {facts.map((fact) => <li>{fact}</li>)}
+        </ul>
+      )}
+      <ul class="site-footer__links">
+        {links.map((link, i) => (
+          <li><a class:list={[i === last && 'site-footer__join']} href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+      <div class="site-footer__notes">
+        {contact.length > 0 && (
+          <ul>
+            {contact.map((line) => <li>{line}</li>)}
+          </ul>
+        )}
+        {legal && <p>{legal}</p>}
+        <p>Footage and photographs are from Pexels (Pexels License, free for commercial use), credited here anyway. The site screenshots are Forge's own builds from sample briefs.</p>
+      </div>
+    </div>
+  </div>
+  <div class="site-footer__poster" aria-hidden="true">
+    <span class="site-footer__word" data-motion="footer-rise">{word}</span>
+  </div>
+</footer>

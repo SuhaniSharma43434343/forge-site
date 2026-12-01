@@ -1,0 +1,122 @@
+---
+// "Count what Forge can prove": the counter band. Four counted figures (16, 14, 150 with KB at slate size,
+// 6) in the display face at up to about 9 rem, each filled with a light gradient from manila to taupe,
+// stand on a stepped baseline that rises to the right (0, 24, 48 and 72 px), divided by 1 px taupe
+// vertical hairlines, not boxed. The first figure bleeds 6 per cent off the left edge and the 150 is the
+// widest column, so the row reads as stepped film. Under each figure sit its Heading 3 title, one
+// sentence and a source chip. Each number is set at its final value in the HTML (the figure is aria-hidden
+// and the title carries the fact); its baseline rule draws in as the band scrolls in. The ground is
+// warm carbon with the projector wash in the lower left and a band of manila-brown light along the top
+// edge that slides across once. The band overlaps the section above by 48 px.
+// The figure is the first part of the item's meta ("150 KB · brief"); the chip keeps the whole string.
+// Props: id, eyebrow, headline, subheadline, items, note.
+import FrameStrip from '../../components/FrameStrip.astro';
+import Lamps from '../../components/Lamps.astro';
+
+const { id = 'home-advantages', eyebrow, headline, subheadline, items = [], note } = Astro.props;
+const figure = (meta) => {
+  const [num, ...unit] = String(meta ?? '').split(' · ')[0].split(' ');
+  return { num, unit: unit.join(' ') };
+};
+---
+<section class="section section--enamel mesh-bg grain adv" id={id} aria-labelledby={`${id}-title`} data-archetype="counter-band">
+  <div class="adv__strip" data-asset="track-diagram" aria-hidden="true"><FrameStrip steel /></div>
+  <span class="adv__light" aria-hidden="true"></span>
+
+  <div class="wrap wrap--stage adv__wrap">
+    <header class="adv__head">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 id={`${id}-title`}>{headline}</h2>
+      {subheadline && <p class="lead">{subheadline}</p>}
+      <div class="adv__lamps" data-asset="gate-lamp-set"><Lamps size="sm" codes={false} /></div>
+    </header>
+  </div>
+
+  <ol class="adv__list" data-visual="counter-band">
+    {items.map((item, i) => {
+      const fig = figure(item.meta);
+      return (
+        <li class="adv__item" style={`--step: ${i * 24}px`}>
+          <span class="adv__fig" aria-hidden="true">
+            <span class="adv__num">{fig.num}</span>
+            {fig.unit && <span class="adv__unit">{fig.unit}</span>}
+          </span>
+          <span class="adv__rule" aria-hidden="true" data-motion="track-draw"></span>
+          <div class="adv__text">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            <span class="chip" data-asset="source-chip">{item.meta}</span>
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+
+  <div class="wrap wrap--stage adv__wrap">
+    {note && <p class="section-note adv__note">{note}</p>}
+  </div>
+</section>
+
+<style>
+  .adv {
+    z-index: 3;
+    margin-top: calc(var(--s-7) * -1);
+    padding-top: calc(var(--pad-dense) + var(--s-7));
+    padding-bottom: calc(var(--pad-dense) + var(--s-7));
+    overflow-x: clip;
+    background-image: radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--color-wash) 40%, transparent) 0%, transparent 62%);
+  }
+  .adv__strip { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  /* The band of manila-brown light along the top edge, sliding across once. */
+  .adv__light {
+    position: absolute; z-index: 0; left: 0; right: 0; top: 0; height: var(--s-9); pointer-events: none;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--color-wash) 55%, transparent), transparent);
+  }
+  html[data-motion="on"] .adv__light { animation: adv-light 1.4s var(--ease-out) both; }
+  @keyframes adv-light { from { transform: translateX(-30%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  .adv__wrap { position: relative; z-index: 1; }
+  .adv__head { margin-bottom: var(--s-8); }
+  .adv__head h2 { max-width: 14ch; color: var(--color-paper); }
+  .adv__head .lead { margin-bottom: var(--s-4); color: var(--color-paper); }
+  .adv__lamps { color: var(--color-paper); }
+
+  .adv__list { position: relative; z-index: 1; margin: 0; padding: 0 var(--margin) 0 calc(var(--strip-w) + var(--s-5)); list-style: none; display: grid; gap: var(--s-8); }
+  .adv__item { position: relative; display: grid; row-gap: var(--s-3); }
+  .adv__fig {
+    display: flex; align-items: baseline; gap: var(--s-2); white-space: nowrap; font-variant-numeric: tabular-nums;
+    margin-left: calc(var(--s-3) * -1);
+  }
+  .adv__item:first-child .adv__fig { margin-left: 0; }
+  .adv__num {
+    font: 700 4.5rem/0.85 var(--font-display); letter-spacing: -0.02em; padding-right: 0.04em;
+    color: var(--color-paper);
+    background: linear-gradient(to bottom, var(--color-paper) 15%, var(--color-secondary) 100%);
+    -webkit-background-clip: text; background-clip: text;
+  }
+  @supports (-webkit-background-clip: text) or (background-clip: text) { .adv__num { -webkit-text-fill-color: transparent; color: transparent; } }
+  .adv__unit { font: 700 var(--t-label)/1 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-paper); }
+  .adv__rule { display: block; height: 1px; background: var(--color-secondary); transform-origin: 0 50%; }
+  .adv__text h3 { margin-bottom: var(--s-3); color: var(--color-paper); font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem); }
+  .adv__text p { color: var(--color-paper); margin-bottom: var(--s-3); font-size: 1.0625rem; }
+  .adv__note { margin-top: var(--s-8); color: var(--color-paper); max-width: 64ch; }
+
+  @media (min-width: 640px) {
+    .adv__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-7); row-gap: var(--s-9); padding-inline: calc(var(--strip-w) + var(--s-6)) var(--margin); }
+    .adv__item:nth-child(even) { transform: translateY(calc(var(--step) * -1)); }
+    .adv__num { font-size: 6rem; }
+    .adv__text p { font-size: var(--t-body); }
+  }
+  /* Desktop: one stepped row, the 150 the widest column, hairlines between the columns. */
+  @media (min-width: 1024px) {
+    .adv__list { grid-template-columns: 1fr 1fr 1.35fr 1fr; align-items: end; column-gap: 0; row-gap: 0; padding-left: 0; padding-right: var(--margin); }
+    .adv__item { padding: 0 var(--s-6); transform: translateY(calc(var(--step) * -1)); }
+    .adv__item:nth-child(even) { transform: translateY(calc(var(--step) * -1)); }
+    .adv__item + .adv__item { border-left: 1px solid var(--color-secondary); }
+    .adv__item:first-child { padding-left: calc(var(--strip-w) + var(--s-7)); }
+    .adv__item:first-child .adv__fig { margin-left: -1.5vw; }
+    .adv__fig { margin-left: 0; }
+    .adv__num { font-size: clamp(6rem, 1rem + 6.4vw, 9rem); }
+    .adv__item:nth-child(3) .adv__num { font-size: clamp(6.5rem, 1.5rem + 7vw, 10rem); }
+    .adv__item { align-content: end; }
+  }
+</style>

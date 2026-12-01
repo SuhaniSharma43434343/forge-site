@@ -1,0 +1,63 @@
+---
+// questions-open: the questions with no answer yet, kept in plain sight (operator, 2026-11-14). Redrawn after
+// the visual review of 2026-11-16 (the same dialogue thread appeared three times): the still of an empty cinema
+// fills the section behind, dimmed, and over it an amber-ruled ledger, one row per open question: what the
+// operator asks, what Forge answers, and the amber status, so this section has its own shape on the page.
+// Props: id, eyebrow, headline, subheadline, speakers, items.
+const { id = 'questions-open', eyebrow, headline = '', subheadline, speakers = ['You, the operator', 'Forge'], items = [] } = Astro.props;
+---
+<section class="qo" id={id} aria-labelledby={`${id}-title`} data-archetype="custom">
+  <figure class="qo__still" data-asset="questions-room" aria-hidden="true">
+    <img src="/media/posters/cinema-empty-7988642.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async" />
+  </figure>
+  <div class="wrap qo__inner">
+    <header class="qo__head">
+      {eyebrow && <p class="eyebrow qo__eyebrow">{eyebrow}</p>}
+      <h2 id={`${id}-title`}>{headline}</h2>
+      {subheadline && <p class="qo__sub">{subheadline}</p>}
+    </header>
+    <div class="qo__ledger" role="table" aria-label={headline}>
+      <div class="qo__row qo__row--head" role="row">
+        <span role="columnheader">{speakers[0]}</span>
+        <span role="columnheader">{speakers[1]}</span>
+        <span role="columnheader" class="qo__status-h">Status</span>
+      </div>
+      {items.map((it) => (
+        <div class="qo__row" role="row">
+          <p class="qo__q" role="cell">{it.title}</p>
+          <div class="qo__a" role="cell">
+            <p>{it.text}</p>
+            {it.source && <p class="qo__src">{it.source}</p>}
+          </div>
+          <p class="qo__status" role="cell">{it.meta}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .qo { position: relative; overflow: clip; isolation: isolate; color: var(--color-ink); background: var(--color-paper, #140d0b); padding-block: var(--s-9); border-top: 1px solid var(--color-rule); }
+  /* The empty cinema behind everything: the screen's glow at the top, the seats falling into the dark. */
+  .qo__still { position: absolute; inset: 0; z-index: -1; margin: 0; }
+  .qo__still img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block; filter: sepia(0.4) brightness(0.6) contrast(1.1); }
+  .qo__still::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 13, 11, 0.35), rgba(20, 13, 11, 0.9) 62%); }
+  .qo__inner { display: grid; gap: var(--s-7); }
+  .qo__head { display: grid; gap: var(--s-4); max-width: 40rem; }
+  .qo__eyebrow { color: var(--color-amber); }
+  .qo h2 { margin: 0; max-width: 16ch; }
+  .qo__sub { margin: 0; color: var(--color-ink); max-width: 46ch; }
+  .qo__ledger { border-top: 2px solid var(--color-amber); }
+  .qo__row { display: grid; gap: var(--s-3); padding-block: var(--s-5); border-bottom: 1px solid rgba(217, 164, 65, 0.35); }
+  .qo__row--head { gap: var(--s-1); padding-block: var(--s-3); font: 700 var(--t-label)/1.3 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); }
+  .qo__q { margin: 0; font: 700 var(--t-h3)/1.15 var(--font-display); }
+  .qo__a p { margin: 0; max-width: 56ch; line-height: 1.6; }
+  .qo__a .qo__src { margin-top: var(--s-2); font: 700 var(--t-label)/1.3 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
+  .qo__status { margin: 0; justify-self: start; padding: 6px 10px; font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-paper, #140d0b); background: var(--color-amber); border-radius: 2px; white-space: nowrap; }
+  .qo__status-h { display: none; }
+  @media (min-width: 900px) {
+    .qo__row { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto; column-gap: var(--s-6); align-items: baseline; }
+    .qo__status-h { display: block; justify-self: end; }
+    .qo__status { justify-self: end; }
+  }
+</style>

@@ -1,0 +1,12 @@
+{
+  "chosen": "dir-darkroom",
+  "display": "Familjen Grotesk",
+  "body": "Instrument Sans",
+  "colours": {
+    "bg": "#160F0D",
+    "fg": "#F2E6DA",
+    "primary": "#EC6A4F",
+    "accent": "#D9A441",
+    "muted": "#B3A496"
+  }
+}

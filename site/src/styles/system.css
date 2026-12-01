@@ -1,0 +1,281 @@
+/* Forge design system: custom properties, base type, grid and surfaces.
+   Source: design/design-system.json (APP-03 Scroll-Driven 3D Website with APP-02 Cinematic Scroll chapters:
+   the darkroom and the projection room). tokens.json stays as the harness wrote it; the base layout turns
+   it into --color-*, --font-* and --step-*, and this file (through :root:root) puts the system on top.
+   atmosphere.css (written by the harness) holds the radius scale, elevation, glass, glow, gradients, light
+   and grain variables; global.css turns them into utilities. Shared parts are in parts.css, the floating
+   navigation pill and the credits footer in chrome.css.
+
+   Colour roles. One warm-black ground (#160F0D) lit by four sources. Print white #F2E6DA is type. Safelight
+   red #EC6A4F means live (the lamp, the primary button, the active frame, focus fields). Amber #D9A441
+   means held and pending a human. Fixer green #8FB59A (the secondary colour) means approved or passed. The
+   three never decorate anything else, and status always carries a word or an icon.
+   Legacy names used by the shared parts keep their job: --color-ink is the foreground (print white),
+   --color-paper the ground (warm black), --color-signal red, --color-stamp green, --color-enamel the
+   sunken projection ground. */
+
+/* Fallback faces sized to the real fonts so a 120 px h1 does not jump when the webfonts swap in. */
+@font-face { font-family: "Familjen Grotesk Fallback"; src: local("Arial"), local("Helvetica Neue"); size-adjust: 101%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; }
+@font-face { font-family: "Instrument Sans Fallback"; src: local("Arial"), local("Helvetica Neue"); size-adjust: 99%; ascent-override: 94%; descent-override: 24%; line-gap-override: 0%; }
+
+/* :root:root outranks the harness's inline :root block, so the system wins where the two differ. */
+:root:root {
+  --font-display: "Familjen Grotesk", "Familjen Grotesk Fallback", system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Instrument Sans Fallback", system-ui, sans-serif;
+  --font-label: var(--font-body);
+  --font-mono: ui-monospace, Menlo, Consolas, monospace; /* the terminal readout only */
+  --weight-display: 700;
+  --radius: 8px;
+
+  /* Colour. */
+  --color-ink: #F2E6DA;
+  --color-paper: #160F0D;
+  --color-raised: #1f1815;
+  --color-raised-active: #2a1e19;
+  --color-sunken: #100a08;
+  --color-enamel: #100a08;
+  --color-enamel-deep: #0c0705;
+  --color-enamel-lift: #2a1e19;
+  --color-signal: #EC6A4F;
+  --color-amber: #D9A441;
+  --color-stamp: #8FB59A;
+  --color-secondary: #8FB59A;
+  --color-surface: #1f1815;
+  --color-muted: #B3A496;
+  --color-wash: #562a21;
+  --color-rule: rgba(242, 230, 218, 0.09);
+  --color-rule-strong: rgba(242, 230, 218, 0.22);
+  /* The tokens.json names, mapped onto the system. */
+  --color-bg: var(--color-paper);
+  --color-fg: var(--color-ink);
+  --color-primary: var(--color-signal);
+  --color-accent: var(--color-amber);
+  --color-border: var(--color-rule);
+  --color-on-primary: #160F0D;
+  --color-on-accent: #160F0D;
+  --color-link: var(--color-ink);
+  --gradient-enamel-sheen: radial-gradient(circle at 14% 78%, rgba(236, 106, 79, 0.28) 0%, rgba(86, 42, 33, 0.18) 34%, transparent 60%);
+
+  /* Spacing scale (4 8 12 16 24 32 48 64 96 128). */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+
+  /* Type hierarchy (design-system typography.hierarchy). */
+  --t-poster: clamp(7rem, 4rem + 12vw, 14rem);
+  --t-display: clamp(3rem, 1.2rem + 7.5vw, 7.5rem);
+  --t-h2: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
+  --t-h3: clamp(1.5rem, 1.2rem + 1.1vw, 2.25rem);
+  --t-counter: clamp(2rem, 1.2rem + 3vw, 4rem);
+  --t-lead: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --t-body: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem);
+  --t-label: 0.8125rem;
+  --t-caption: 0.9375rem;
+  --t-button: 1.0625rem;
+
+  /* Layout. Phone first: 4 columns, 16 px gutter and margin. */
+  --cols: 4;
+  --gutter: 16px;
+  --margin: 16px;
+  --strip-w: 16px;
+  --content-max: 1200px;
+  --stage-max: 1440px;
+  --nav-h: 56px;
+  --nav-top: 12px;
+  --anchor-offset: 6.5rem;
+  --pad-dense: var(--s-9);
+  --pad-empty: var(--s-9);
+  --overlap: 12px;
+  --cut: 0px;
+  --tick: 24px;
+  --lift-hard: 4px;
+
+  /* Surface context. A section (or panel) re-declares these; everything inside reads them. */
+  --bg-now: var(--color-paper);
+  --fg-now: var(--color-ink);
+  --rule-now: var(--color-rule);
+  --shadow-now: var(--color-sunken);
+  --focus-ring: var(--color-ink);
+  --chip-fg: var(--color-muted);
+  --lamp-bd: var(--color-ink);
+  --muted-now: var(--color-muted);
+  --light-color: rgba(236, 106, 79, 0.1);
+  --grain-img: var(--grain-paper);
+}
+
+@media (min-width: 640px) {
+  :root:root { --cols: 8; --gutter: 24px; --margin: 32px; --strip-w: 24px; --overlap: 24px; --nav-h: 64px; --nav-top: 16px; }
+}
+@media (min-width: 1024px) {
+  :root:root { --cols: 12; --margin: 48px; --strip-w: 32px; --pad-dense: var(--s-10); --pad-empty: var(--s-10); }
+}
+
+/* Surface contexts. Every context is dark; the lit slab (scene 8) is the one bounded light area. */
+.on-paper, .section--paper {
+  --bg-now: var(--color-paper); --fg-now: var(--color-ink); --rule-now: var(--color-rule);
+  --shadow-now: var(--color-sunken); --focus-ring: var(--color-ink); --chip-fg: var(--color-muted);
+  --lamp-bd: var(--color-ink); --muted-now: var(--color-muted); --light-color: rgba(236, 106, 79, 0.1); --grain-img: var(--grain-paper);
+}
+.on-enamel, .section--enamel {
+  --bg-now: var(--color-enamel); --fg-now: var(--color-ink); --rule-now: var(--color-rule);
+  --shadow-now: #000; --focus-ring: var(--color-ink); --chip-fg: var(--color-muted);
+  --lamp-bd: var(--color-ink); --muted-now: var(--color-muted); --light-color: rgba(236, 106, 79, 0.12); --grain-img: var(--grain-paper);
+}
+.on-surface, .section--alt, .on-raised {
+  --bg-now: var(--color-raised); --fg-now: var(--color-ink); --rule-now: var(--color-rule);
+  --shadow-now: var(--color-sunken); --focus-ring: var(--color-ink); --chip-fg: var(--color-muted);
+  --lamp-bd: var(--color-ink); --muted-now: var(--color-muted); --light-color: rgba(242, 230, 218, 0.05); --grain-img: var(--grain-paper);
+}
+/* The lit slab: a bounded print-white panel inside the dark room. Text on it is warm black (about 15:1). */
+.on-lit {
+  --bg-now: var(--color-ink); --fg-now: var(--color-paper); --rule-now: rgba(22, 15, 13, 0.18);
+  --shadow-now: #000; --focus-ring: var(--color-paper); --chip-fg: #4a3f37;
+  --lamp-bd: var(--color-paper); --muted-now: #4a3f37; --grain-img: var(--grain-lit);
+  background: var(--color-ink); color: var(--color-paper);
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--anchor-offset); background: var(--color-paper); overflow-x: clip; color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+img, svg, video, canvas { display: block; max-width: 100%; height: auto; }
+main { display: block; }
+main:focus, main:focus-visible { outline: none; box-shadow: none; }
+/* Anchors never land under the floating pill. */
+[id] { scroll-margin-top: var(--anchor-offset); }
+
+h1, h2, h3, h4 {
+  margin: 0 0 0.5em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-wrap: balance;
+  font-variant-numeric: tabular-nums;
+}
+h1 { font-size: var(--t-display); line-height: 0.98; letter-spacing: -0.03em; }
+h2 { font-size: var(--t-h2); line-height: 1.04; letter-spacing: -0.025em; }
+h3 { font-size: var(--t-h3); line-height: 1.1; letter-spacing: -0.015em; }
+h4 { font-size: var(--t-lead); line-height: 1.2; letter-spacing: -0.01em; }
+p { margin: 0 0 1em; max-width: 66ch; }
+.lead { font-size: var(--t-lead); line-height: 1.5; color: inherit; max-width: 52ch; }
+ul, ol { padding-left: 1.25em; }
+code, kbd { font-family: var(--font-mono); font-size: 0.88em; font-variant-numeric: tabular-nums; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+strong, b { font-weight: 700; }
+em, i { font-style: italic; }
+
+/* Label, caption and chip: Instrument Sans 700, tracked capitals, tabular figures. Short text only. */
+.label, .eyebrow, .section-note {
+  display: inline-block;
+  margin: 0;
+  font: 700 var(--t-label)/1.2 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+}
+.caption { font-size: var(--t-caption); line-height: 1.4; color: var(--muted-now); }
+.muted { color: var(--muted-now); }
+/* Frame counter and stamp text: Familjen Grotesk 700, tabular, filled. */
+.counter { font: 700 var(--t-counter)/1 var(--font-display); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+
+/* Poster numeral (Features only): filled, never outlined, cropped by the viewport. */
+.poster {
+  display: block;
+  margin: 0;
+  font: 700 var(--t-poster)/0.85 var(--font-display);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+.poster--ink { color: var(--color-ink); }
+.poster--tight { line-height: 0.8; }
+
+/* Layout */
+.wrap { width: min(100% - 2 * var(--margin), var(--content-max)); margin-inline: auto; }
+.wrap--stage { width: min(100% - 2 * var(--margin), var(--stage-max)); }
+.grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); }
+.measure { max-width: 66ch; }
+
+.section {
+  position: relative;
+  isolation: isolate; /* the grain and light layers sit at z-index -1 inside the section */
+  padding-block: var(--pad-dense);
+  background: var(--bg-now);
+  color: var(--fg-now);
+}
+.section--empty { padding-block: var(--pad-empty); }
+.section--crop { overflow: clip; }
+.section--alt { background: var(--color-raised); }
+/* Dark scenes are lit, never flat black: the safelight wash from the lower left. */
+.section--enamel { background: var(--gradient-enamel-sheen), var(--color-enamel); }
+/* Full-height first screens and held frames. 100svh keeps the phone toolbar out of the sum. */
+.section--screen { min-height: 100vh; min-height: 100svh; }
+
+.rule { display: block; height: 1px; margin: 0; border: 0; background: var(--rule-now); transform-origin: left center; }
+.hairline { display: block; height: 0; margin: 0; border: 0; border-top: 1px solid var(--rule-now); }
+
+/* Skip links: the first tab stops. */
+.skip-link {
+  position: absolute; left: var(--margin); top: -10rem; z-index: 100;
+  padding: 12px 16px; background: var(--color-ink); color: var(--color-paper); border-radius: var(--radius-sm);
+  font: 700 var(--t-button)/1 var(--font-display); letter-spacing: 0.01em;
+}
+.skip-link:focus { top: var(--s-2); }
+.skip-link--cta { left: auto; right: var(--margin); }
+
+.sr-only, .visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Focus is always visible: a 3 px outline with a 3 px gap in print white. */
+:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+
+/* Lenis (pointer devices only, loaded by app02/cinematic.js): the library's required rules. */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* Cross-document view transitions: the pill stays put, the page body crossfades in 240 ms. Off under
+   reduced motion, and a browser without the API simply changes page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(forge-nav) { animation-duration: 0s; }
+  ::view-transition-group(forge-plate) { animation-duration: 0s; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 240ms; }
+}
+
+/* Chapter hand-over: a scrubbed ground change over about 30 per cent of a viewport, CSS scroll-driven.
+   Put .ground-shift on a section; --shift-from / --shift-to default to sunken then the ground. */
+@keyframes ground-shift {
+  from { background-color: var(--shift-from, var(--color-enamel)); }
+  to { background-color: var(--shift-to, var(--color-paper)); }
+}
+@media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html[data-motion="on"] .ground-shift { background-image: none; animation: ground-shift linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

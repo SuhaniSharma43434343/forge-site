@@ -1,0 +1,170 @@
+---
+// Features advantages reel (features-advantages-reel), archetype spotlight-bento: on the carbon ground the
+// showcase SpotlightGrid holds four unequal tiles (the page's one grid). Tile A (two columns) is the
+// 8-approach reel, a film strip of eight clipped-corner plates (APP-01 to APP-08, tops stepping 0, 24 and
+// 48 px) that drags or swipes sideways and bleeds off the right edge, its first plate rising 32 px into the
+// h2 area's bottom padding; tile B (tall) is the counted 14 with its category pills; tile C the counted
+// 150 KB cap line; tile D (full width) the Anti-AI Slop, 6-step hierarchy and Remember My Error ledger.
+// Tiles are a step lighter than carbon with a 1 px manila top rim; the pointer light follows the cursor on
+// fine pointers only. The counted figures are static in the HTML. Plates lift 3 px on hover (tape-strip-drag).
+// Layers: back = ground, wash, grain; mid = the tiles and reel; front = h2, figures, pills, plates.
+// Props (src/copy.json): id, eyebrow, headline, subheadline, body [], items [{ title, meta }], note.
+import SpotlightGrid from '../../components/showcase/SpotlightGrid.astro';
+import Track from '../../components/Track.astro';
+
+const { id = 'features-advantages-reel', eyebrow, headline = '', subheadline, body = [], items = [], note } = Astro.props;
+const steps = [0, 24, 48, 24, 0, 48, 24, 0];
+// The five categories are the ones the subheadline names; the figures are the counts it and the body state.
+const categories = ['accessibility', 'SEO', 'speed', 'CSS states', 'content parity'];
+const ledger = ['Anti-AI Slop checks', '6-step page hierarchy', 'Remember My Error agent memory'];
+---
+<section class="section section--enamel section--crop mesh-bg radial-light grain ft-ab" id={id} aria-labelledby={`${id}-title`} data-archetype="spotlight-bento">
+  <div class="wrap wrap--stage ft-ab__head">
+    {eyebrow && <p class="label">{eyebrow}</p>}
+    <h2 id={`${id}-title`}>{headline}</h2>
+    {subheadline && <p class="lead">{subheadline}</p>}
+  </div>
+
+  <div class="wrap wrap--stage ft-ab__bento" data-asset="approach-strip">
+    <SpotlightGrid columns={3} label="Quality and craft">
+      <div class="ft-ab__tile ft-ab__tile--a span-2">
+        <span class="ft-ab__badge label">8 approaches</span>
+        <ul class="tape ft-ab__tape" data-motion="tape-strip-drag" aria-labelledby={`${id}-title`}>
+          {items.map((item, i) => (
+            <li class="ft-ab__plate sprockets" data-plate style={`--step: ${steps[i % steps.length]}px`}>
+              <div class="ft-ab__body">
+                <span class="chip ft-ab__code" data-asset="source-chip">{item.meta}</span>
+                <h3>{item.title}</h3>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="ft-ab__film" data-asset="track-diagram"><Track steel /></div>
+      </div>
+
+      <div class="ft-ab__tile ft-ab__tile--b tall">
+        <span class="ft-ab__badge label">Quality gates</span>
+        <p class="ft-ab__figure" aria-hidden="true">14</p>
+        {subheadline && <p class="sr-only">{subheadline}</p>}
+        <ul class="ft-ab__pills">
+          {categories.map((c) => <li class="label">{c}</li>)}
+        </ul>
+      </div>
+
+      <div class="ft-ab__tile ft-ab__tile--c span-2">
+        <span class="ft-ab__badge label">JavaScript cap</span>
+        <p class="ft-ab__figure ft-ab__figure--kb" aria-hidden="true">150<small>KB</small></p>
+        {body[0] && <p class="ft-ab__line">{body[0]}</p>}
+      </div>
+
+      <div class="ft-ab__tile ft-ab__tile--d">
+        <span class="ft-ab__badge label">Built in</span>
+        {body[1] && <p class="ft-ab__line">{body[1]}</p>}
+        <ul class="ft-ab__ledger">
+          {ledger.map((l, i) => <li><span class="label">L{i + 1}</span> {l}</li>)}
+        </ul>
+      </div>
+    </SpotlightGrid>
+  </div>
+
+  {note && <div class="wrap wrap--stage"><p class="ft-ab__note">{note}</p></div>}
+</section>
+
+<style>
+  .ft-ab { --light-x: 82%; --light-y: 12%; --light-size: 52%; }
+  .ft-ab__head { padding-left: var(--s-5); padding-bottom: calc(var(--s-6) + 32px); }
+  .ft-ab__head h2 { max-width: 20ch; }
+  .ft-ab__head .lead { max-width: 44rem; }
+  .ft-ab__bento { position: relative; z-index: 2; margin-top: -32px; }
+
+  /* Tiles: manila at 6 per cent over carbon, 1 px manila top rim, text in manila. */
+  .ft-ab .ft-ab__tile {
+    background: color-mix(in srgb, var(--color-paper) 6%, var(--color-enamel));
+    color: var(--color-paper);
+    border: 1px solid rgba(241, 235, 223, 0.2);
+    border-top-color: rgba(241, 235, 223, 0.55);
+    box-shadow: var(--elevation-2);
+    min-width: 0;
+  }
+  .ft-ab__tile--d { grid-column: 1 / -1; }
+  .ft-ab__badge {
+    display: inline-block; padding: 2px 10px; margin-bottom: var(--s-4);
+    border: 1px solid currentColor; border-radius: 999px; font-size: var(--t-label);
+  }
+
+  .ft-ab .ft-ab__tile--a { padding-right: 0; }
+  .ft-ab__tape {
+    counter-reset: plate; align-items: flex-end; gap: var(--s-4);
+    padding: var(--s-3) var(--s-8) 36px 0;
+    background:
+      repeating-linear-gradient(to right, var(--color-enamel) 0 10px, transparent 10px var(--tick)) 6px calc(100% - 4px) / auto 8px repeat-x local,
+      repeating-linear-gradient(to right, var(--color-enamel) 0 10px, transparent 10px var(--tick)) 6px calc(100% - 24px) / auto 8px repeat-x local,
+      linear-gradient(var(--color-secondary), var(--color-secondary)) 0 100% / 100% 36px no-repeat local;
+  }
+  .ft-ab__plate {
+    --sprocket: var(--color-secondary);
+    position: relative; width: 240px; height: calc(300px + var(--step, 0px));
+    background: var(--color-paper); color: var(--color-ink); --chip-fg: var(--color-muted);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  }
+  .ft-ab__body { counter-increment: plate; position: absolute; inset: 28px var(--s-5) var(--s-6); display: flex; flex-direction: column; justify-content: space-between; }
+  .ft-ab__body::before {
+    content: counter(plate, decimal-leading-zero);
+    font: 700 6rem/0.8 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+    color: var(--color-rule); pointer-events: none;
+  }
+  .ft-ab__code { align-self: flex-start; order: -1; }
+  .ft-ab__body h3 { margin: 0; }
+  .ft-ab__film { display: none; color: var(--color-secondary); }
+
+  .ft-ab__figure {
+    margin: 0 0 var(--s-4); font: 700 clamp(6rem, 3rem + 10vw, 11rem)/0.82 var(--font-display);
+    letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, var(--color-paper), var(--color-secondary));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .ft-ab__figure small { font-size: 0.32em; letter-spacing: 0.1em; margin-left: 0.2em; -webkit-text-fill-color: var(--color-paper); color: var(--color-paper); }
+  .ft-ab__pills { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+  .ft-ab__pills li { padding: 2px 10px; border: 1px solid var(--color-secondary); border-radius: 999px; }
+  .ft-ab__line { margin: 0; max-width: 46ch; font-size: var(--t-body); }
+  .ft-ab__ledger { display: grid; margin: var(--s-4) 0 0; padding: 0; list-style: none; }
+  .ft-ab__ledger li { padding: var(--s-3) 0; border-top: 1px solid var(--color-secondary); font-size: var(--t-body); }
+  .ft-ab__ledger .label { margin-right: var(--s-3); }
+  .ft-ab__note { max-width: 56ch; margin: var(--s-6) 0 0; padding-left: var(--s-5); font-size: var(--t-label); line-height: 1.6; }
+
+  @media (min-width: 640px) {
+    .ft-ab__head, .ft-ab__note { padding-left: var(--s-7); }
+    .ft-ab__film { display: block; }
+  }
+  @media (min-width: 1024px) {
+    .ft-ab { padding-block: var(--s-10); }
+    .ft-ab__head, .ft-ab__note { padding-left: 0; }
+    /* Tile A runs to the viewport edge so the reel reads as bleeding off the right. */
+    .ft-ab .ft-ab__tile--a { margin-right: calc(var(--margin) * -1); }
+    .ft-ab__plate { width: 280px; }
+  }
+  @media (max-width: 639px) {
+    .ft-ab .ft-ab__tile--a { margin-right: calc(var(--margin) * -1); border-right: 0; }
+    .ft-ab__tape { padding-right: var(--margin); }
+    .ft-ab__plate { width: 240px; height: calc(300px + var(--step, 0px)); }
+  }
+
+  /* The reel slides in from the right and settles when it enters the view (state set by the script below). */
+  .ft-ab__tape { transition: transform 700ms var(--ease-out), opacity 700ms var(--ease-out); }
+  html[data-motion="on"] .ft-ab__tape:not([data-state="in"]) { transform: translateX(10vw); opacity: 0.2; }
+  @media (prefers-reduced-motion: reduce) { .ft-ab__tape { transition: none; } }
+</style>
+
+<script>
+  const tape = document.querySelector<HTMLElement>('.ft-ab__tape');
+  if (tape) {
+    const settle = () => tape.setAttribute('data-state', 'in');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) settle();
+    else {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { settle(); io.disconnect(); }
+      }, { threshold: 0.15 });
+      io.observe(tape);
+    }
+  }
+</script>

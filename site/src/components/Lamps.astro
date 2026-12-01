@@ -1,0 +1,19 @@
+---
+// The gate lights (lamp set): seven round lights, B1 to B7. Pending ones are amber with a bar inside; passed
+// ones fill fixer green with a tick, so status is never colour alone. Each carries an accessible name such
+// as "Gate B3, passed". Lit lights are lit by count; src/lib/motion.js keeps every [data-lamps] row in step
+// with the number of gates passed (kept in sessionStorage), so a row here lights when a stamp lands.
+// Props: lit (lights lit at render, 0 by default), size ("sm" 8 px, "md" 10 px, "lg" 24 px),
+// codes (show B1 to B7 under each light, true by default), count (7), label, class.
+const { lit = 0, size = 'md', codes = true, count = 7, label = `Approval gates, B1 to B${count}`, class: extra = '' } = Astro.props;
+const gates = Array.from({ length: count }, (_, i) => i + 1);
+---
+<ol class:list={['lamps', `lamps--${size}`, !codes && 'lamps--bare', extra]} data-lamps data-lit-count={lit} aria-label={label}>
+  {gates.map((n) => (
+    <li class="lamp" data-gate={n} data-lit={n <= lit ? 'true' : 'false'}>
+      <span class="lamp__box" aria-hidden="true"></span>
+      <span class="lamp__code" aria-hidden="true">B{n}</span>
+      <span class="sr-only">Gate B{n}, <span class="lamp__state">{n <= lit ? 'passed' : 'pending'}</span></span>
+    </li>
+  ))}
+</ol>

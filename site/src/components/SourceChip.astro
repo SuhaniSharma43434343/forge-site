@@ -1,0 +1,9 @@
+---
+// The source chip: a small tag naming the file a fact comes from (for example "brief" or
+// "getting-started"). Plain text, or a link when href is given. Colour follows the surface it sits
+// on (muted on manila, manila on carbon), set in Newsreader italic.
+// Props: label (or put the text in the slot), href, class.
+const { label, href, class: extra = '' } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+<Tag class:list={['chip', extra]} href={href}>{label ?? <slot />}</Tag>

@@ -1,0 +1,173 @@
+---
+// Scene 8, The contact sheet: a real contact sheet on a lit light table. Fourteen frames, one per quality
+// gate, each a real crop of a site Forge built (screenshots in /showcase, provenance in
+// assets/evidence/showcase.md), with the gate's name printed along the film edge like edge print. Frame 6
+// is circled in grease pencil and re-ticked: the repair loop (an illustration, not a result). The loupe
+// magnifies the real frame under the pointer or focus; its label sits below the ring so nothing is
+// clipped. Real light-table footage glows behind the sheet.
+// Hand-fixed by the operator session after QA escalation (2026-11-13): the build had shipped 14 numbered
+// grey boxes and an empty loupe.
+// Props: id, eyebrow, headline, subheadline, body, items.
+const {
+  id = 'home-contact-sheet',
+  eyebrow = 'The contact sheet',
+  headline = 'Fourteen checks on every build.',
+  subheadline = '',
+  body = [],
+  items = [],
+} = Astro.props;
+const areas = items.filter((i) => i.meta === 'Gate area');
+const loop = items.find((i) => i.meta !== 'Gate area');
+// The fourteen gates Forge runs (src/gates/ and the visual review), each on a real build crop.
+const gates = [
+  ['Accessibility', 'contrast, labels, keyboard', 'harbor-home', '20% 30%'],
+  ['Performance', 'load speed and blocking scripts', 'aerocraft-home', '50% 40%'],
+  ['SEO', 'titles, descriptions, links', 'saltline-home', '15% 60%'],
+  ['Routes', 'every page and link resolves', 'cold-cafe-brew-home', '70% 10%'],
+  ['Forms', 'every form reaches its endpoint', 'harbor-home', '90% 8%'],
+  ['Interactions', 'every toggle and hover responds', 'cold-cafe-spline-home', '80% 50%'],
+  ['Responsive', 'nothing clipped on a phone', 'cold-cafe-showroom-home', '40% 50%'],
+  ['Design fidelity', 'the build matches the plan', 'aerocraft-home', '50% 85%'],
+  ['Visual review', 'screens judged against the direction', 'cold-cafe-cinematic-home', '60% 55%'],
+  ['Content parity', 'every approved line is on the page', 'saltline-home', '20% 90%'],
+  ['Claims', 'every number has a source', 'cold-cafe-brew-home', '15% 85%'],
+  ['Licences', 'every image, font and clip recorded', 'cold-cafe-cinematic-home', '85% 50%'],
+  ['Dependencies', 'every package licence allowed', 'harbor-home', '75% 60%'],
+  ['Secrets', 'no keys or tokens in the build', 'cold-cafe-spline-home', '25% 40%'],
+];
+---
+<section class="sheet" id={id} aria-labelledby={`${id}-title`} data-archetype="status-matrix" data-sheet>
+  <div class="wrap sheet__head">
+    <p class="sheet__eyebrow">{eyebrow}</p>
+    <h2 id={`${id}-title`} data-motion="reveal-lines"><span data-line>{headline}</span></h2>
+    {subheadline && <p class="lead sheet__lead">{subheadline}</p>}
+  </div>
+
+  <div class="sheet__table" data-asset="terminal-readout">
+    <video data-inview-video muted loop playsinline preload="none" data-poster="/media/posters/lighttable-negatives-10276474.jpg" aria-hidden="true" tabindex="-1"><source src="/media/video/lighttable-negatives-10276474.mp4" type="video/mp4" /></video>
+    <div class="sheet__paper">
+      <p class="sheet__edge" aria-hidden="true">FORGE · QA ROLL · 14 EXPOSURES · EVERY BUILD</p>
+      <ol class="sheet__frames">
+        {gates.map(([name, catches, shot, pos], i) => (
+          <li class:list={['sheet__cell', { 'is-circled': i === 5, 'is-large': i === 0 || i === 5 }]}>
+            <button type="button" class="sheet__frame" data-n={i + 1} data-name={name} data-catches={catches} data-src={`/showcase/${shot}.jpg`} data-pos={pos} data-motion="compare-switch-swap" aria-label={`Gate ${i + 1} of 14: ${name}, ${catches}`}>
+              <img src={`/showcase/${shot}-thumb.jpg`} width="480" height="300" alt="" loading="lazy" decoding="async" style={`object-position:${pos}`} />
+            </button>
+            <p class="sheet__print"><span>{String(i + 1).padStart(2, '0')}</span> {name}{i === 5 && <em class="sheet__illus">Illustration of the repair loop</em>}</p>
+            {i === 5 && <span class="sheet__tick" aria-hidden="true">&#10003;</span>}
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="sheet__loupe" data-asset="poster-sixteen" aria-hidden="true">
+      <div class="sheet__lens"></div>
+      <p class="sheet__readout"><b data-readout-name>Accessibility</b><span data-readout-catches>contrast, labels, keyboard</span></p>
+    </div>
+    <p class="sr-only" aria-live="polite" data-live></p>
+  </div>
+
+  <div class="wrap sheet__body">
+    {body.map((p) => <p>{p}</p>)}
+    <ul class="sheet__areas" data-motion="lamp-light">
+      {areas.map((a) => <li>{a.title}<span class="sr-only"> {a.meta}</span></li>)}
+    </ul>
+    {loop && <div class="sheet__loop"><strong>{loop.title}</strong><p>{loop.text}</p><em>{loop.meta}</em></div>}
+  </div>
+</section>
+
+<script>
+  for (const sheet of document.querySelectorAll<HTMLElement>('[data-sheet]')) {
+    const table = sheet.querySelector<HTMLElement>('.sheet__table')!;
+    const loupe = sheet.querySelector<HTMLElement>('.sheet__loupe')!;
+    const lens = sheet.querySelector<HTMLElement>('.sheet__lens')!;
+    const name = sheet.querySelector<HTMLElement>('[data-readout-name]')!;
+    const catches = sheet.querySelector<HTMLElement>('[data-readout-catches]')!;
+    const live = sheet.querySelector<HTMLElement>('[data-live]')!;
+    const fine = matchMedia('(pointer: fine)').matches;
+    const show = (btn: HTMLElement) => {
+      const t = table.getBoundingClientRect(), b = btn.getBoundingClientRect();
+      lens.style.backgroundImage = `url(${btn.dataset.src})`;
+      lens.style.backgroundPosition = btn.dataset.pos!;
+      name.textContent = `${btn.dataset.n} · ${btn.dataset.name}`;
+      catches.textContent = btn.dataset.catches!;
+      live.textContent = btn.getAttribute('aria-label')!;
+      loupe.style.setProperty('--lx', `${b.left - t.left + b.width / 2}px`);
+      loupe.style.setProperty('--ly', `${b.top - t.top + b.height / 2}px`);
+      loupe.hidden = false;
+    };
+    sheet.querySelectorAll<HTMLElement>('.sheet__frame').forEach((btn) => {
+      if (fine) btn.addEventListener('pointerenter', () => show(btn));
+      btn.addEventListener('focus', () => show(btn));
+      btn.addEventListener('click', () => show(btn));
+    });
+    // At rest the loupe sits over frame 6, the circled one, before any pointer moves (visual review, 2026-11-14);
+    // leaving the sheet puts it back there instead of hiding it.
+    const rest = sheet.querySelectorAll<HTMLElement>('.sheet__frame')[5];
+    const home = () => rest && show(rest);
+    requestAnimationFrame(home);
+    addEventListener('resize', home);
+    table.addEventListener('pointerleave', () => { if (!table.contains(document.activeElement)) home(); });
+  }
+</script>
+
+<style>
+  .sheet { position: relative; overflow: clip; padding-block: var(--s-9); background: var(--color-paper); color: var(--color-ink); scroll-margin-top: 6.5rem; }
+  .sheet__eyebrow { font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); margin: 0 0 var(--s-3); }
+  .sheet__head h2 { font: 700 var(--t-h2)/1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 var(--s-4); position: relative; z-index: 2; }
+  .sheet__lead { color: var(--color-muted); }
+
+  /* The light table: real footage of negatives on a light table, the slab bleeding off both screen edges
+     (visual review, 2026-11-14); the sheet of paper sits on it inside the column. */
+  .sheet__table { position: relative; margin: var(--s-6) 0 var(--s-7); padding: clamp(28px, 4vw, 64px) max(var(--margin), calc((100% - 76rem) / 2)); isolation: isolate; }
+  .sheet__table > video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; filter: sepia(0.3) saturate(0.95) brightness(0.8); }
+  .sheet__table::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(60% 80% at 50% 45%, rgba(255, 238, 214, 0.32), transparent 70%), linear-gradient(rgba(22, 15, 13, 0.1), rgba(22, 15, 13, 0.4)); }
+  .sheet__paper { position: relative; z-index: 1; transform: rotate(-1.2deg); background: #f4ece0; color: #1b1310; padding: 14px 14px 18px; border-radius: 2px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.08); }
+  .sheet__edge { margin: 0 0 10px; font: 600 0.68rem/1 var(--font-body); letter-spacing: 0.22em; color: #a0412a; }
+  .sheet__frames { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-auto-flow: dense; gap: 10px 8px; }
+  /* Two frames printed larger, so the rows run uneven like a real sheet. */
+  .sheet__cell.is-large { grid-column: span 2; grid-row: span 2; }
+  .sheet__cell.is-large .sheet__print { font-size: 0.9rem; }
+  .sheet__cell { position: relative; min-width: 0; }
+  /* A frame: the real crop inside a black film rebate with sprocket marks. */
+  .sheet__frame { all: unset; box-sizing: border-box; display: block; width: 100%; aspect-ratio: 3 / 2; cursor: zoom-in; background-color: #120c0a; padding: 7px 4px; position: relative; background-image: radial-gradient(circle, #f4ece0 1.3px, transparent 1.6px), radial-gradient(circle, #f4ece0 1.3px, transparent 1.6px); background-size: 9px 6px, 9px 6px; background-repeat: repeat-x; background-position: 2px 1px, 2px calc(100% - 1px); transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
+  .sheet__frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .sheet__frame:hover, .sheet__frame:focus-visible { transform: translateY(-3px) rotate(0.6deg); box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.55); }
+  .sheet__frame:focus-visible { outline: 3px solid var(--color-signal); outline-offset: 3px; }
+  .sheet__print { margin: 5px 0 0; font: 600 0.8rem/1.25 var(--font-body); letter-spacing: 0.04em; color: #3a2a23; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sheet__print span { color: #a0412a; font-variant-numeric: tabular-nums; margin-right: 2px; }
+  /* Grease pencil: frame 6 circled in red, then re-ticked in fixer green. */
+  .is-circled .sheet__frame::after { content: ""; position: absolute; inset: -9px -7px; border: 3px solid var(--color-signal); border-radius: 48% 52% 46% 54% / 55% 45% 55% 45%; transform: rotate(-4deg); pointer-events: none; }
+  .sheet__tick { position: absolute; right: -10px; top: -14px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--color-stamp); color: #f4ece0; font-weight: 700; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
+
+  /* The loupe: a magnified view of the real frame, with its label below the ring. */
+  .sheet__loupe { position: absolute; z-index: 10; left: var(--lx, 50%); top: var(--ly, 50%); width: 170px; margin: -85px 0 0 -85px; pointer-events: none; transition: left 160ms var(--ease-out), top 160ms var(--ease-out); }
+  .sheet__lens { width: 170px; height: 170px; border-radius: 50%; border: 6px solid var(--color-amber); background-color: #120c0a; background-size: 250% auto; background-repeat: no-repeat; box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.7), inset 0 0 0 2px rgba(255, 255, 255, 0.25), inset 0 -18px 30px rgba(0, 0, 0, 0.35); }
+  .sheet__readout { margin: 10px auto 0; width: max-content; max-width: 260px; display: grid; gap: 2px; text-align: center; padding: 8px 12px; border-radius: 6px; background: rgba(22, 15, 13, 0.92); color: #f4ece0; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.6); }
+  .sheet__readout b { font: 700 0.95rem/1.15 var(--font-display); }
+  .sheet__readout span { font: 500 0.8rem/1.3 var(--font-body); color: #d9c9b6; }
+
+  .sheet__body { display: grid; gap: var(--s-4); max-width: 60ch; }
+  .sheet__body p { margin: 0; font-size: 1.125rem; }
+  .sheet__areas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
+  .sheet__areas li { font: 700 var(--t-label)/1.4 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); }
+  .sheet__areas li + li::before { content: '/'; margin-right: var(--s-4); color: var(--color-rule-strong); }
+  .sheet__loop { padding: var(--s-4); border-left: 3px solid var(--color-signal); background: var(--color-raised); border-radius: var(--radius-sm); }
+  /* The circled frame is labelled as an illustration, so the tick never reads as a reported pass (plan). */
+  .sheet__illus { display: block; margin-top: 2px; font: 700 0.75rem/1.3 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; font-style: normal; color: #9b2f1c; }
+  .sheet__loop strong { font: 700 var(--t-h3)/1.1 var(--font-display); }
+  .sheet__loop em { font: 700 var(--t-label)/1.2 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-amber); font-style: normal; }
+  @media (max-width: 1000px) { .sheet__frames { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  /* Desktop: the readout sits above the ring, clear of the frame's own edge print below it (visual review,
+     2026-11-16: under the ring it cut the print to "06 Inter"). */
+  @media (min-width: 640px) { .sheet__readout { position: absolute; left: 50%; bottom: calc(100% + 8px); translate: -50% 0; margin: 0; } }
+  @media (max-width: 639px) {
+    .sheet__table { padding: 12px; }
+    .sheet__paper { transform: none; }
+    .sheet__frames { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sheet__print { white-space: normal; }
+    /* On a phone the loupe is a tap-to-magnify panel under the sheet: tap a frame, it shows here. */
+    .sheet__loupe { position: relative; left: auto; top: auto; margin: var(--s-5) auto 0; display: grid; justify-items: center; width: auto; }
+    .sheet__lens { width: 160px; height: 160px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sheet__frame, .sheet__loupe { transition: none; } .sheet__frame:hover, .sheet__frame:focus-visible { transform: none; } }
+</style>

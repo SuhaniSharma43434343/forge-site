@@ -1,0 +1,104 @@
+---
+import site from '../site.json';
+import tokens from '../styles/tokens.json';
+import { tokensToCss } from '../lib/tokens.mjs';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Interactions from '../components/showcase/Interactions.astro';
+// The headline face, preloaded so the first-screen heading paints once in its own font (LCP).
+import displayFont from '@fontsource/familjen-grotesk/files/familjen-grotesk-latin-700-normal.woff2?url';
+// The body face too (hand fix, 2026-11-14): arriving after the first layout, it forced a second layout of the whole
+// page, the main source of blocking time on /features.
+import bodyFont from '@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2?url';
+import bodyFontBold from '@fontsource/instrument-sans/files/instrument-sans-latin-700-normal.woff2?url';
+import '../styles/fonts.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const fullTitle = Astro.url.pathname === '/' ? site.name : `${title} | ${site.name}`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+// Structured data for the organisation behind the site (the SEO gate checks that it parses).
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  description: site.description,
+  ...(site.url ? { url: site.url } : {}),
+});
+// Runs before first paint: marks that script is available and whether motion may play. If the
+// motion script has not started within 3 s the page falls back to the fully visible state. Words are
+// never hidden on first paint: only drawn lines, and stamps and line reveals that sit below the first
+// screen (motion.js marks them data-armed), wait for it. Fonts are Familjen Grotesk and Instrument Sans.
+const boot = "(function(){var d=document.documentElement;d.setAttribute('data-js','');d.setAttribute('data-motion',matchMedia('(prefers-reduced-motion: reduce)').matches?'reduced':'on');setTimeout(function(){if(!d.hasAttribute('data-motion-ready'))d.setAttribute('data-motion','off')},3000)})()";
+---
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFontBold} as="font" type="font/woff2" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#160F0D" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={jsonLd} />
+    <style is:inline set:html={tokensToCss(tokens)}></style>
+    <script is:inline set:html={boot}></script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- Shared definition: the stamp's rough ink edge, knocked-out speckles and one lighter band. -->
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <defs>
+        <mask id="forge-stamp-rough" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1">
+          <rect width="1" height="1" fill="#fff" />
+          <rect x="0" y="0.47" width="1" height="0.05" fill="#bbb" />
+          <rect x="0.08" y="0.12" width="0.014" height="0.03" fill="#000" />
+          <rect x="0.21" y="0.84" width="0.02" height="0.025" fill="#000" />
+          <rect x="0.33" y="0.04" width="0.012" height="0.04" fill="#000" />
+          <rect x="0.47" y="0.9" width="0.016" height="0.03" fill="#000" />
+          <rect x="0.58" y="0.15" width="0.02" height="0.02" fill="#000" />
+          <rect x="0.66" y="0.78" width="0.012" height="0.035" fill="#000" />
+          <rect x="0.79" y="0.06" width="0.018" height="0.03" fill="#000" />
+          <rect x="0.9" y="0.7" width="0.014" height="0.04" fill="#000" />
+          <rect x="0.95" y="0.2" width="0.012" height="0.03" fill="#000" />
+          <rect x="0.04" y="0.62" width="0.016" height="0.03" fill="#000" />
+          <rect x="0.28" y="0.3" width="0.01" height="0.02" fill="#000" />
+          <rect x="0.72" y="0.38" width="0.01" height="0.025" fill="#000" />
+          <rect x="0.42" y="0.68" width="0.012" height="0.02" fill="#000" />
+          <rect x="0.14" y="0.94" width="0.03" height="0.012" fill="#000" />
+          <rect x="0.84" y="0.95" width="0.025" height="0.012" fill="#000" />
+          <rect x="0.5" y="0.015" width="0.03" height="0.012" fill="#000" />
+        </mask>
+      </defs>
+    </svg>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <Interactions />
+    <script>
+      import '../lib/motion.js';
+      // Every section starts loading its lazy images about a screen early, once the page has loaded, so no
+      // frame is empty when a visitor (or the review capture) arrives (visual review, 2026-11-16).
+      import { warmImages } from '../lib/warm.js';
+      // Then, when the browser is idle, the rest load at low priority, so even a jump far down the page (an anchor,
+      // the review capture) lands on painted frames, while the first screen's load stays untouched.
+      const rest = () => document.querySelectorAll<HTMLImageElement>('main img[loading="lazy"]').forEach((img) => { img.fetchPriority = 'low'; img.loading = 'eager'; });
+      const warmAll = () => { document.querySelectorAll('main section').forEach((s) => warmImages(s, '100% 0px')); if ('requestIdleCallback' in window) requestIdleCallback(rest, { timeout: 2500 }); else setTimeout(rest, 1500); };
+      if (document.readyState === 'complete') warmAll(); else addEventListener('load', warmAll, { once: true });
+    </script>
+  </body>
+</html>

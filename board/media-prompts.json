@@ -1,0 +1,58 @@
+{
+  "approach_modules": [],
+  "depends_on": [
+    "section-plan",
+    "asset-plan"
+  ],
+  "evidence": [
+    "design/media-prompts.json",
+    "design/section-plan.json",
+    "design/asset-plan.json",
+    "evidence/tasks/media-prompts/attempt-1-verify.log"
+  ],
+  "status": "done",
+  "idempotency_key": "forge-site:media-prompts:v1",
+  "budget": {
+    "minutes": 20,
+    "retries": 1
+  },
+  "id": "media-prompts",
+  "agent": "asset-rights",
+  "inputs": [
+    "intake/brief.json",
+    "intake/material/**",
+    "research/positioning.json",
+    "research/crux.json",
+    "research/summary.md",
+    "design/reference/design-spec.schema.json",
+    "design/directions.json",
+    "design/direction.json",
+    "design/direction.md",
+    "design/design-system.json",
+    "design/section-plan.json",
+    "design/asset-plan.json",
+    "design/reference/craft/**"
+  ],
+  "owns_files": [
+    "design/media-prompts.json"
+  ],
+  "must_not_touch": [
+    "design/direction.json",
+    "design/design-system.json",
+    "design/section-plan.json",
+    "design/asset-plan.json",
+    "content/**",
+    "site/**",
+    "intake/**",
+    "research/**"
+  ],
+  "acceptance": [
+    "You write with the Creative Director's eye. Read the B2 direction (design/directions.json, the chosen one, and design/direction.md) and the design system first: every prompt is locked to that look",
+    "design/media-prompts.json \"styleLock\" states the look every prompt shares: palette (the B2 colours by name), light, lens, grain and mood, in a sentence or two",
+    "For every section whose media is \"photo\" or \"video\", write one prompt for each photo or video asset it uses: the subject, the place, the light, the composition and the crop, as this real business would be photographed, in 25 words or more. Give its \"aspect\" (such as 3:2) and, for a video, \"durationSeconds\"",
+    "Each prompt has a \"negative\": AI artefacts, warped hands or text, plastic skin, uncanny faces, off-brand colours, stock-photo cliches. Never ask for orbs, blobs, purple light or decorative 3D, and never show the client's product, people or premises as if they were real photographs of them"
+  ],
+  "verify": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\sharm\\Downloads\\forge-harness\\src\\cli\\index.mjs\" check media-prompts",
+  "attempts": 1,
+  "heartbeat_at": "2026-11-12T14:55:30.230Z"
+}

@@ -1,0 +1,122 @@
+---
+// features-gates, redesigned by hand (operator, 2026-11-14: "quality gates still has poor visuals, design again
+// ... remove ai slops"). The old board was fourteen numbered boxes over a photo with a dot texture: placeholder
+// tiles that said nothing. Now: an inspection sheet. On the right, a paper sheet lists the 14 gates by name, in
+// four groups, with what each one checks (from the header of each file in src/gates). A thin rule beside each
+// row fills as it is read; it is reading progress, never a pass or fail. On the left, sticky, a real photograph of negatives under a loupe and the three ways an
+// unguarded AI build goes wrong; pointing at one lights the gates that stop it.
+// Props: id, eyebrow, headline, subheadline, items (three stories), groups [{ name, gates: [[name, text]] }], body.
+const { id = 'features-gates', eyebrow, headline = '', subheadline, items = [], groups = [], body = [] } = Astro.props;
+// Which gates answer each story (the stories are in copy order: invented fact, 'fixed', a key).
+const answers = [['Claims'], groups.flatMap((g) => g.gates.map(([n]) => n)), ['Secrets']];
+const slug = (s) => s.toLowerCase().replace(/[^a-z]+/g, '-');
+---
+<section class="gs" id={id} aria-labelledby={`${id}-title`} data-archetype="status-matrix" data-gates>
+  <div class="wrap gs__grid">
+    <div class="gs__left">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 id={`${id}-title`}>{headline}</h2>
+      {subheadline && <p class="gs__lead">{subheadline}</p>}
+      <figure class="gs__photo" data-asset="poster-sixteen">
+        <img src="/media/photo/negatives-loupe-29751956.jpg" alt="Film negatives on a light table, read through a loupe" width="1200" height="800" loading="lazy" decoding="async" />
+      </figure>
+      <ol class="gs__stories">
+        {items.map((it, i) => (
+          <li class="gs__story" tabindex="0" data-answers={answers[i].map(slug).join(' ')}>
+            <h3>{it.title}</h3>
+            <p>{it.text}</p>
+            <p class="gs__by">{it.meta}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="gs__sheet" data-asset="form-panel">
+      {groups.map((g) => (
+        <section class="gs__group" aria-label={g.name}>
+          <h3 class="gs__gname">{g.name}</h3>
+          <ul class="gs__rows">
+            {g.gates.map(([name, text]) => (
+              <li class="gs__row" data-gate={slug(name)}>
+                <span class="gs__box" aria-hidden="true"></span>
+                <span class="gs__name">{name}</span>
+                <span class="gs__text">{text}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+  {body.length > 0 && <div class="wrap gs__foot">{body.map((t) => <p>{t}</p>)}</div>}
+</section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-gates]')) {
+    const rows = [...root.querySelectorAll<HTMLElement>('.gs__row')];
+    // The reading rule beside each row fills as it passes the middle of the screen.
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.dataset.live = '';
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('is-read'); io.unobserve(e.target); }
+      }, { rootMargin: '0px 0px -45% 0px' });
+      rows.forEach((r) => io.observe(r));
+    }
+    // Pointing at a story lights the gates that stop it.
+    for (const story of root.querySelectorAll<HTMLElement>('.gs__story')) {
+      const ids = (story.dataset.answers ?? '').split(' ');
+      const on = (v: boolean) => { root.classList.toggle('is-pointing', v); rows.forEach((r) => r.classList.toggle('is-hit', v && ids.includes(r.dataset.gate ?? ''))); };
+      story.addEventListener('pointerenter', () => on(true));
+      story.addEventListener('pointerleave', () => on(false));
+      story.addEventListener('focus', () => on(true));
+      story.addEventListener('blur', () => on(false));
+    }
+  }
+</script>
+
+<style>
+  .gs { position: relative; color: var(--color-ink); background: radial-gradient(50% 50% at 90% 10%, rgba(242, 230, 218, 0.07), transparent 70%), var(--color-paper, #140d0b); padding-block: var(--s-9); }
+  .gs__grid { display: grid; gap: var(--s-8); }
+  .gs__left { display: grid; gap: var(--s-5); align-content: start; min-width: 0; }
+  .gs__left h2 { margin: 0; max-width: 14ch; }
+  .gs__lead { margin: 0; color: var(--color-muted); max-width: 44ch; font-size: 1.0625rem; }
+  .gs__photo { margin: 0; }
+  .gs__photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--color-rule); }
+  .gs__stories { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule); }
+  .gs__story { padding: var(--s-4) 0 var(--s-4) var(--s-4); border-bottom: 1px solid var(--color-rule); border-left: 2px solid transparent; cursor: default; transition: border-color var(--dur-base), background var(--dur-base); }
+  .gs__story:hover, .gs__story:focus-visible { border-left-color: var(--color-signal); background: rgba(236, 106, 79, 0.06); outline: none; }
+  .gs__story h3 { margin: 0 0 var(--s-2); font: 700 1.2rem/1.2 var(--font-display); }
+  .gs__story p { margin: 0; font-size: 0.98rem; color: var(--color-muted); max-width: 52ch; }
+  .gs__story .gs__by { margin-top: var(--s-2); font: 700 var(--t-label)/1.3 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-amber); }
+
+  /* The sheet: a paper slab, the one light surface in the section. */
+  .gs__sheet { min-width: 0; background: #f2e6da; color: #1b1310; padding: var(--s-6) var(--s-5); box-shadow: 0 50px 90px -50px rgba(0, 0, 0, 0.95); display: grid; gap: var(--s-6); align-content: start; }
+  .gs__gname { margin: 0 0 var(--s-2); padding-bottom: var(--s-2); border-bottom: 2px solid #1b1310; font: 700 var(--t-label)/1 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: #8a4a2c; }
+  .gs__rows { list-style: none; margin: 0; padding: 0; }
+  .gs__row { display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: var(--s-3); row-gap: 2px; padding-block: var(--s-3); border-bottom: 1px solid rgba(27, 19, 16, 0.16); transition: background var(--dur-base), opacity var(--dur-base); }
+  /* A reading rule, not a check box: it fills as the row is read, and says nothing about pass or fail (visual review, 2026-11-14). */
+  .gs__box { grid-row: 1 / span 2; width: 4px; height: 100%; min-height: 22px; background: rgba(27, 19, 16, 0.14); position: relative; overflow: hidden; }
+  .gs__box::after { content: ''; position: absolute; inset: 0; background: #8a4a2c; transform-origin: top; }
+  .gs__name { font: 700 1.15rem/1.2 var(--font-display); }
+  .gs__text { grid-column: 2; font-size: 0.95rem; line-height: 1.45; color: #4d3b31; }
+  /* Read: the ticks fill in as each row passes the middle of the screen. */
+  .gs[data-live] .gs__row:not(.is-read) .gs__box::after { transform: scaleY(0); }
+  .gs[data-live] .gs__box::after { transition: transform 420ms var(--ease-out); }
+  /* Pointing at a story: its gates stay, the rest step back. */
+  .gs.is-pointing .gs__row:not(.is-hit) { opacity: 0.35; }
+  .gs.is-pointing .gs__row.is-hit { background: rgba(236, 106, 79, 0.12); }
+  .gs__foot { margin-top: var(--s-6); }
+  .gs__foot p { margin: 0; color: var(--color-muted); max-width: 64ch; }
+
+  @media (min-width: 768px) {
+    .gs__sheet { padding: var(--s-7); }
+    .gs__row { grid-template-columns: 14px minmax(0, 11rem) minmax(0, 1fr); align-items: baseline; }
+    .gs__box { grid-row: auto; }
+    .gs__text { grid-column: 3; }
+  }
+  @media (min-width: 1024px) {
+    .gs__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+    .gs__photo img { aspect-ratio: 16 / 9; }
+  }
+  @media (prefers-reduced-motion: reduce) { .gs__row, .gs__story { transition: none; } }
+</style>

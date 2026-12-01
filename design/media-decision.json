@@ -1,0 +1,29 @@
+{
+  "status": "decided",
+  "decidedAt": "2026-11-12T14:28:19.727Z",
+  "fit": {
+    "threeD": {
+      "fit": 0.28,
+      "class": "not-recommended",
+      "reasons": [
+        "Nothing in this kind of business is one recognisable object."
+      ],
+      "concept": "the one object that stands for the business"
+    },
+    "video": {
+      "need": "none",
+      "slots": [],
+      "reasons": [
+        "This kind of business gains little from video; photographs and clear text do the work."
+      ]
+    }
+  },
+  "threeD": {
+    "decision": "skipped",
+    "reason": "No answer; 3D is never added without a yes."
+  },
+  "video": {
+    "decision": "skipped",
+    "reason": "Video does not help this site."
+  }
+}

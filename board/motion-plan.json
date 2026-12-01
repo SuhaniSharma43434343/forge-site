@@ -1,0 +1,48 @@
+{
+  "approach_modules": [],
+  "depends_on": [
+    "section-plan"
+  ],
+  "evidence": [
+    "design/motion-plan.json",
+    "evidence/tasks/motion-plan/attempt-1-verify.log"
+  ],
+  "status": "done",
+  "idempotency_key": "forge-site:motion-plan:v1",
+  "budget": {
+    "minutes": 15,
+    "retries": 1
+  },
+  "id": "motion-plan",
+  "agent": "creative-director",
+  "inputs": [
+    "intake/brief.json",
+    "intake/material/**",
+    "research/positioning.json",
+    "research/crux.json",
+    "research/summary.md",
+    "design/reference/design-spec.schema.json",
+    "design/direction.json",
+    "design/section-plan.json",
+    "design/reference/methodologies/**",
+    "design/reference/craft/**"
+  ],
+  "owns_files": [
+    "design/motion-plan.json"
+  ],
+  "must_not_touch": [
+    "design/section-plan.json",
+    "site/**",
+    "content/**"
+  ],
+  "acceptance": [
+    "Define every motion id the section plan uses, and no others. Each has a kind (scroll, pin, hover, micro, transition, ambient), a trigger, a behaviour and a purpose: what it makes clearer",
+    "Include at least one hover interaction, plus loading behaviour, navigation behaviour, page transitions and what reduced motion shows",
+    "Keep to the primary approach's animation and scrolling. If its methodology requires pinning, include a pin; if it forbids pinning, do not",
+    "Read design/reference/craft/awwwards.md. Define at least 5 motions of at least 3 different kinds, one of them scroll-linked (kind \"scroll\" or \"pin\") and one the signature moment. Each has a job; do not fade-up every element. Say what reduced motion shows for each",
+    "The file must match the \"motionPlan\" definition in design/reference/design-spec.schema.json"
+  ],
+  "verify": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\sharm\\Downloads\\forge-harness\\src\\cli\\index.mjs\" check motion-plan",
+  "attempts": 1,
+  "heartbeat_at": "2026-11-12T14:53:53.700Z"
+}

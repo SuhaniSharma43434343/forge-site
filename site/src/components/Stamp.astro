@@ -1,0 +1,40 @@
+---
+// The rubber stamp: APPROVED over a gate code, in fixer green ink (#8FB59A, green means a human approved),
+// or NOT APPROVED in print-white ink for a card that was sent back. A double-ruled square-shouldered
+// outline (2 px corner) on a warm-black plate; the rough ink edge is the static mask #forge-stamp-rough
+// defined once in the base layout, with no filters. The text is real SVG text (Familjen Grotesk 700) so the gate
+// code can change.
+// It is decorative (aria-hidden): the page states the gate in text beside it.
+//
+// Props:
+//   gate   1 to 7, or any short text for the second line (shown as B3 for 3)
+//   rot    rotation in degrees, 3 to 6 (default 4)
+//   variant "approved" | "rejected" | "neutral" (carbon ink NO AI SPEND mark; green stays for human approvals)
+//   on     when it lands (below the first screen it is held back until it does): "view" (once, 60 per cent in view; the default), "manual" (a script calls
+//          stampDrop from src/lib/motion.js), "open" (when its question row opens), "none" (static)
+//   place  "tr" | "r" | "tl" to overlap the edge of a .stamp-host by 24 px (12 px on a phone)
+//   class  extra classes
+const { gate = 1, rot = 4, variant = 'approved', on = 'view', place, class: extra = '' } = Astro.props;
+const neutral = variant === 'neutral';
+const rejected = variant === 'rejected' || neutral;
+const mainText = neutral ? 'NO AI SPEND' : rejected ? 'NOT APPROVED' : 'APPROVED';
+const code = typeof gate === 'number' || /^\d+$/.test(String(gate)) ? `B${gate}` : String(gate);
+const numeric = Number(String(gate).replace(/^B/i, ''));
+---
+<svg
+  class:list={['stamp', rejected && 'stamp--ink', place && `stamp--${place}`, extra]}
+  style={`--stamp-rot: ${rot}deg`}
+  viewBox="0 0 220 112"
+  aria-hidden="true"
+  focusable="false"
+  data-motion={on === 'none' ? undefined : 'stamp-drop'}
+  data-stamp-on={on === 'none' ? undefined : on}
+  data-gate={Number.isFinite(numeric) && numeric > 0 && !rejected ? numeric : undefined}
+>
+  <g mask="url(#forge-stamp-rough)">
+    <rect x="2" y="2" width="216" height="108" rx="2" fill="#160F0D" fill-opacity="0.82" stroke="currentColor" stroke-width="4" />
+    <rect x="10" y="10" width="200" height="92" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" />
+    <text x="110" y={rejected ? 56 : 62} text-anchor="middle" fill="currentColor" font-family="Familjen Grotesk, Familjen Grotesk Fallback, system-ui, sans-serif" font-weight="700" font-size={rejected ? 32 : 38} letter-spacing="1" textLength="176" lengthAdjust="spacingAndGlyphs">{mainText}</text>
+    <text x="110" y="89" text-anchor="middle" fill="currentColor" font-family="Familjen Grotesk, Familjen Grotesk Fallback, system-ui, sans-serif" font-weight="700" font-size="20" letter-spacing="6" style="font-variant-numeric: tabular-nums">{code}</text>
+  </g>
+</svg>

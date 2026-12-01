@@ -1,0 +1,56 @@
+---
+// The navigation (archetype floating-glass-pill, design/section-plan.json chrome.navigation): a slim pill
+// centred 16 px below the top edge, 64 px tall (56 px on a phone), no wider than 1100 px, radius 999 px, on
+// the one glass surface. Left to right: the FORGE wordmark with its red lamp square, the Home and Features
+// tabs (src/copy.json "nav", the current page marked by a 2 px red underline), the seven round gate lights
+// (B1 to B7, amber while pending, green with a tick once passed), a small outlined "Skip the reel" link
+// while the Home reel is pinned, and the red Join button (copy.json "navCta"). Below 640 px the tabs fold
+// into a Menu button that opens a dark panel (Join first, 56 px rows). After 80 px of scroll the pill
+// condenses to the wordmark, the lights and Join. Behaviour lives in src/lib/motion.js (data-site-header,
+// data-menu-toggle, data-menu-panel, data-skip-reel). The outer element carries the glass; the inner bar
+// draws no background or border of its own.
+import copy from '../copy.json';
+import site from '../site.json';
+import Lamps from './Lamps.astro';
+import WordmarkPlate from './WordmarkPlate.astro';
+
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const { nav, navCta } = copy;
+const words = String(navCta.label).split(' ');
+const ctaFirst = words[0];
+const ctaRest = words.slice(1).join(' ');
+const current = (href) => (href === here ? 'page' : undefined);
+---
+<header class="site-header glass" data-archetype="floating-glass-pill" data-site-header data-page={here}>
+  <a class="skip-link skip-link--cta" href={navCta.href}>Skip to the waitlist</a>
+  <div class="site-header__bar">
+    <a class="brand" href="/" aria-label={`${site.name}, home`} aria-current={current('/')}>
+      <WordmarkPlate />
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={current(item.href)}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <Lamps class="site-header__lamps" size="md" codes={false} />
+    <a class="btn btn--secondary skip-reel" href="#after-reel" data-skip-reel hidden>Skip the reel</a>
+    <a class="btn site-header__cta" href={navCta.href} data-magnetic>
+      <span>{ctaFirst}</span>{ctaRest && <span class="site-header__cta-rest">&nbsp;{ctaRest}</span>}
+    </a>
+    <button type="button" class="btn btn--secondary menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="site-menu">Menu</button>
+  </div>
+  <div class="menu-shell">
+    <div class="menu-panel" id="site-menu" data-menu-panel data-open="false">
+      <ul>
+        <li><a class="btn btn--block" href={navCta.href}>{navCta.label}</a></li>
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={current(item.href)}>{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</header>
+<p class="site-hud site-hud--l" aria-hidden="true" data-hud="scene">Scene 01 · Take 1</p>
+<p class="site-hud site-hud--r" aria-hidden="true" data-hud="gate">Gate <span data-hud-gate>B0</span> of B7</p>

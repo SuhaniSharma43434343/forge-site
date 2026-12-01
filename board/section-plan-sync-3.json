@@ -1,0 +1,71 @@
+{
+  "approach_modules": [],
+  "depends_on": [
+    "copy-fix-3"
+  ],
+  "evidence": [
+    "design/section-plan.json",
+    "content/copy.json",
+    "content/claims.json",
+    "evidence/tasks/section-plan-sync-3/attempt-1-verify.log"
+  ],
+  "status": "done",
+  "idempotency_key": "forge-site:section-plan-sync-3:v1",
+  "budget": {
+    "minutes": 25,
+    "retries": 1
+  },
+  "id": "section-plan-sync-3",
+  "agent": "creative-director",
+  "inputs": [
+    "intake/brief.json",
+    "intake/material/**",
+    "research/positioning.json",
+    "research/crux.json",
+    "research/summary.md",
+    "design/reference/design-spec.schema.json",
+    "design/direction.json",
+    "design/direction.md",
+    "design/design-system.json",
+    "design/reference/methodologies/**",
+    "design/reference/craft/**"
+  ],
+  "owns_files": [
+    "design/section-plan.json"
+  ],
+  "must_not_touch": [
+    "design/direction.json",
+    "design/design-system.json",
+    "site/**",
+    "content/**"
+  ],
+  "acceptance": [
+    "Fix: Update the section plan to match the corrected copy: every beat, staged line or operational fact the plan quotes must exist in content/copy.json as it now stands. Change only what the copy correction touched.",
+    "Keep what is already right in the file, and change only what these findings need",
+    "Plan every section of every page: / (Home: Tell the launch story); /features (Features: Show what the product does)",
+    "Section ids are unique across the site. For each section give its purpose, pattern (from the primary approach's layout.patterns, or give a patternReason), exact composition, visual hierarchy, background, typography, the asset ids and motion ids it uses, and desktop, tablet and mobile behaviour",
+    "A composition is specific enough to draw: where things sit, what overlaps, how large, how the grid is broken. \"A section with a heading and text\" fails",
+    "Read design/reference/craft/awwwards.md. The home hero is never a centred headline over a photo with two buttons: give it a composition with scale contrast and at least one overlapping, bleeding, offset or cropped element",
+    "In at least a third of all sections, say in the composition what overlaps, bleeds off the edge, is offset or is cropped. Each page has one signature moment, named in a section's purpose",
+    "Length: the home page has at least 7 sections (5 on a small site), each inner page at least 4, and each section has a different job from its neighbours",
+    "Do not default to cards. At most a quarter of sections may be card or grid layouts; no three neighbours may share a pattern; use at least four patterns",
+    "Give each section (except a page's last) a transition: toNext says how it hands over to the section after it (a tone change, an overlap, a rule, a motion), and device notes any mobile difference",
+    "Never state an operational fact the client did not give: no clock times, prices, durations or process steps beyond the client notes. Any you do use must already be a row in content/claims.json",
+    "Give every section a funnel stage, so each page takes its visitor from awareness (the hook) through interest (how it works, the benefits) and desire (proof) to action (a low-friction call to action). The home page opens with awareness; every page with a journey ends on an action; a stage steps back only after a call to action. Use \"none\" for utility sections such as legal text",
+    "Build each page from research/crux.json: a section draws on a bucket that has real facts. Where a bucket is empty, plan around its gap instead of a section that would need invented content",
+    "Plan for each audience in intake/brief.json, not a generic visitor. Where an audience gives wants, proof and action, the pages it lands on answer what it wants, show the proof it needs, and end on its action. When audiences want different things, give each its own view: a dedicated page or path from the home page, or a section that switches between them",
+    "Asset and motion ids you name here are defined next in design/asset-plan.json and design/motion-plan.json",
+    "Visitors arrive from: google-search, instagram; device: phone-mostly. Design the first screen for that arrival",
+    "Give every page a \"flow\": \"primary\" for the home page and each landing or product page, \"supporting\" for pages that help a decision, \"utility\" for legal and practical text. Where the site has a path per visitor type (Residential or Commercial, Student or Parent), give each path's page its \"audienceView\" and plan the flow between them",
+    "Every section names \"hierarchyStep\" and \"contentBucket\". A primary page runs all six steps in order: 1 what the product is and is not (from the boundaries in research/positioning.json), 2 what the visitor wants and needs (the personas), 3 the risk or cost of not acting, 4 the advantages, 5 why it is better than the alternatives (from the competitor research), 6 deep decision FAQs that lead into the call to action. A supporting page never steps back. Utility sections use \"none\"",
+    "A section draws on a crux bucket that has facts. If its bucket is empty in research/crux.json, plan around the gap and say so in its purpose; never plan a section that would need invented content",
+    "Every section names its \"media\": \"photo\", \"video\", \"custom-authored\" (SVG, CSS art or a shader made for the site), \"x-factor-tool\" (a calculator, audience switcher, comparison or deep FAQ the visitor uses) or \"none\". No floating orbs, blobs or random 3D: every visual has a job",
+    "Describe how every section LOOKS in \"visual\", using design/reference/craft/patterns.json: \"archetype\" (a pattern id, or \"custom\"), \"focalPoint\" (what the eye lands on first), \"layers\" (back: background effect or light; mid: imagery; front: type and controls), \"imageTreatment\", \"interaction\" (what hover, scroll or tap does), \"transitionIn\" (how it arrives) and \"mobileComposition\" (how it recomposes on a phone, not just stacks). Not \"a product gallery with three cards\" but, for example: an asymmetric gallery, one large featured product on the left two-thirds, two smaller supporting products stacked on the right, specifications floating over the featured image on a glass chip, a hover that lifts the image and shifts its light, a crossfade between products, and on a phone a swipeable row with the featured product first",
+    "Neighbouring sections never share an archetype, at most one section per page is a card or grid archetype, and the home hero uses the archetype design/direction.json artDirection.hero chose. Treat hero, navigation, products, gallery, testimonials, call to action, FAQ and footer each as a designed composition",
+    "Plan the navigation and footer in \"chrome\": \"navigation\" and \"footer\", each with its \"archetype\" (the one the art direction chose), \"composition\", \"mobile\" and \"behaviour\" (on scroll, on open, on hover)",
+    "The file must match the \"sectionPlan\" definition in design/reference/design-spec.schema.json"
+  ],
+  "verify": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\sharm\\Downloads\\forge-harness\\src\\cli\\index.mjs\" check section-plan",
+  "attempts": 1,
+  "heartbeat_at": "2026-11-12T19:47:56.399Z"
+}

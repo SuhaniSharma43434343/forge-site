@@ -1,0 +1,199 @@
+---
+// Features waitlist (features-waitlist), archetype custom: on the dark ground the form panel (surface,
+// 2 px ink border, 10 px chamfer top-right, 6 px hard offset block) in columns 4 to 9 with the email field
+// and the orange Join bar stacked, the seventh stamp crossing the chamfer and overlapping the edge by 24 px.
+// The h2 sits over the frame-counter track, left in columns 1 to 6, its box overlapping the panel's top by
+// 20 px (the glyphs stay clear of the panel). Below the panel, five answers sit as hairline-ruled question
+// and answer pairs in columns 4 to 9, always open. The poster wordmark is drawn once, in the footer.
+// It is the site's "waitlist" form (src/site.json): data-forge-form="waitlist", posted with fetch to the
+// form plugin's endpoint (the brief has no destination yet). An empty required field is stopped before
+// sending, a 2xx answer shows the success state, anything else shows the error state; success is never
+// shown without sending. Props (src/copy.json): id, eyebrow, headline, subheadline, body [], items
+// [{ title, text, meta }], note (it also holds the form's success and error lines), cta { label, href }.
+import site from '../../site.json';
+import Stamp from '../../components/Stamp.astro';
+import Track from '../../components/Track.astro';
+
+const { id = 'features-waitlist', eyebrow, headline = '', subheadline, body = [], items = [], note, cta } = Astro.props;
+// Backtick spans in the copy become <code>, so the visible text carries no backticks.
+const md = (s = '') => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/`([^`]+)`/g, '<code>$1</code>');
+
+const FORM_ID = 'waitlist';
+// The form plugin's endpoint: the brief has no destination yet, so site.json holds no action.
+const ACTION = '/api/form?form=waitlist';
+const form = site.forms[FORM_ID];
+const label = cta?.label ?? form.submitLabel;
+// The success and error lines are written in the page copy's form note.
+const success = note?.match(/Success:\s*(.+?)\s*Error:/)?.[1] ?? 'Stamped. Your email is on the waitlist.';
+const error = note?.match(/Error:\s*(.+)$/)?.[1] ?? 'That email does not look right. Check it and try again.';
+---
+<section class="section section--enamel section--crop mesh-bg radial-light grain ft-wl" id={id} aria-labelledby={`${id}-title`} data-archetype="custom">
+  <div class="ft-wl__edge" data-asset="track-diagram"><Track end /></div>
+
+  <div class="wrap wrap--stage ft-wl__top">
+    {eyebrow && <p class="label ft-wl__eyebrow">{eyebrow}</p>}
+    <div class="ft-wl__title">
+      <h2 id={`${id}-title`}>{headline}</h2>
+      <div class="ft-wl__track" data-asset="track-diagram"><Track end steel /></div>
+    </div>
+  </div>
+
+  <div class="wrap wrap--stage ft-wl__stage">
+    <div class="stamp-host ft-wl__host" data-stamp-card data-motion="form-stamp-land" data-stamp-on="none">
+      <div class="panel panel--tr form-panel ft-wl__panel" data-asset="form-panel">
+        <form
+          class="form ft-wl__form"
+          method="post"
+          action={ACTION}
+          data-forge-form={FORM_ID}
+          data-success={success}
+          data-error={error}
+          aria-labelledby={`${id}-formlabel`}
+          novalidate
+        >
+          {subheadline && <p class="ft-wl__label" id={`${id}-formlabel`}>{subheadline}</p>}
+          <div class="form__fields ft-wl__fields">
+            {form.fields.map((f) => (
+              <div class="field">
+                <label for={`${FORM_ID}-${f.name}-features`}>{f.label}</label>
+                <input
+                  id={`${FORM_ID}-${f.name}-features`}
+                  name={f.name}
+                  type={f.type}
+                  required={f.required}
+                  autocomplete={f.autocomplete}
+                />
+              </div>
+            ))}
+            <button class="btn btn--stage btn--block ft-wl__submit" type="submit" data-motion="button-press">{label}</button>
+          </div>
+          <p class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+        </form>
+        {body.map((line) => <p class="ft-wl__helper">{line}</p>)}
+      </div>
+      <span data-asset="stamp-mark"><Stamp gate={7} rot={5} place="tr" on="view" /></span>
+    </div>
+  </div>
+
+  {items.length > 0 && (
+    <div class="wrap wrap--stage ft-wl__faqwrap">
+      <ul class="ft-wl__faq">
+        {items.map((item) => (
+          <li class="ft-wl__q">
+            <h3>{item.title}</h3>
+            <p set:html={md(item.text)} />
+            <span class="chip" data-asset="source-chip">{item.meta}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  {note && <p class="sr-only">{note}</p>}
+</section>
+
+<script>
+  import { reducedMotion, stampDrop } from '../../lib/motion.js';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('.ft-wl form[data-forge-form]')) {
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const input = form.querySelector<HTMLInputElement>('input[type="email"]');
+    const panel = form.closest<HTMLElement>('.form-panel');
+    const host = form.closest<HTMLElement>('[data-stamp-card]');
+    const show = (state: 'success' | 'error' | 'sending', text: string) => {
+      status.dataset.state = state;
+      status.textContent = text;
+    };
+    // The confirmation or error line prints in over 200 ms and takes focus.
+    const say = (state: 'success' | 'error', text: string) => {
+      show(state, text);
+      if (panel) panel.dataset.state = state;
+      if (!reducedMotion()) status.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 200, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)' });
+      status.focus({ preventScroll: true });
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      // An empty or malformed email is stopped here, before anything is sent, with the plain message.
+      if (input) {
+        const bad = !input.value.trim() || !input.checkValidity();
+        input.setAttribute('aria-invalid', String(bad));
+        if (bad) {
+          say('error', form.dataset.error ?? '');
+          input.focus();
+          return;
+        }
+      }
+      button.disabled = true;
+      show('sending', 'Sending…');
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        say('success', form.dataset.success ?? '');
+        const stamp = host?.querySelector<SVGElement>('.stamp');
+        if (stamp && host) stampDrop(stamp, { gate: 7, card: host, force: true });
+      } catch {
+        say('error', form.dataset.error ?? '');
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .ft-wl { z-index: 1; padding-bottom: var(--pad-dense); --light-x: 70%; --light-y: 60%; }
+  .ft-wl__edge { position: absolute; inset-block: 0; left: calc(var(--margin) - 12px); width: 24px; z-index: 0; color: var(--color-paper); pointer-events: none; }
+  .ft-wl__edge :global(.track) { height: 100%; }
+  .ft-wl__top { position: relative; z-index: 3; padding-left: var(--s-5); }
+  .ft-wl__eyebrow { margin-bottom: var(--s-4); }
+  .ft-wl__title { position: relative; }
+  .ft-wl__title h2 {
+    position: relative; z-index: 1;
+    max-width: 14ch; margin: 0 0 -20px; padding-bottom: 20px;
+    font-size: var(--t-display); line-height: 0.95; letter-spacing: -0.035em;
+  }
+  .ft-wl__track { display: none; }
+
+  .ft-wl__stage { position: relative; z-index: 2; padding-left: var(--s-5); }
+  .ft-wl__host { max-width: 36rem; }
+  .ft-wl__panel { padding: var(--s-5); }
+  .ft-wl__form { max-width: none; }
+  .ft-wl__label { margin: 0 0 var(--s-4); font: 700 var(--t-h3)/1.1 var(--font-display); letter-spacing: -0.015em; text-transform: uppercase; }
+  .ft-wl__fields { display: grid; gap: var(--s-4); }
+  /* Hover and keyboard focus add a second inner rule: a real, visible change on the Join bar. */
+  .ft-wl__submit:hover, .ft-wl__submit:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--btn-bd), inset 0 0 0 4px var(--btn-bg), inset 0 0 0 5px var(--btn-fg);
+  }
+  .ft-wl__helper { margin: var(--s-4) 0 0; font-size: var(--t-body); }
+
+  .ft-wl__faqwrap { padding-left: var(--s-5); }
+  .ft-wl__faq { display: grid; gap: 0; margin: var(--s-9) 0 0; padding: 0; list-style: none; }
+  .ft-wl__q { padding: var(--s-5) 0; background: linear-gradient(var(--color-secondary), var(--color-secondary)) 0 0 / 100% 1px no-repeat; }
+  .ft-wl__q:last-child { border-bottom: 1px solid var(--color-secondary); }
+  .ft-wl__q h3 { margin: 0 0 var(--s-2); font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); }
+  .ft-wl__q p { margin: 0 0 var(--s-3); max-width: 60ch; }
+
+  @media (min-width: 640px) {
+    .ft-wl__edge { display: none; }
+    .ft-wl__top, .ft-wl__stage, .ft-wl__faqwrap { padding-left: 0; }
+    .ft-wl__host, .ft-wl__faq { max-width: none; width: 75%; margin-inline: auto; }
+    /* Keep the label's text clear of the stamp that crosses the chamfer. */
+    .ft-wl__label { padding-right: 14rem; }
+  }
+  @media (min-width: 1024px) {
+    .ft-wl__title { width: 50%; }
+    .ft-wl__title h2 { max-width: 12ch; }
+    .ft-wl__track { display: block; position: absolute; z-index: 0; left: 0; width: 200%; bottom: calc(var(--t-display) * 0.2); color: var(--color-secondary); pointer-events: none; }
+    .ft-wl__stage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .ft-wl__host { grid-column: 4 / span 6; width: auto; margin: 0; }
+    .ft-wl__faqwrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .ft-wl__faq { grid-column: 4 / span 6; width: auto; margin-inline: 0; margin-top: var(--s-9); }
+  }
+  @media (max-width: 639px) {
+    .ft-wl__host { max-width: none; }
+    .ft-wl__panel { padding-top: 72px; }
+  }
+</style>

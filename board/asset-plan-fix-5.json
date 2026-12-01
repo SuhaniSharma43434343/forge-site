@@ -1,0 +1,54 @@
+{
+  "approach_modules": [],
+  "depends_on": [],
+  "evidence": [
+    "design/asset-plan.json",
+    "evidence/tasks/asset-plan-fix-5/attempt-1-verify.log"
+  ],
+  "status": "done",
+  "idempotency_key": "forge-site:asset-plan-fix-5:v1",
+  "budget": {
+    "minutes": 15,
+    "retries": 1
+  },
+  "id": "asset-plan-fix-5",
+  "agent": "creative-director",
+  "inputs": [
+    "intake/brief.json",
+    "intake/material/**",
+    "research/positioning.json",
+    "research/crux.json",
+    "research/summary.md",
+    "design/reference/design-spec.schema.json",
+    "design/direction.json",
+    "design/section-plan.json",
+    "assets/public/**",
+    "assets/unsplash-photos.json",
+    "errors/rules/creative-director.md"
+  ],
+  "owns_files": [
+    "design/asset-plan.json"
+  ],
+  "must_not_touch": [
+    "design/section-plan.json",
+    "site/**",
+    "content/**",
+    "assets/**"
+  ],
+  "acceptance": [
+    "Fix: design/asset-plan.json: asset repair-loop-diagram is not used by any section",
+    "Keep what is already right in the file, and change only what these findings need",
+    "Define every asset id the section plan uses, and no others: its kind, a description someone could act on, its source and its alt text",
+    "source \"client\" or \"licensed\" must name an existing file under assets/public/ (the path relative to that folder) and its licence. Use files that are already there; you cannot download new ones",
+    "A licensed stock photo may only illustrate a kind of work. Its alt text describes what it shows; it must never name this client, say \"our\" or \"finished\", or stand for one of the client's own jobs",
+    "Where no real file exists, use source \"authored\": a detailed inline SVG illustration, CSS artwork or shader the builder will make. Describe it so it looks made on purpose, with layers and depth. Never plan a generic placeholder",
+    "Every section whose media is \"photo\" lists a photo asset, \"video\" a video, and \"custom-authored\" an svg, illustration, css-art, shader or frames asset. No 3D asset unless the media step chose one",
+    "Imagery, in this order: the client's own photos and screens; for software, authored product visuals (a terminal, a browser frame around a real screenshot of the product or of work it made, a diagram), as css-art or svg assets; licensed photos (Unsplash, Pexels or CC0, source \"licensed\", with the photographer, the page URL and the licence recorded) where real places, people or objects matter; and generated images from design/media-prompts.json when the operator has an image generator. Never leave a core section without its visual because no client photo exists",
+    "Every photo has a \"treatment\" that follows design/direction.json artDirection.imageTreatment: duotone in the palette, a mask or shaped crop, a frame, grain, a light leak. A stock photo with no treatment looks like stock",
+    "The file must match the \"assetPlan\" definition in design/reference/design-spec.schema.json",
+    "Read errors/rules/creative-director.md before you start: rules learned from this agent's past mistakes. Follow every one"
+  ],
+  "verify": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\sharm\\Downloads\\forge-harness\\src\\cli\\index.mjs\" check asset-plan",
+  "attempts": 1,
+  "heartbeat_at": "2026-11-13T08:00:38.843Z"
+}

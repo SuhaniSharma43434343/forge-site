@@ -1,0 +1,75 @@
+{
+  "concept": "Scroll is time and the visitor holds the playhead: the film of the approved storyboard (APP-03 primary, APP-02 for the pinned chapters) plays only as fast as they scroll and reverses when they scroll back. One camera on one set (the studio room, its wide monitor, the film reel) moves between saved views; every handover is a full-frame move, never a cut. The motion has a job each time: the screen wall proves the sites are real, the pass through the screen is the one fast move, the reel advancing frame by frame shows the 16 phases, and a stamp landing shows a human approval. Light is the only decoration (red safelight #EC6A4F, amber #D9A441 for what waits on a human, fixer green #8FB59A for approved). Motion intensity stays at 1 outside the pass through the screen: no autoplay loops except dust and 2 to 3 second plate loops, no parallax on body text, no fade-up on everything. Techniques: three-scene (vanilla Three.js, dynamic import after LCP, desktop-class devices only) and gsap-scrolltrigger map the pinned chapters; svg-draw, css-scroll-timeline and view-transitions do the rest in CSS where they can. Together about 191 KB gzip of script on top of the 150 KB base, inside the 460 KB the two approaches allow. Each pin holds for the length of its own content and never longer: every scene's content is rendered in the HTML at all times, nothing is hidden with display none, and a pin never shows an empty stage.",
+  "loading": "Black, then the red desk lamp flickers on for 400 ms and the screen wakes, and the six-build wall appears tile by tile. This is the pre-rendered AVIF poster of scene 1 (under 120 KB) with the headline and the Join the waitlist button in HTML over it on every device, so the first screen is complete before any script. Three.js and GSAP load by dynamic import after LCP, and only on desktop-class devices (768 px or wider, fine pointer, WebGL available, no reduced motion, no save-data); the live set then replaces the poster in a 300 ms crossfade on the identical camera frame, so nothing jumps. If the model or script fails, the poster stays. The WebM captures on the screens use preload none and play only in view, each with a poster frame. Fonts are self-hosted Familjen Grotesk and Instrument Sans with font-display swap, preloaded for the headline weight only.",
+  "navigation": "The floating bar is fixed and never hidden. After 80 px it condenses to the wordmark, the seven gate lights and the Join the waitlist button in a 240 ms ease-out. The gate lights go from amber to fixer green as each stamp lands in the reel (lamp-light), and go back to amber if the visitor scrolls back. While the reel scenes are pinned a small Skip the reel link appears and moves focus to the first scene after the reel. On hover the tabs draw a red underline and the Join button leans up to 4 px toward the pointer while a light runs once along its border (button-press); focus draws a 3 px light outline with a 3 px gap. On a phone the Menu panel slides down in 240 ms ease-out, traps focus, closes on Escape, on a second tap or on choosing a link, and returns focus to Menu. A skip link to the waitlist is the first tab stop. Lenis smooth scroll is synced to ScrollTrigger on pointer devices only.",
+  "pageTransitions": "Between Home and Features the View Transitions API carries the navigation bar, so it never blinks, and crossfades the page body in 240 ms; browsers without it make a plain page change. Inside Home the handovers are the storyboard's: the dolly carries scene 1 into 2, the pass through the screen (a camera move through the monitor plane under a CSS mask of red and green stripes that scales from 1x to 40x) opens onto the reel, the camera locks to the projector gate, and the beam splits into four for the sixth scene. On phones these handovers are CSS clip-path wipes between the pre-rendered stills; under reduced motion they are 300 ms crossfades.",
+  "reducedMotion": "Under prefers-reduced-motion Three.js and GSAP are never loaded: no camera moves, no scrubbing, no pinning, no dust, no particles, no Lenis, no stamp shake and no counting up. Each scene shows its key pre-rendered still and its real text in normal flow, the seven reel frames are stacked in order with their APPROVED stamps already in place, the gate lights are set to their resting state, the screens show their poster frames, hand-overs are 300 ms crossfades or a plain change, and View Transitions are turned off. Phones and slow devices get the same stills with the CSS-only transitions. Every state is complete in the HTML, so scripts off looks the same as reduced motion.",
+  "motions": [
+    {
+      "id": "rail-stamp-on-reach",
+      "kind": "pin",
+      "technique": "gsap-scrolltrigger",
+      "trigger": "Scrolling into the reel chapter (scene 5), where the stage is pinned for 100 vh of scroll per frame with snap to the frame boundaries. Desktop-class devices only: from 768 px with a fine pointer and no reduced motion.",
+      "behaviour": "THE SIGNATURE MOMENT. The camera is locked to the projector gate. As the visitor scrolls, the strip advances one frame at a time: the active frame sits sharp in the gate and the neighbours dim at the edges, the frame counter ('Frame 3 of 7 / P3 to P4') ticks, and the projector pulls down a few pixels as each frame arrives. When a frame that ends on a human gate is reached, its APPROVED stamp lands (see stamp-drop) and the matching navigation gate light goes amber to green. Frames 4 and 5 show their B4 and B5 tags at the action instead of a stamp. Scrolling back lifts the stamp and the frame dims one step. The pin never outlasts its own seven frames, every frame's text is already in the HTML, and the visitor can leave with Skip the reel.",
+      "purpose": "Makes the 16-phase line with seven human approvals visible as a reel the visitor turns, so that scroll position and sign-off feel like the same thing, which is what makes Forge different from tools that sell speed."
+    },
+    {
+      "id": "stamp-drop",
+      "kind": "micro",
+      "trigger": "A frame in the reel (B1, B2, B3, B6, B7) reaches the gate, and the final stamp on the waitlist print.",
+      "behaviour": "The APPROVED stamp in fixer green scales from 1.4 to 1 with a slight rotation in 180 ms, spreads its ink over 120 ms and gives a 6 px shake. It lifts off in reverse when the visitor scrolls back. The sound is off by default and only plays if the visitor has switched it on.",
+      "purpose": "Shows that a gate has been passed by a person, with weight, so approval reads as an event and not as a status label."
+    },
+    {
+      "id": "track-draw",
+      "kind": "scroll",
+      "technique": "svg-draw",
+      "trigger": "A line, gauge, rail or strip scrolls into view (the pass-through stripes, the P0 to P15 frame-counter strip, the 150 KB gauge, the contact sheet's lines).",
+      "behaviour": "The SVG line draws from its start to its end with stroke-dashoffset tied to scroll progress, in CSS scroll timelines where supported (css-scroll-timeline) and with a one-time draw on entry elsewhere. It draws once, 500 to 800 ms equivalent, and holds. Scrolling back undoes it only for the scrubbed lines.",
+      "purpose": "Shows direction and sequence, from the first phase P0 to the last P15, without adding anything to read."
+    },
+    {
+      "id": "lamp-light",
+      "kind": "micro",
+      "trigger": "A gate light or status light changes state: a stamp lands in the reel, a contact-sheet check is ticked, a failure answered by a gate, and the first lamp-on at load.",
+      "behaviour": "A 10 px light eases from amber #D9A441 (waiting on a human) to fixer green #8FB59A (passed) in 240 ms with a small bloom, and the accessible name updates ('Gate B3, passed'). The red desk lamp at load flickers on twice in 400 ms and then holds steady. Colour is never the only signal: a tick and the word PASSED or PENDING accompany it.",
+      "purpose": "Tells the visitor which gates are passed and which still wait for them, using only the status the page really knows."
+    },
+    {
+      "id": "button-press",
+      "kind": "hover",
+      "trigger": "Pointer hover on the Join the waitlist button, the secondary buttons and the navigation tabs, keyboard focus on any of them, and press.",
+      "behaviour": "On hover the primary button leans up to 4 px toward the pointer while a light runs once along its 8 px-radius edge in 600 ms; secondary buttons brighten their border; tabs draw a 2 px red underline. Press sinks the button 1 px with a short settle. Focus draws the 3 px light outline with a 3 px gap, with no motion needed. Nothing depends on hover: touch gets the press state only.",
+      "purpose": "Confirms the action with weight and light rather than colour alone, and makes the one primary action easy to find."
+    },
+    {
+      "id": "tape-strip-drag",
+      "kind": "scroll",
+      "technique": "css-scroll-timeline",
+      "trigger": "The contact-sheet and filmstrip rows: the screening-room scrubber, the row of builds and the row of approaches. Vertical scroll slides the row, or the visitor drags, arrows or swipes it.",
+      "behaviour": "Scroll slides the filmstrip sideways under a fixed marker, and dragging or arrow keys move it directly. The reel cues the change with a three-frame flicker and a title card showing the name, the type of business and 'built from a sample brief'. On touch it is a native horizontal scroller with snap points, 60 to 80 percent card width and the next card peeking.",
+      "purpose": "Lets the visitor choose which real build to look at, and shows that there are several of them, without a grid of cards."
+    },
+    {
+      "id": "compare-switch-swap",
+      "kind": "transition",
+      "trigger": "Choosing a tab or dragging a handle: the You want, You need and Do first tabs, the compare between unguarded and Forge-checked, or the tab bar of the builds.",
+      "behaviour": "The red indicator slides under the chosen tab and the panel content crossfades in under 240 ms; in the compare, the handle moves with the pointer or the arrow keys and nudges once on entry. On a phone tabs replace the handle. The first tab is open by default and every tab's content is in the HTML.",
+      "purpose": "Makes the choice between two states a direct action, so the difference between unguarded and checked is felt and not only described."
+    },
+    {
+      "id": "faq-open",
+      "kind": "micro",
+      "trigger": "Tap, click or Enter on a question row, or scrolling to a question in the desktop index.",
+      "behaviour": "The answer opens in 200 ms ease-out by height with its plus becoming a minus; on desktop the index lights the question in view and clicking a question scrolls to its answer. All answers are visible if the script fails.",
+      "purpose": "Keeps seven deep decision answers findable and readable on a phone without a wall of text."
+    },
+    {
+      "id": "form-stamp-land",
+      "kind": "micro",
+      "trigger": "A successful submit of the waitlist form, after the form handler confirms; invalid entries and focus are handled without this motion.",
+      "behaviour": "The Join the waitlist button becomes the stamp: its outline shape comes down on the hanging print (stamp-drop, labelled APPROVED B7), the print finishes developing from blank paper by a CSS filter and opacity ramp over 600 ms, the seventh gate light turns green, and a green message says what happens next. An invalid entry shows a plain text message with an icon and no stamp. Disabled and submitting states are designed.",
+      "purpose": "Closes the story with the visitor's own stamp, and confirms that their email was actually received before saying so."
+    }
+  ]
+}

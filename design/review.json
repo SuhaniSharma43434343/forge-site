@@ -1,0 +1,72 @@
+{
+  "verdict": "ready",
+  "summary": "The specification is one film told in one world: a darkroom that is also a small cinema, with the 16-phase line and the seven human stamps as its subject. The plan, the copy, the motion plan and the real-media asset plan agree on the points that decide the build: nine Home scenes in the same order in plan and copy, seven Features sections in the same order in plan and copy, real footage, photographs and sample-brief screenshots only, and a still-frame fallback for phones, reduced motion and no WebGL. Awwwards-style scores: Design 8, Usability 7, Creativity 9, Content 8; none is under 7, so none blocks. Usability is the lowest because Home is about 2,350vh of pinned scenes. It is held at 7 by the Skip the reel and Skip to the waitlist links, the always-visible Join button, the phone recomposition with no pins, and the scripts-off page being complete at rest. I found no blocking problem. There is no card grid on Home, no repeated hero or layout across neighbouring sections, no purple, no neon, no flat void, and the one glass surface is the navigation bar. The hero is a staged camera shot and none of the banned heroes. The notes below are for the builder. The main one: design/direction.json still describes a Three.js GLB set, authored illustration plates and a '6 sites' label from before the operator asked for real media only. The section plan, the asset plan, the motion plan and the copy are current and win wherever they differ.",
+  "findings": [
+    {
+      "stage": "direction",
+      "severity": "note",
+      "message": "Out of date against the plan and the asset plan, not blocking. direction.json (interpretation.assetTreatment, artDirection.imageTreatment, hero, threeD.where) describes a GLB under 3 MB with a desk, chair, figure, reel and projector, seven 'authored illustration' frame plates, 'never stock', and a '6 sites, built from sample briefs' mono label. design/asset-plan.json and design/section-plan.json record the operator's later decision (2026-11-13): real media only, no model file, no drawn art. The Three.js stage is flat planes textured with the real creator-desk footage, the showcase screenshots, the projector and reel footage, and the photographs. How to resolve: the builder follows the asset plan and the section plan. Load no GLB. Make the seven frame plates the real photographs, footage and screenshots the plan lists. The stock footage and photographs are Pexels-licensed and credited in the footer, and only the build screenshots are 'Forge's own'. Print no '6 sites' label; the copy's note 'Built by Forge from sample briefs. None is a client site.' is the only caption. Keep the direction's concept, palette, type, nav, footer and transitions as written."
+    },
+    {
+      "stage": "motion-plan",
+      "severity": "note",
+      "message": "motion-plan rail-stamp-on-reach, and also direction.json (typography, composition) and design-system, put a frame counter reading 'Frame 3 of 7 / P3 to P4' and phase ranges per frame. research/crux.json and the section plan are explicit that the material does not map phases to gates, and the copy's frame meta reads only 'Frame N of 7'. How to resolve: the counter shows 'Frame N of 7' and the gate code (B1 to B7) only. Do not print any P-range on a frame. P0 to P15 appears only as the two end labels of the 16-tick axis and in the reel numerals, as the copy and section plan say. This keeps the claim off the page and the claims gate clean."
+    },
+    {
+      "stage": "media-prompts",
+      "severity": "note",
+      "message": "media-prompts.json styleLock says 'No photograph or video is generated ... every section is authored in SVG, CSS or Three.js', and its prompts read as generation briefs. The asset plan and media-review.json say the opposite and are current: every image is a real Pexels file or a real showcase screenshot, already inspected and passed. How to resolve: the builder generates nothing and uses the files named in design/asset-plan.json. The prompts are only a description of the intended frame and crop, and a prompt line never overrides the asset plan. Apply the crops and grades media-review asks for."
+    },
+    {
+      "stage": "media-review",
+      "severity": "note",
+      "message": "Carry these media-review conditions into the build: (1) crop the stamp-paper clip tight on the hand and one card, so the baked-in words ('i love you', 'goodbye', 'thank you' and so on) never show, and keep APPROVED and PENDING as HTML; (2) crop or bury 'CARSON 10X' and 'FUJI 100 ACROS II' on the negatives-loupe photograph; (3) crush the green lamp in creator-desk and let the vignette take the lower-left third to near black under the headline; (4) the projector-mechanism poster is bright grey, so keep it at the 18 to 30 percent cone with the heavy darkening and never as a sharp hero; (5) the Harbor and Cold Cafe screenshots contain sample-brief prices, a '5 weeks' kitchen caption and stock photos, so always show the sample-brief caption beside them and crop so none is offered as a Forge result."
+    },
+    {
+      "stage": "section-plan",
+      "severity": "note",
+      "message": "Wall count: home-stage says 'six real build screenshots', but asset-plan compare-slate lists the showroom plus six others (seven files). How to resolve: tile exactly six, with the showroom as the lead tile and aerocraft-home, saltline-home, harbor-home, cold-cafe-cinematic-home and cold-cafe-spline-home as the other five. cold-cafe-brew-home is kept for scene 6 and the Features bento. Print no count of builds anywhere, as the copy requires."
+    },
+    {
+      "stage": "copy",
+      "severity": "note",
+      "message": "home-into-the-screen note 'The camera goes through the screen. This scene carries no claims.' is a build note, not site copy. How to resolve: render it as a visually hidden caption for screen readers, not as visible text, so the passage stays a pure image. Show only the headline 'How a site is made' and the Skip the reel link. In home-seven-frames, the APPROVED and PENDING stamps are an illustration of order, as the section note says. Keep that note visible directly under the strip so a stamp is never read as a real approval."
+    },
+    {
+      "stage": "asset-plan",
+      "severity": "note",
+      "message": "Reuse: prints-drying appears in Home scene 5 (B1), Home scene 9, Features gates and Features pipeline, and negatives-loupe in scene 5 (B3), scene 8 and Features gates. They sit in different scenes and crops, so this is acceptable. Resolve it by differing the crop and tilt each time: scene 9 hangs the print at 2 degrees on the left, Features gates crops hard right, and the B1 plate is a tight frame crop. Never use the same crop twice on one page."
+    },
+    {
+      "stage": "section-plan",
+      "severity": "note",
+      "message": "Phone budget: scenes 1 to 5 on a phone are stills with CSS wipes, so the poster AVIFs (scene 1 under 120 KB) must be made from the real footage frames and the showcase wall, with the headline in HTML. The seven-frame vertical strip needs a visible 'Frame N of 7' label on each frame so the order survives without the pin. Keep the six decision answers on scene 9 as details rows, closed by default on a phone, so the waitlist panel stays above them."
+    }
+  ],
+  "litmus": {
+    "couldBeAnyCompany": {
+      "answer": "no",
+      "note": "The darkroom and cinema world, the seven stamps on a 16-phase reel, the 14-gate contact sheet and the 'AI writes it. You hold the stamp.' close all come from the one thing only Forge claims: a human signs every gate. Swap the name and the site stops making sense."
+    },
+    "worksWithoutDecoration": {
+      "answer": "yes",
+      "note": "With Three.js, GSAP, Lenis and dust off, every scene is a pre-rendered or real still with its sentences in the HTML in reading order. The seven frames become a vertical snap strip, the stamps an ordered list and the 14 gates a list of buttons. Hierarchy rests on the type scale and the focal point of each plate, not on motion."
+    },
+    "artDirected": {
+      "answer": "yes",
+      "note": "Light, depth, imagery and motion all come from the safelight, the projector beam and the lit screen. The real footage is graded to one palette, build screenshots are never recoloured as evidence, and motion is physical: the reel turns at scroll speed and the stamp lands with weight. The stale GLB and illustration lines in direction.json are covered by a note."
+    },
+    "everySectionHasAReason": {
+      "answer": "yes",
+      "note": "Each section carries a hierarchyStep and a funnel stage: Home runs awareness (1, 2), interest (3, 4, 5, 6), desire (7, 8) and action (9); Features runs awareness, interest, desire and action. The pass through the screen is a passage that carries no claim, justified as the signature hand-over."
+    },
+    "claimsRealAndSourced": {
+      "answer": "yes",
+      "note": "Every number (16, P0 to P15, 7, B1 to B7, 14, 150 KB, 8 approaches) comes from the brief or the readme and is in content/claims.json. The open gaps in research/crux.json (14 gate names, price, licence, launch date, waitlist benefit, privacy notice) are written as 'Not decided yet' or kept as area names and are not filled. The unsourced phase-range counter is handled by a note, so it stays off the page."
+    },
+    "rhythmAndPointOfView": {
+      "answer": "yes",
+      "note": "Dark single-focus scenes 1 to 5, a wide lateral scene 6, a room in scene 7, the one lit table in scene 8 and a centred red close in scene 9. No two neighbours share a layout, and the page has a clear voice: a strict, fair darkroom printer who counts instead of boasting."
+    }
+  }
+}

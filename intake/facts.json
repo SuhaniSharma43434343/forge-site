@@ -1,0 +1,367 @@
+{
+  "project": "forge-site",
+  "schemaVersion": "0.1.0",
+  "facts": [
+    {
+      "field": "projectType",
+      "status": "known",
+      "value": "launch",
+      "source": {
+        "kind": "answer",
+        "questionId": "q-project-type"
+      },
+      "assumption": false
+    },
+    {
+      "field": "client.name",
+      "status": "known",
+      "value": "Forge Harness",
+      "source": {
+        "kind": "answer",
+        "questionId": "q-client-name"
+      },
+      "assumption": false
+    },
+    {
+      "field": "tier",
+      "status": "known",
+      "value": "L",
+      "source": {
+        "kind": "answer",
+        "questionId": "q-tier"
+      },
+      "assumption": false
+    },
+    {
+      "field": "constraints.deviceFloor",
+      "status": "inferred",
+      "value": "mid",
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-device-floor"
+      },
+      "assumption": true,
+      "reason": "Safe default for most audiences."
+    },
+    {
+      "field": "client.industry",
+      "status": "known",
+      "value": "an AI website production harness that turns client briefs into verified Astro websites with human approval gates, anti-AI slop checks, TAYA growth content, and error memory",
+      "source": {
+        "kind": "answer",
+        "questionId": "q-industry"
+      },
+      "assumption": false
+    },
+    {
+      "field": "brand.motionIntensity",
+      "status": "inferred",
+      "value": 1,
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-motion-intensity"
+      },
+      "assumption": true,
+      "reason": "Subtle motion reads as polished without costing performance or accessibility."
+    },
+    {
+      "field": "brand.tone",
+      "status": "inferred",
+      "value": [
+        "clear",
+        "trustworthy"
+      ],
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-tone"
+      },
+      "assumption": true,
+      "reason": "A safe starting tone; the design directions at P4 explore further."
+    },
+    {
+      "field": "constraints.accessibility",
+      "status": "inferred",
+      "value": "WCAG 2.2 AA",
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-accessibility"
+      },
+      "assumption": true,
+      "reason": "AA is the legal and practical standard for most sites."
+    },
+    {
+      "field": "features.interactive",
+      "status": "inferred",
+      "value": [],
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-interactive"
+      },
+      "assumption": true,
+      "reason": "No special feature keeps cost and risk down; one can be added at B1."
+    },
+    {
+      "field": "goals",
+      "status": "inferred",
+      "value": [
+        {
+          "id": "sign-ups",
+          "statement": "Build a waitlist before launch day"
+        }
+      ],
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-launch-goals"
+      },
+      "assumption": true,
+      "reason": "The usual main goal for a launch site."
+    },
+    {
+      "field": "audience",
+      "status": "inferred",
+      "value": [
+        {
+          "segment": "Early adopters",
+          "need": "Understand the product quickly and sign up",
+          "action": "Sign up"
+        }
+      ],
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-launch-audience"
+      },
+      "assumption": true,
+      "reason": "The usual main audience for a launch site; research in P2 refines it."
+    },
+    {
+      "field": "pages",
+      "status": "inferred",
+      "value": [
+        {
+          "slug": "/",
+          "title": "Home",
+          "purpose": "Tell the launch story",
+          "cta": "Join the waitlist"
+        },
+        {
+          "slug": "/features",
+          "title": "Features",
+          "purpose": "Show what the product does",
+          "cta": "Join the waitlist"
+        }
+      ],
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-launch-pages"
+      },
+      "assumption": true,
+      "reason": "A standard page set for a launch site, each with a call to action."
+    },
+    {
+      "field": "business.visitorSources",
+      "status": "inferred",
+      "value": [
+        "google-search",
+        "instagram"
+      ],
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-visitor-sources"
+      },
+      "assumption": true,
+      "reason": "The usual routes for a local business."
+    },
+    {
+      "field": "business.visitorDevice",
+      "status": "inferred",
+      "value": "phone-mostly",
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-visitor-device"
+      },
+      "assumption": true,
+      "reason": "Most visitors to a local business use a phone."
+    },
+    {
+      "field": "truths",
+      "status": "known",
+      "value": [
+        {
+          "text": "16-phase website production pipeline (P0 to P15) with 7 human approval gates (B1 to B7)",
+          "kind": "method"
+        },
+        {
+          "text": "14 automated quality gates checking accessibility, SEO, speed, CSS states, and content parity",
+          "kind": "number"
+        },
+        {
+          "text": "Astro static starter capped at 150 KB JavaScript with 8 selectable approaches (APP-01 to APP-08)",
+          "kind": "material"
+        },
+        {
+          "text": "Built-in Anti-AI Slop checks, 6-step page hierarchy, and Remember My Error agent memory",
+          "kind": "method"
+        }
+      ],
+      "source": {
+        "kind": "answer",
+        "questionId": "q-truths"
+      },
+      "assumption": false
+    },
+    {
+      "field": "access",
+      "status": "inferred",
+      "value": {},
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-access"
+      },
+      "assumption": true,
+      "reason": "Nothing given yet: the B1 plan lists each item to ask for on day one."
+    },
+    {
+      "field": "features.forms",
+      "status": "inferred",
+      "value": [
+        {
+          "id": "waitlist",
+          "purpose": "Waitlist sign-up",
+          "fields": [
+            "email"
+          ],
+          "destination": "form-function"
+        }
+      ],
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-launch-forms"
+      },
+      "assumption": true,
+      "reason": "The form a launch site usually needs, sent through the form plugin."
+    },
+    {
+      "field": "brand.existingAssets.logo",
+      "status": "inferred",
+      "value": false,
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-logo"
+      },
+      "assumption": true,
+      "reason": "Plan a simple wordmark until a logo file arrives."
+    },
+    {
+      "field": "brand.existingAssets.photography",
+      "status": "inferred",
+      "value": false,
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-photography"
+      },
+      "assumption": true,
+      "reason": "Plan for licensed stock or illustration, each recorded in the licence register."
+    },
+    {
+      "field": "brand.existingAssets.colours",
+      "status": "inferred",
+      "value": [],
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-brand-colours"
+      },
+      "assumption": true,
+      "reason": "No set colours, so the directions use palettes chosen for the tone."
+    },
+    {
+      "field": "jobs",
+      "status": "inferred",
+      "value": [],
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-jobs"
+      },
+      "assumption": true,
+      "reason": "Each page's call to action stands in until the client names the jobs."
+    },
+    {
+      "field": "brand.existingAssets.fonts",
+      "status": "inferred",
+      "value": [],
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-brand-fonts"
+      },
+      "assumption": true,
+      "reason": "No set fonts, so the directions pair open fonts chosen for the tone."
+    },
+    {
+      "field": "constraints.hosting",
+      "status": "inferred",
+      "value": "undecided",
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-hosting"
+      },
+      "assumption": true,
+      "reason": "Hosting is only needed at deploy (B7), so it can wait."
+    },
+    {
+      "field": "contentRules",
+      "status": "inferred",
+      "value": [],
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-content-rules"
+      },
+      "assumption": true,
+      "reason": "No rules unless the client names them."
+    },
+    {
+      "field": "brand.avoid",
+      "status": "inferred",
+      "value": [],
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-avoid"
+      },
+      "assumption": true,
+      "reason": "Nothing to avoid unless the client names it."
+    },
+    {
+      "field": "client.languages",
+      "status": "inferred",
+      "value": [
+        "en"
+      ],
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-languages"
+      },
+      "assumption": true,
+      "reason": "English, unless the client says otherwise."
+    },
+    {
+      "field": "constraints.deadline",
+      "status": "inferred",
+      "value": null,
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-deadline"
+      },
+      "assumption": true,
+      "reason": "No deadline unless the client gives one."
+    },
+    {
+      "field": "client.existingSite",
+      "status": "inferred",
+      "value": null,
+      "source": {
+        "kind": "recommendation",
+        "questionId": "q-existing-site"
+      },
+      "assumption": true,
+      "reason": "No current site unless the client names one."
+    }
+  ]
+}

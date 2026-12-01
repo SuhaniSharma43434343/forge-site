@@ -1,0 +1,72 @@
+{
+  "approach_modules": [],
+  "depends_on": [],
+  "evidence": [
+    "design/review.json",
+    "design/design-system.json",
+    "design/motion-plan.json",
+    "design/asset-plan.json",
+    "design/section-plan.json",
+    "content/copy.json",
+    "evidence/tasks/design-review-3/attempt-1-verify.log"
+  ],
+  "status": "done",
+  "idempotency_key": "forge-site:design-review-3:v1",
+  "budget": {
+    "minutes": 20,
+    "retries": 1
+  },
+  "id": "design-review-3",
+  "agent": "design-manager",
+  "inputs": [
+    "intake/brief.json",
+    "intake/material/**",
+    "research/positioning.json",
+    "research/crux.json",
+    "research/summary.md",
+    "design/reference/design-spec.schema.json",
+    "design/direction.json",
+    "design/direction.md",
+    "design/design-system.json",
+    "design/section-plan.json",
+    "design/motion-plan.json",
+    "design/asset-plan.json",
+    "design/directions.json",
+    "content/copy.json",
+    "design/reference/methodologies/**",
+    "design/reference/craft/**",
+    "design/media-prompts.json",
+    "design/media-review.json",
+    "errors/rules/design-manager.md"
+  ],
+  "owns_files": [
+    "design/review.json"
+  ],
+  "must_not_touch": [
+    "design/direction.json",
+    "design/direction.md",
+    "design/design-system.json",
+    "design/section-plan.json",
+    "design/motion-plan.json",
+    "design/asset-plan.json",
+    "content/**",
+    "site/**"
+  ],
+  "acceptance": [
+    "Read the whole specification as one piece of work, and judge what a checker cannot: does each section serve the concept, is the chosen approach followed as a complete method with nothing borrowed from another, does the copy sound like this particular business, would two sections look the same, can a builder implement each section without guessing",
+    "Judge the CURRENT plan and the CURRENT copy together. Where they disagree with each other (the plan quotes or stages text the copy no longer contains, or vice versa), the finding goes against the stage that is out of date - usually section-plan - never against the build, and never by asking for removed text back",
+    "A finding is \"blocking\" only if building the specification as written would give a wrong or generic site: a section that does not serve the concept, a borrowed technique, two sections that would look alike, copy that could be any business, a contradiction with no sensible reading, or a section with no real layout. Each blocking finding names the stage that owns it and exactly what must change",
+    "Everything smaller is a \"note\", not blocking: where a small label goes, a detail the design system already settles, a wording slip, a value a competent builder would resolve from the rest of the specification. The builder reads your notes, so spell out how to resolve each. Do not send a stage back to polish it",
+    "verdict \"ready\" if there are no blocking findings, even with notes. Otherwise verdict \"changes\"",
+    "Read design/reference/craft/awwwards.md. Score the specification 1 to 10 for Design, Usability, Creativity and Content as Awwwards would. A score under 7 on any is a blocking finding naming the stage that owns it and the exact change. A centred hero, equal cards and fade-up motion on everything is a 4",
+    "Judge the plan, the copy (content/copy.json), the media prompts (design/media-prompts.json) and the media check (design/media-review.json) together, as one site, before any of it is built",
+    "Each of these is a blocking finding against the stage that owns it: everything is a card; the same three-card section; repeated rounded rectangles; purple gradients; random floating orbs or decorative 3D; typography without personality; generic centred headings; cramped sections with no room to breathe; the same layout repeated across neighbouring sections; the same hero structure every project has (headline left with a photo right, or centred over a photo); random AI graphics; stock images with no visual concept; animation with no purpose; the same three-layer text stack in every section; generic headlines with no marketing voice; a hero with no memorable focal point or hook; no user flow between sections and pages; rounded corners, shadows and glass used everywhere; harsh brutalist boxes, three flat colours with no depth, light or texture, and crude 90s forms; more decoration than intention; a mobile layout that is only the desktop stacked",
+    "Demand, and send back when missing: distinct section compositions; strong visual hierarchy; brand-specific storytelling; intentional negative space; premium imagery with a treatment; creative navigation and footer; meaningful interaction; one consistent art direction (design/direction.json artDirection and design/design-system.json atmosphere) carried into every section's \"visual\"",
+    "Answer the six litmus questions in \"litmus\", each \"yes\" or \"no\" with a note: couldBeAnyCompany (could this site belong to any company?), worksWithoutDecoration (with the effects switched off, by reduced motion or no WebGL, do the structure and hierarchy still stand? This does not ask for a site without effects), artDirected (do depth, light, imagery and motion all come from one concept?), everySectionHasAReason (does every section have a clear reason to exist in the six-step hierarchy?), claimsRealAndSourced (are all claims real and sourced?), rhythmAndPointOfView (does the page have rhythm, hierarchy and a memorable point of view?). Any failing answer (yes to the first, no to the others) means verdict \"changes\", with a blocking finding naming the stage and the exact change",
+    "The file must match the \"designReview\" definition in design/reference/design-spec.schema.json",
+    "Read errors/rules/design-manager.md before you start: rules learned from this agent's past mistakes. Follow every one"
+  ],
+  "verify": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\sharm\\Downloads\\forge-harness\\src\\cli\\index.mjs\" check review",
+  "attempts": 1,
+  "heartbeat_at": "2026-11-12T19:21:05.547Z"
+}

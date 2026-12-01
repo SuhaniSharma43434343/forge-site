@@ -1,0 +1,199 @@
+{
+  "personality": "A darkroom printer who is also a projectionist: strict but fair, dry and exact, warm instead of cold. It counts things and shows the count (16 phases, 7 approvals, 14 checks, 8 approaches, 150 KB) and it will not take a print out of the tray until a human has looked at it and signed. The site is a film the visitor holds the playhead of: slow, physical, long shots and one fast move (the pass through the screen). It says what Forge is not as plainly as what it is, and every site it shows was built from a sample brief and says so. Calm, because motion intensity is 1: it moves like a safelight and a projector, never like a trailer. Humour, where there is any, comes from the lamp, the tray and the stamp, never from jokes about AI.",
+  "visualLanguage": [
+    "Every light has a source in the scene. The page is warm black #160F0D and is lit only by four things: the red safelight lamp (a radial wash from the lower left of scene 1, fading out by 60 per cent of its radius), the projector beam (a narrow warm-white cone from scene 4 to scene 7), the wide monitor and cinema screen (they light the room and the figure), and the light table of scene 8. Fine grain at 4 to 8 per cent sits over every dark scene, so no section is a flat black. There is no navy, no electric blue, no purple and no neon.",
+    "Status is colour, and only status: safelight red #EC6A4F means live (the lamp, the primary button, the active reel frame), amber #D9A441 means held and pending a human (a PENDING tag, a gate light before its stamp, the loupe), and fixer green #8FB59A means approved or passed (an APPROVED stamp, a passed gate light, a ticked frame). The three never decorate anything else, and every status also carries a word or an icon, never colour alone.",
+    "The stamp: a square-shouldered rubber-stamp impression, set large and tilted 3 to 6 degrees, ink in fixer green with a rough-edge mask and a thin double outline, reading APPROVED B1 to B7. It lands with a short thud (scale 1.4 to 1, a 6 px shake, a 120 ms ink spread), lifts off when the visitor scrolls back, lands on five of the seven frames in the reel, and returns once more as the Join the waitlist button in the last scene. It is the one recurring device of the brand and it is never drawn with a filter.",
+    "The frame and the letterbox: the scenes are camera frames. Scenes 1 to 5 are full-bleed plates composed in thirds with the subject low or off-axis and type overlapping the image; the reel is a film strip with sprocket-hole ticks along its edges and a frame counter ('Frame 3 of 7 / P3 to P4') set in tabular numerals; images sit in a thin letterbox with a vignette. This is the language of film leader and projector gate, borrowed from outside web design along with the darkroom contact sheet and the proof-approval stamp.",
+    "The device that breaks the grid: plates, screens and the strip refuse the 1200 px column. In at least a third of the sections something overlaps, bleeds or is cropped by the viewport: scene 1's monitor wall bleeds past both edges with the headline overlapping the figure's shadow; scene 2's three lines hang in front of a screen that fills 70 per cent of the frame; the reel strip runs off both sides with the neighbouring frames cropped dim; scene 6's four hanging screens are staggered in depth and the outer two are cropped by the viewport; scene 7's silhouetted seats cut across the bottom; scene 8's light table is rotated a few degrees and cropped; the credits wordmark is cropped at the bottom edge.",
+    "Evidence is never recoloured: screenshots and scroll captures of Forge's own builds are shown as lit screens inside the scenes, treated only by the room's light, a 4 to 6 per cent grain and a vignette, captioned plainly 'built from a sample brief', and never styled as a client's work. Layered dark surfaces carry the rest: raised panels one warm step lighter with a 1 px top-edge rim light, sunken wells one step darker, and a safelight glow border on the one thing that matters (the waitlist panel, the active reel frame).",
+    "Counts and codes are data: tabular numerals for P0 to P15, B1 to B7, 16, 7, 14, 8 and 150 KB, with small tracked capitals in Instrument Sans against large Familjen Grotesk, and facts as ruled rows, frames or a contact sheet of different sizes. There is no equal card grid anywhere on the home page, and no outlined, 25 to 40 vw ghost type."
+  ],
+  "color": {
+    "primary": "#EC6A4F",
+    "secondary": "#8FB59A",
+    "accent": "#D9A441",
+    "background": "#160F0D",
+    "surface": "#1f1815",
+    "text": "#F2E6DA",
+    "muted": "#B3A496",
+    "usage": "One dominant colour and one sharp accent. The dominant colour is warm black (background #160F0D), which is the ground of all nine scenes and of the footer credits, so the page is one cohesive dark canvas with no striping between black and stark white. Print white (text #F2E6DA, about 15.4:1 on the ground) is body, headings and the surfaces that are paper: it may fill the light-table panel of scene 8 as a bounded, lit slab inside the dark room (text on it is warm black #160F0D, about 15:1), never as a full-width white section. Muted #B3A496 (about 7.8:1) is captions, labels and secondary lines. Surface #1f1815 is raised panels, the navigation bar, the waitlist panel and the contact-sheet frames (text on it about 14.3:1); sunken wells (form inputs, the dark gaps between frames) are a darker tint of the ground and are written as atmosphere surfaces. The sharp accent is safelight red (primary #EC6A4F, about 6.1:1 on the ground): the lamp, the fill of the Join the waitlist button with warm-black text (about 6:1), the active reel frame, the focus ring on fields, the circled frame on the contact sheet, the glow border on the waitlist panel and the words 'the stamp' in the closing headline, and nowhere else. Amber (accent #D9A441, about 8:1) is only what is pending a human: PENDING tags, a held gate light, the B4 and B5 action tags and the loupe. Fixer green (secondary #8FB59A, about 8:1 on the ground) is only what has passed: the APPROVED stamp ink, a passed gate light, a ticked frame and the success message. Red, amber and green are never used for links, decoration or large backgrounds, and status is never carried by colour alone. Contrast: body text meets 4.5:1 and large text and UI meet 3:1 in every pairing listed here; buttons and gate lights have at least 3:1 against their neighbours."
+  },
+  "typography": {
+    "display": "Familjen Grotesk (OFL-1.1, via Fontsource), the B2 display face, named first in the stack: Familjen Grotesk, system-ui, sans-serif. Weight 700 for headlines, the wordmark, the stamp text, the frame counter and button labels; weight 400 for the large light counter digits. Tight tracking (about -0.03em at large sizes), line height 0.95 to 1.1, tabular numerals for P0 to P15, B1 to B7 and every count. Large type is treated as an image where the storyboard says so: the three lines of scene 2 are made of light in the air in front of the screen, the frame counter and APPROVED stamp of scene 5 are set large and tilted, and the closing line of scene 9 is the one display moment of the Home page.",
+    "body": "Instrument Sans (OFL-1.1, via Fontsource), the B2 body face, named first in the stack: Instrument Sans, system-ui, sans-serif. Weights 400 and 700. 17 px on a phone and 18 px on desktop at line height 1.6, line length 45 to 70 characters, placed sparsely like film subtitles over the plates. Also sets labels, captions and chips, in small tracked capitals when short.",
+    "pairingReason": "A characterful grotesk for display against a clear, quiet sans for body: two families, contrast in weight and size rather than genre, which keeps the film precise and trustworthy like a developer platform while Familjen Grotesk's quirks give the headlines a voice a default sans would not have. The scale ratio is 1.2 between the small steps, with the display and poster steps deliberately broken out of the scale for contrast against the 18 px body. Only the B2 weights (400 and 700 of each) are loaded as Latin woff2 subsets, self-hosted through Fontsource with font-display swap, so the payload stays small on a mid phone. No third family, no Inter or Space Grotesk, and IBM Plex Mono is not added: small codes and labels are Instrument Sans in tracked capitals with tabular figures.",
+    "hierarchy": [
+      {
+        "role": "Poster numeral (one moment, Features page only)",
+        "size": "clamp(7rem, 4rem + 12vw, 14rem)",
+        "weight": 700,
+        "lineHeight": 0.85,
+        "tracking": "-0.04em",
+        "use": "Familjen Grotesk 700, filled and never outlined, at most 14 rem (224 px), cropped by the viewport edge. The poster 14 for the quality gates on Features, aria-hidden with the same fact stated in text beside it. The Home page has no poster numeral: its one big moment is the closing display line, so the two pages each have one."
+      },
+      {
+        "role": "Display (h1 and the closing line)",
+        "size": "clamp(3rem, 1.2rem + 7.5vw, 7.5rem)",
+        "weight": 700,
+        "lineHeight": 0.98,
+        "tracking": "-0.03em",
+        "use": "Familjen Grotesk 700. The hero headline in scene 1, the three light-lines of scene 2 and the closing 'AI writes it. You hold the stamp.' with 'the stamp' in safelight red. On desktop it reaches 120 px against an 18 px body, 6.7 times the body size."
+      },
+      {
+        "role": "Heading 2 (scene and section title)",
+        "size": "clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem)",
+        "weight": 700,
+        "lineHeight": 1.04,
+        "tracking": "-0.025em",
+        "use": "Familjen Grotesk 700. 'Sixteen phases. Seven approvals. One reel.', 'One brief. Four websites.', the contact sheet title and Features section titles."
+      },
+      {
+        "role": "Heading 3 (frame, gate and build title)",
+        "size": "clamp(1.5rem, 1.2rem + 1.1vw, 2.25rem)",
+        "weight": 700,
+        "lineHeight": 1.1,
+        "tracking": "-0.015em",
+        "use": "Familjen Grotesk 700. The title of each reel frame (one title and one sentence per frame), each hanging screen's build name and each gate's name."
+      },
+      {
+        "role": "Frame counter and stamp text",
+        "size": "clamp(2rem, 1.2rem + 3vw, 4rem)",
+        "weight": 700,
+        "lineHeight": 1,
+        "tracking": "-0.01em",
+        "use": "Familjen Grotesk 700 with tabular figures, set large and tilted 3 to 6 degrees where the storyboard asks: 'Frame 3 of 7', 'P3 to P4', APPROVED B3. Filled, never outlined."
+      },
+      {
+        "role": "Lead paragraph and subtitle line",
+        "size": "clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem)",
+        "weight": 400,
+        "lineHeight": 1.5,
+        "use": "Instrument Sans 400. The sentence under a headline and the film-subtitle lines placed over the plates, each a single idea."
+      },
+      {
+        "role": "Body",
+        "size": "clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem)",
+        "weight": 400,
+        "lineHeight": 1.6,
+        "use": "Instrument Sans 400 (700 for emphasis). All running text: 17 px on a phone, 18 px on desktop, never below 16 px."
+      },
+      {
+        "role": "Label, caption and chip",
+        "size": "0.8125rem",
+        "weight": 700,
+        "lineHeight": 1.2,
+        "tracking": "0.12em",
+        "use": "Instrument Sans 700 in tracked capitals with tabular figures. PENDING, PASSED, B1 to B7, P0 to P15, 'BUILT FROM A SAMPLE BRIEF' captions and slate labels. Short labels only, never sentences; nothing the visitor must read as a sentence goes below body size."
+      },
+      {
+        "role": "Button label",
+        "size": "1.0625rem",
+        "weight": 700,
+        "lineHeight": 1,
+        "tracking": "0.01em",
+        "use": "Familjen Grotesk 700. Buttons and navigation tabs."
+      }
+    ]
+  },
+  "spacing": {
+    "scale": ["4px", "8px", "12px", "16px", "24px", "32px", "48px", "64px", "96px", "128px"],
+    "sectionRhythm": "One warm-black ground throughout, so rhythm comes from scale, light and layout, never from flipping to a stark white section. The nine scenes alternate deep and wide: scenes 1 to 5 are dark, deep and single-focus on one continuous stage (one camera, one lamp); scene 6 is wide and lateral with the beam splitting into four; scene 7 is a room seen from the back row; scene 8 is the one bright scene, a lit table that is a bounded slab inside the dark; scene 9 returns to the red dark and is the only centred composition. No two neighbouring scenes share a layout. DOM scenes take 96 px of vertical padding on a phone and 128 px on desktop; the full-bleed plates of scenes 1 to 5 take the viewport. Scroll runs about 2,350 vh in nine scenes, but no stretch of it is a blank void: every pinned beat is a fully composed frame with something changing as the visitor scrolls (the reel gives each of its seven frames about 100 vh and each is a finished plate), inactive steps are never hidden with display none, and every pin releases on its own and has a 'Skip the reel' or 'Skip to the waitlist' way out. Inside a scene, spacing steps in multiples of 8 px: related items sit 16 to 24 px apart and groups 48 to 64 px apart."
+  },
+  "grid": {
+    "columns": 12,
+    "gutter": "24px on desktop and tablet, 16px on a phone",
+    "maxWidth": "1200px for DOM scenes (6, 8, 9 and the Features page); plates, screens, the reel strip and the light table may run to the viewport edge",
+    "rules": "A 12-column grid on desktop (8 on tablet, 4 on a phone), content centred in 1200 px with 24 to 32 px side margins. Scenes 1 to 5 are full-bleed plates composed in thirds: the subject low or off-axis, text on the lower-left third over the figure's shadow, body copy in at most 5 columns so lines stay at 45 to 70 characters. Scene 5 lays the strip horizontally with the active frame sharp in the gate and neighbours dim and cropped at the edges, the frame counter at the side and a row of seven gate boxes below. Scene 6 puts the brief at the left in 4 columns and four screens staggered in depth across the rest, the outer two cropped. Scene 8 is a top-down light table rotated 2 to 3 degrees. Scene 9 is a single centred column of 6. Sections break the grid on purpose, in far more than a third of them: plates bleed, screens overlap type, the strip is cropped, the table is rotated, the credits wordmark is cropped at the bottom edge. Layer order, bottom to top: ground, grain and light washes, plates and screens, vignette, text, stamps, glow borders, navigation bar."
+  },
+  "surfaces": {
+    "borders": "1 px hairlines in the text colour at 8 to 10 per cent on every panel, frame, chip and input; a 1 px top-edge rim light (text colour at about 14 per cent) on raised panels; one safelight glow border (red at about 32 per cent with a soft outer glow) on the waitlist panel and the active reel frame only. The focus outline is 3 px. No dashed or decorative borders; sprocket-hole ticks on the strip are drawn as small dark squares, not borders.",
+    "shadows": "Tinted warm elevation in three steps built from the warm-black ground toward black with a hint of safelight red, never pure black and never grey: low 0 1px 2px, mid 0 8px 24px, high 0 24px 56px. Panels and contact-sheet frames sit on mid; the floating navigation, the hanging screens and the waitlist panel sit on high; the glow border is the only coloured shadow. In the scenes, shadow is baked light: the lamp's cone, the screen's spill and the projector beam, not stacked drop shadows.",
+    "radius": "A scale, not one value: 8 px (buttons, inputs, tabs), 14 px (panels, contact-sheet frames, browser frames, the reel frames' plates), 22 px (the waitlist panel and large slabs) and 999 px (chips, the gate lights, the navigation pill). The stamp is the exception on purpose: square-shouldered with a 2 px corner, because it is a rubber impression, not a component. Nested corners step down by the padding so inner and outer curves stay concentric.",
+    "treatments": "Layered surfaces: the warm-black page, a raised surface one step lighter and warmer (surface #1f1815, and #2a1e19 for the active frame), and sunken wells one step darker (#100a08) for inputs and the gaps between frames. Fine film grain at 4 to 8 per cent over every dark scene, a vignette on every screen and plate, and light as washes and beams, never a flat void. Glass (a translucent fill with a 14 px blur) is used on the floating navigation bar only. Refined pill badges and rounded corners are welcome; bento tiles with a top-edge highlight border are allowed on the Features page, but the Home page has no card grid. The real screenshots sit inside lit screens and browser frames (the wall in scene 1, the four hanging screens in scene 6, the cinema screen in scene 7) with the room's vignette and 4 to 6 per cent grain, and are never recoloured because they are evidence; the contact sheet of 14 frames in scene 8 sits on the lit slab with the loupe as the interactive layer. Icons are inline SVG at a 1.75 px stroke with round caps, 20 to 24 px. No stock photographs, no floating orbs or blobs, no off-brand purple."
+  },
+  "atmosphere": {
+    "surfaces": {
+      "base": "#160F0D",
+      "raised": "#1f1815",
+      "sunken": "#100a08",
+      "glass": {
+        "fill": "rgba(31, 24, 21, 0.72)",
+        "blur": "14px",
+        "border": "rgba(242, 230, 218, 0.12)",
+        "use": "The floating navigation pill only: a translucent warm-black bar with a 14 px blur and a light top edge, so the plates, the lamp's wash and the screens flow beneath it as the camera moves. Nothing else on the page uses glass."
+      }
+    },
+    "borders": {
+      "subtle": "rgba(242, 230, 218, 0.09)",
+      "strong": "rgba(242, 230, 218, 0.22)",
+      "glow": "rgba(236, 106, 79, 0.32)"
+    },
+    "radius": {
+      "sm": "8px",
+      "md": "14px",
+      "lg": "22px"
+    },
+    "elevation": {
+      "low": "0 1px 2px rgba(10, 6, 5, 0.40), 0 0 0 1px rgba(242, 230, 218, 0.04)",
+      "mid": "0 8px 24px -6px rgba(10, 6, 5, 0.55), 0 2px 6px rgba(236, 106, 79, 0.06)",
+      "high": "0 24px 56px -14px rgba(10, 6, 5, 0.70), 0 0 40px -12px rgba(236, 106, 79, 0.20)"
+    },
+    "gradients": [
+      {
+        "name": "safelight-wash",
+        "kind": "radial",
+        "stops": ["#EC6A4F", "#562a21", "#160F0D"],
+        "use": "The red lamp's pool of light: a radial from the lower left of scene 1 (circle at 14% 78%) at 25 to 40 per cent strength, fading into the ground by 60 per cent of its radius; it returns, dimmer, behind the print and the waitlist panel in scene 9 as the red dark. Still under reduced motion; it may breathe slowly (a few per cent of opacity over about 6 seconds) when motion is allowed."
+      },
+      {
+        "name": "projector-beam",
+        "kind": "linear",
+        "stops": ["#F2E6DA", "#6E655F", "#160F0D"],
+        "use": "The projector's cone in scenes 4 to 7: a narrow linear gradient from the projector gate (warm print white) fading to the dark by about 60 per cent of its length, at 18 to 30 per cent strength, widening and splitting into four beams in scene 6. Dust drifts in it when motion is allowed."
+      },
+      {
+        "name": "gate-sweep",
+        "kind": "conic",
+        "stops": ["#EC6A4F", "#D9A441", "#160F0D"],
+        "use": "The edge light that runs once along the Join the waitlist button on hover and around the waitlist panel's glow border: a conic from safelight red through amber to the ground, rotating once in about 3 seconds. Off under reduced motion."
+      }
+    ],
+    "lighting": "Light falls from real sources, upper and lower, and changes by scene as chapter breaks: red lamp, then projector warm white, then the light table, then red again. A radial glow of safelight red sits at the left of scene 1 on the desk and fades by about 60 per cent; the screen of scene 1 spills a cool edge light on the figure, which is baked into that plate and is the only cool light on the page; a projector cone of warm white runs through scenes 4 to 7 with slow dust drifting in it; scene 8 is a lit table, a bounded warm-white slab with a soft falloff and a rim light along its edge, so the one bright scene is still inside the dark room; scene 9 returns to the red lamp with the print hanging in it. Raised panels take a 1 px rim light along the top edge with a tinted lift below, and the primary button catches a conic edge light on hover; on desktop a faint glow follows the pointer across the contact sheet's frames. Slow washes drift only when motion is allowed and sit still under reduced motion. Deep sections always carry light and grain, never a flat black or grey. Green appears as light only on passed gate lights and the success message.",
+    "texture": {
+      "kind": "grain",
+      "opacity": 0.06
+    },
+    "motion": {
+      "easeOut": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "easeSpring": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+      "fast": "120ms",
+      "base": "240ms",
+      "slow": "700ms"
+    }
+  },
+  "responsive": {
+    "desktop": "1024 px and up. 12 columns, 1200 px content width, 24 px gutter. The nine scenes run in full: scenes 1 to 5 are the one pinned stage, with the Three.js set swapped in after LCP only on a desktop-class device (768 px or wider, a fine pointer, WebGL, no reduced motion, no save-data), the camera dollying as the visitor scrolls and the pointer panning it 2 degrees; Lenis smooth scroll synced to ScrollTrigger on pointer devices. Display type reaches 120 px against the 18 px body. The headline and the red Join the waitlist button sit lower-left over the figure's shadow, the floating navigation pill is 64 px tall, 16 px below the top edge and no wider than 1100 px. The reel shows the active frame sharp with neighbours dim at the edges; scene 6 staggers four screens in depth; scene 7 has a tablist scrubber under the cinema screen and the glass tilts a few degrees with the pointer; scene 8 has the loupe the visitor moves. The pointer glow, the button lean and the stamp thud are enhancements, and nothing depends on hover.",
+    "tablet": "640 to 1023 px. 8 columns, 24 px gutter, 32 px side margins. Treated as the still-frame layout unless a fine pointer and 768 px or more are present: Three.js is not loaded, the scenes are the pre-rendered stills with CSS transitions, and the pins are short or off. Scene 1 keeps the headline and Join button over the still; display type scales to about 64 to 80 px; the reel is a full-width strip with snap points and the frame counter above it, and the seven stamps follow as an ordered list; scene 6 is two screens per row, scene 7 a screen with a tablist, scene 8 the contact sheet in 4 columns with tap-to-magnify. The navigation pill is 56 px tall and keeps the wordmark, the seven gate lights and the Join button with a Menu button for Home and Features.",
+    "mobile": "Designed first at 360 px, up to 639 px, because visitors arrive from Google search and Instagram on phones. 4 columns, 16 px gutter, 16 px side margins. Pins and scrubbing are off and Three.js is never loaded. The first screen is the pre-rendered AVIF still of the desk and monitor under 120 KB with the headline at about 48 px and a full-width 52 px Join the waitlist button in the thumb zone, so the poster sells it before anything loads. Scenes 2 to 5 are stills with the real sentences, scene 3 is a clip-path wipe from the screen still to the reel still, the seven frames are a vertical strip with scroll snap and the seven stamps an ordered list; scene 6 is a vertical stack, one screen per swipe; scene 7 is a screen with a tablist scrubber and the glass as a poster; scene 8 is the contact sheet as a list of tappable buttons with a tap-to-magnify loupe; scene 9 is the form with the stamp animation, and the credits are a static stacked list. The pill is 56 px tall with the 24 px wordmark, 8 px gate lights, the Join button and a 44 px Menu button. Body is 17 px and every tap target at least 44 px. No horizontal scroll from 360 px to 1440 px. With reduced motion, on a weak device, without WebGL or with scripts off, the same scenes show as stacked stills with every word in HTML and 300 ms crossfades for hand-overs."
+  },
+  "components": {
+    "navigation": {
+      "style": "A slim floating glass pill centred near the top, the one place glass is used: a raised warm-black surface at 72 per cent with a 14 px blur, a 1 px light border and a tinted lift. Left to right: the FORGE wordmark with its small safelight-red filled square like a lit lamp (the same lamp as the desk in scene 1), Home and Features as two plain tabs, a row of seven small round gate lights (B1 to B7) that turn from amber to fixer green as the visitor's stamps land in scene 5, and the red Join the waitlist button. The current page carries a red underline. It reads as the line's control strip, not a row of links.",
+      "desktop": "64 px tall, floating 16 px below the top edge, 999 px radius, centred and no wider than 1100 px. The wordmark (FORGE in Familjen Grotesk 700 capitals with tight tracking, 28 px tall) sits at the left, aligned with the first grid column and the left edge of the first headline. Home and Features are tabs in Familjen Grotesk with 48 px hit areas and a 2 px red underline on the current page. The seven 10 px gate lights sit in the middle, amber while pending and fixer green once passed, each with an accessible name such as 'Gate B3, passed'. The red Join button sits flush right in the primary style. A 'Skip the reel' link appears beside the lights while scenes 1 to 5 are pinned. A skip link to the waitlist is the first tab stop.",
+      "mobile": "56 px tall pill with the 24 px wordmark, the seven gate lights at 8 px, the Join button and a Menu button of at least 44 px that replaces the Home and Features tabs. Menu opens a full-width dark panel (surface #1f1815 with grain) with 56 px tap rows, Join first, closing on Escape, a second tap of Menu or choosing a link; focus is trapped while it is open and returns to Menu on close. The panel slides in 240 ms ease-out and is instant under reduced motion.",
+      "scroll": "The bar is fixed and never hides. After 80 px of scroll it condenses to the wordmark, the gate lights and the Join button, dropping the Home and Features tabs on desktop, in a 240 ms width and opacity transition (instant under reduced motion). Its glass fill lets the plates, the lamp and the screens flow beneath it. The gate lights tick over from amber to green as scene 5's stamps land and reverse when the visitor scrolls back. Between pages the View Transitions API carries the bar so it never blinks. The bar never hijacks scroll."
+    },
+    "buttons": {
+      "shape": "Rounded rectangles with an 8 px radius and weight 700 in Familjen Grotesk, never a pill and never a default square. What makes them this brand's is the lamp and the stamp: the primary leans a few pixels toward the pointer while a conic edge light (the gate-sweep) runs along its border, like light catching the rim of a developer tray, and in scene 9 the same button becomes the rubber stamp, an outlined stamp shape that comes down on the hanging print on submit. Minimum height 44 px, 52 px in the first screen, 24 px horizontal padding.",
+      "primary": "Join the waitlist: filled safelight red #EC6A4F with warm-black text #160F0D (about 6:1) in 17 px Familjen Grotesk 700, a 1 px top rim highlight and the tinted mid elevation. One primary action per view, in the first screen of Home, in the navigation and in scene 9.",
+      "secondary": "Skip the reel, Skip to the waitlist and See the 7 gates: the same shape, size and weight, transparent with a 1 px border at 22 per cent of the text colour and a print-white label, so the two read as a pair. On hover the border rises to the text colour at 60 per cent.",
+      "states": {
+        "hover": "On pointer devices the primary leans up to 4 px toward the cursor, lifts one elevation step and the gate-sweep edge light runs once along its border in about 600 ms; the secondary's border brightens. No layout shift, and nothing depends on hover because the label already says the action.",
+        "active": "On press the button sinks 1 px with the elevation dropping a step and a 120 ms settle. In scene 9 the press hands over to the stamp coming down on the print. Under reduced motion the press is an instant state change with no lean and no light run.",
+        "focus": "Always visible on keyboard focus: a 3 px outline in the text colour #F2E6DA with a 3 px gap (outline-offset 3 px) on every button, tab, gate light and field. It is never removed and never replaced by a colour change alone.",
+        "disabled": "Join the waitlist while the form is submitting or once the email is received: raised surface fill (#1f1815), muted text (#B3A496), a 1 px subtle border, no lean and no light run, with aria-disabled so the reason is still announced; the submitting label reads 'Sending' and the received state shows the green confirmation."
+      }
+    }
+  }
+}

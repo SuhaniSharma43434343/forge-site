@@ -1,0 +1,100 @@
+{
+  "sources": [
+    {
+      "id": "brief",
+      "title": "Project brief for forge-site",
+      "kind": "client",
+      "ref": "intake/brief.json",
+      "read": "2026-11-12",
+      "supports": "Client name, industry description, the four truths only Forge can claim, goal (waitlist), audience (early adopters), pages, waitlist form, tone, accessibility target"
+    },
+    {
+      "id": "facts",
+      "title": "Intake facts for forge-site",
+      "kind": "client",
+      "ref": "intake/facts.json",
+      "read": "2026-11-12",
+      "supports": "Which brief fields are known answers and which are recommendations recorded as assumptions"
+    },
+    {
+      "id": "prompt",
+      "title": "Operator prompt",
+      "kind": "client",
+      "ref": "intake/material/prompt.txt",
+      "read": "2026-11-12",
+      "supports": "The request: a comprehensive product launch website; one-line product description"
+    },
+    {
+      "id": "readme",
+      "title": "Forge README",
+      "kind": "client",
+      "ref": "intake/material/README.md",
+      "read": "2026-11-12",
+      "supports": "Commands, requirements (Node 22, Git, Claude Code), plugins, Cursor step mode, demo with no paid API, licence not yet chosen, eight approaches, ledger, secret scanning"
+    },
+    {
+      "id": "getting-started",
+      "title": "Getting started with Forge",
+      "kind": "client",
+      "ref": "intake/material/GETTING-STARTED.md",
+      "read": "2026-11-12",
+      "supports": "The operator journey, what each project produces, approvals B1 to B7, QA repair loop, rules on sources, evidence, budgets and secrets"
+    },
+    {
+      "id": "relume",
+      "title": "Relume homepage",
+      "kind": "competitor",
+      "ref": "https://www.relume.ai/",
+      "read": "2026-11-12",
+      "supports": "Competitor headline, section order, social proof and FAQ pattern (fetched as text)"
+    },
+    {
+      "id": "relume-docs",
+      "title": "Relume docs: Building a sitemap with AI",
+      "kind": "competitor",
+      "ref": "https://www.relume.io/resources/docs/building-a-sitemap-with-ai",
+      "read": "2026-11-12",
+      "supports": "Relume's prompt-to-sitemap-to-wireframe flow and Figma/Webflow/React export (seen in search results)"
+    },
+    {
+      "id": "durable",
+      "title": "Durable homepage",
+      "kind": "competitor",
+      "ref": "https://durable.com/",
+      "read": "2026-11-12",
+      "supports": "Competitor headline, 30-second promise, section order, price comparison, social proof (fetched as text)"
+    },
+    {
+      "id": "linear-analysis",
+      "title": "LogRocket: Linear design (and third-party Linear design-system extractions)",
+      "kind": "reference",
+      "ref": "https://blog.logrocket.com/ux-design/linear-design",
+      "read": "2026-11-12",
+      "supports": "Linear's dark, achromatic, bold-type landing style with one accent (third-party, seen in search results; linear.app itself could not be fetched)"
+    },
+    {
+      "id": "astro",
+      "title": "Astro homepage and Why Astro docs",
+      "kind": "reference",
+      "ref": "https://docs.astro.build/en/concepts/why-astro",
+      "read": "2026-11-12",
+      "supports": "Astro's positioning as the web framework for content-driven websites (seen in search results; astro.build could not be fetched)"
+    },
+    {
+      "id": "stripe-analysis",
+      "title": "Stripe website design analysis",
+      "kind": "reference",
+      "ref": "https://webtrends.pages.dev/posts/stripe-website-design-analysis",
+      "read": "2026-11-12",
+      "supports": "Stripe's live proof counter and signature gradient (third-party, seen in search results; stripe.com could not be fetched)"
+    },
+    {
+      "id": "forge-code",
+      "title": "Forge source code and workspace",
+      "kind": "client",
+      "ref": "src/core/project.mjs (PHASES, MAX_REPAIR_LOOPS); registry/methodologies/APP-01..08.json; workspace/<project>/site/src/content/pages",
+      "read": "2026-11-14",
+      "supports": "The 16 phase names, which approvals close which phase, B4 and B5 as action approvals, the repair cap of 3, each approach idea and signals, and which sample builds used which approach"
+    }
+  ]
+}

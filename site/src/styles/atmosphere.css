@@ -1,0 +1,29 @@
+/* Written by forge from design/design-system.json "atmosphere". Do not edit: change the design system. */
+/* Lighting: Light falls from real sources, upper and lower, and changes by scene as chapter breaks: red lamp, then projector warm white, then the light table, then red again. A radial glow of safelight red sits at the left of scene 1 on the desk and fades by about 60 per cent; the screen of scene 1 spills a cool edge light on the figure, which is baked into that plate and is the only cool light on the page; a projector cone of warm white runs through scenes 4 to 7 with slow dust drifting in it; scene 8 is a lit table, a bounded warm-white slab with a soft falloff and a rim light along its edge, so the one bright scene is still inside the dark room; scene 9 returns to the red lamp with the print hanging in it. Raised panels take a 1 px rim light along the top edge with a tinted lift below, and the primary button catches a conic edge light on hover; on desktop a faint glow follows the pointer across the contact sheet's frames. Slow washes drift only when motion is allowed and sit still under reduced motion. Deep sections always carry light and grain, never a flat black or grey. Green appears as light only on passed gate lights and the success message. */
+:root {
+  --surface-1: #1f1815;
+  --surface-2: #100a08;
+  --surface-3: #160F0D;
+  --surface-glass: rgba(31, 24, 21, 0.72);
+  --glass-blur: 14px;
+  --glass-border: rgba(242, 230, 218, 0.12);
+  --border-subtle: rgba(242, 230, 218, 0.09);
+  --border-strong: rgba(242, 230, 218, 0.22);
+  --border-glow: rgba(236, 106, 79, 0.32);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --elevation-1: 0 1px 2px rgba(10, 6, 5, 0.40), 0 0 0 1px rgba(242, 230, 218, 0.04);
+  --elevation-2: 0 8px 24px -6px rgba(10, 6, 5, 0.55), 0 2px 6px rgba(236, 106, 79, 0.06);
+  --elevation-3: 0 24px 56px -14px rgba(10, 6, 5, 0.70);
+  --light-radial: radial-gradient(60% 50% at 50% 0%, rgba(236, 106, 79, 0.32), transparent 70%);
+  --grain-opacity: 0; /* Off (operator, 2026-11-14: no random patterns, remove AI slop). */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-fast: 120ms;
+  --dur-base: 240ms;
+  --dur-slow: 700ms;
+  --gradient-safelight-wash: radial-gradient(circle at 30% 20%, #EC6A4F, #562a21, #160F0D);
+  --gradient-projector-beam: linear-gradient(135deg, #F2E6DA, #6E655F, #160F0D);
+  --gradient-gate-sweep: conic-gradient(from 180deg at 50% 50%, #EC6A4F, #D9A441, #160F0D, #EC6A4F);
+}

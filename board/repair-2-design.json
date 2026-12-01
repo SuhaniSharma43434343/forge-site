@@ -1,0 +1,62 @@
+{
+  "id": "repair-2-design",
+  "agent": "builder",
+  "approach_modules": [
+    "APP-01",
+    "APP-02",
+    "APP-06"
+  ],
+  "inputs": [
+    "reports/defects.json",
+    "design/direction.md",
+    "design/design-system.json",
+    "design/section-plan.json",
+    "design/motion-plan.json",
+    "design/asset-plan.json",
+    "content/copy.json",
+    "evidence/qa/review-2/visual-review.json"
+  ],
+  "owns_files": [
+    "site/src/sections/**",
+    "site/src/styles/**",
+    "site/src/components/**",
+    "site/src/layouts/**",
+    "site/src/lib/**",
+    "site/public/**",
+    "site/package.json",
+    "assets/register.json"
+  ],
+  "must_not_touch": [
+    "evidence/**",
+    "reports/**",
+    "intake/**",
+    "content/pages/**",
+    "board/**",
+    "project.json",
+    "ledger.jsonl",
+    "design/**",
+    "content/**",
+    "site/src/content/**"
+  ],
+  "depends_on": [],
+  "acceptance": [
+    "D-008 fixed: Two captured sections, features-advantages-tape and features-phase-rail, are in no section-plan entry and render in the retired look: slate-navy ground, Inter-style sans headings, white frame marks, a mute icon in the nav, offset-shadow cards and orange-red stamps. direction.md bans navy and a third face, and the spec's identity is manila, carbon, signal red #B8321A and stamp green #2F4A3A in Big Shoulders Display plus Newsreader. If the build still renders these sections they break the whole film-leader system and read as a generic SaaS template; if not, the screenshots are stale and must be recaptured. Fix: remove or rebuild these sections from the current plan, or recapture the evidence from this build. (features-advantages-tape / features-phase-rail (both viewports))",
+    "Fix what the specification says should be there, and do not change the specification or the copy. Look at the evidence screenshots first"
+  ],
+  "verify": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\sharm\\Downloads\\forge-harness\\src\\cli\\index.mjs\" check site-build",
+  "budget": {
+    "minutes": 45,
+    "retries": 1
+  },
+  "idempotency_key": "forge-site:repair:2:design",
+  "status": "done",
+  "evidence": [
+    "site/src/components/Sections.astro",
+    "site/src/content/pages/features.md",
+    "site/src/sections/APP-02/FeaturesAdvantagesReel.astro",
+    "site/src/styles/atmosphere.css",
+    "evidence/tasks/repair-2-design/attempt-1-verify.log"
+  ],
+  "attempts": 1,
+  "heartbeat_at": "2026-11-12T22:44:12.837Z"
+}

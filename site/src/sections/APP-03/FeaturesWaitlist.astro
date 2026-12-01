@@ -1,0 +1,92 @@
+---
+// features-waitlist: the closing panel with the waitlist form (site.json "waitlist"), five answers beneath.
+import Stamp from '../../components/Stamp.astro';
+const { id = 'features-waitlist', eyebrow, headline = '', subheadline, items = [], note, cta } = Astro.props;
+---
+<section class="ft-wl section section--enamel section--crop" id={id} aria-labelledby={`${id}-title`} data-archetype="light-beam-cta">
+  <div class="wrap">
+    <div class="panel panel--lg ft-wl__panel form-panel">
+      <div class="ft-wl__clip" data-asset="stamp-mark" aria-hidden="true">
+        <img src="/media/posters/cinema-empty-7988642.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+        <video muted playsinline preload="none" data-poster="/media/posters/cinema-empty-7988642.jpg"><source src="/media/video/cinema-empty-7988642.mp4" type="video/mp4" /></video>
+      </div>
+      <div class="ft-wl__main">
+        {eyebrow && <p class="eyebrow ft-wl__eyebrow">{eyebrow}</p>}
+        <h2 id={`${id}-title`}>{headline}</h2>
+        <form class="form ft-wl__form" method="post" action="/api/form?form=waitlist" data-forge-form="waitlist" aria-describedby={`${id}-hint`} novalidate>
+          <div class="field">
+            <label for={`${id}-email`}>Email</label>
+            <div class="ft-wl__inline">
+              <input id={`${id}-email`} name="email" type="email" required autocomplete="email" />
+              <button class="btn btn--stage" type="submit" data-motion="button-press" data-magnetic>{cta?.label ?? 'Join the waitlist'}</button>
+            </div>
+          </div>
+          {subheadline && <p class="caption" id={`${id}-hint`}>{subheadline}</p>}
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <span class="ft-wl__stamp" data-motion="form-stamp-land" data-stamp-on="none"><Stamp gate={7} rot={5} on="none" /></span>
+      </div>
+    </div>
+    <div class="ft-wl__answers" data-asset-note>
+      {items.map((item) => (
+        <details class="ft-wl__row" open>
+          <summary><span class="ft-wl__q">{item.title}</span><span class="ft-wl__tag">{item.meta}</span></summary>
+          <p>{item.text}</p>
+        </details>
+      ))}
+      {note && <p class="caption ft-wl__note">{note}</p>}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Cleaned by hand (operator, 2026-11-14: "remove ai slops"): no light sweep, no glow, no pill chips, no dot
+     before the eyebrow. A plain raised panel with the form on the left and the real stamp clip on the right. */
+  .ft-wl__panel { position: relative; overflow: clip; padding: var(--s-7) var(--s-5); display: grid; gap: var(--s-6); box-shadow: none; }
+  .ft-wl__main { position: relative; z-index: 1; max-width: 44rem; }
+  .ft-wl__eyebrow { margin-bottom: var(--s-4); }
+  .ft-wl__main h2 { font-size: var(--t-display); margin: 0 0 var(--s-6); line-height: 0.95; }
+  .ft-wl__inline { display: grid; gap: var(--s-3); } .ft-wl__inline .btn { border-radius: 2px; }
+  .ft-wl__clip { order: 2; position: relative; aspect-ratio: 16 / 10; max-width: 100%; overflow: hidden; border: 1px solid var(--color-rule); }
+  .ft-wl__clip img, .ft-wl__clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ft-wl__clip video { opacity: 0; } .ft-wl__clip[data-play] video { opacity: 1; }
+  .ft-wl__stamp { position: absolute; right: 0; top: -2rem; opacity: 0; } .ft-wl__stamp :global(.stamp) { --stamp-w: 150px; }
+  .ft-wl__panel[data-state="success"] .ft-wl__stamp { opacity: 1; animation: ft-land 260ms var(--ease-out) both; }
+  @keyframes ft-land { from { transform: scale(1.4); } to { transform: none; } }
+  .ft-wl__answers { margin: var(--s-7) 0 0 auto; max-width: 52rem; border-top: 1px solid var(--color-rule); }
+  .ft-wl__row { border-bottom: 1px solid var(--color-rule); }
+  .ft-wl__row summary { display: grid; gap: 4px; min-height: 48px; padding: var(--s-4) 0 var(--s-2); cursor: pointer; list-style: none; }
+  .ft-wl__row summary::-webkit-details-marker { display: none; }
+  .ft-wl__q { font: 700 1.0625rem/1.25 var(--font-display); }
+  .ft-wl__tag { font: 700 var(--t-label)/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-amber); }
+  .ft-wl__row > :not(summary) { padding-bottom: var(--s-4); }
+  .ft-wl__note { margin-top: var(--s-5); color: var(--color-muted); }
+  @media (min-width: 1024px) {
+    .ft-wl__panel { padding: var(--s-8); grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
+    .ft-wl__clip { aspect-ratio: 4 / 5; }
+  }
+</style>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-forge-form="waitlist"].ft-wl__form')) {
+    const panel = form.closest<HTMLElement>('.ft-wl__panel')!;
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const input = form.querySelector<HTMLInputElement>('input[name="email"]')!;
+    const show = (state: string, text: string) => { status.dataset.state = state; status.textContent = (state === 'success' ? '✓ ' : state === 'error' ? '⚠ ' : '') + text; };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      input.removeAttribute('aria-invalid');
+      if (!input.value.trim() || !input.checkValidity()) { input.setAttribute('aria-invalid', 'true'); show('error', 'Enter a valid email address.'); input.focus(); return; }
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      btn.disabled = true; show('sending', 'Sending…');
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset(); panel.dataset.state = 'success'; show('success', 'Your email was received.');
+        const clip = panel.querySelector<HTMLElement>('.ft-wl__clip');
+        if (clip) { clip.dataset.play = ''; clip.querySelector('video')?.play().catch(() => {}); }
+      } catch { show('error', 'Your email could not be sent. Try again.'); }
+      finally { btn.disabled = false; }
+    });
+  }
+</script>

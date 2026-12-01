@@ -1,0 +1,51 @@
+{
+  "approach_modules": [],
+  "depends_on": [],
+  "evidence": [
+    "design/motion-plan.json",
+    "evidence/tasks/motion-plan-fix-1/attempt-1-verify.log"
+  ],
+  "status": "done",
+  "idempotency_key": "forge-site:motion-plan-fix-1:v1",
+  "budget": {
+    "minutes": 15,
+    "retries": 1
+  },
+  "id": "motion-plan-fix-1",
+  "agent": "creative-director",
+  "inputs": [
+    "intake/brief.json",
+    "intake/material/**",
+    "research/positioning.json",
+    "research/crux.json",
+    "research/summary.md",
+    "design/reference/design-spec.schema.json",
+    "design/direction.json",
+    "design/section-plan.json",
+    "design/reference/methodologies/**",
+    "design/reference/craft/**",
+    "errors/rules/creative-director.md"
+  ],
+  "owns_files": [
+    "design/motion-plan.json"
+  ],
+  "must_not_touch": [
+    "design/section-plan.json",
+    "site/**",
+    "content/**"
+  ],
+  "acceptance": [
+    "Fix: design/motion-plan.json: APP-02 needs at least one pinned scene (kind \"pin\")",
+    "Keep what is already right in the file, and change only what these findings need",
+    "Define every motion id the section plan uses, and no others. Each has a kind (scroll, pin, hover, micro, transition, ambient), a trigger, a behaviour and a purpose: what it makes clearer",
+    "Include at least one hover interaction, plus loading behaviour, navigation behaviour, page transitions and what reduced motion shows",
+    "Keep to the primary approach's animation and scrolling. If its methodology requires pinning, include a pin; if it forbids pinning, do not",
+    "Read design/reference/craft/awwwards.md. Define at least 5 motions of at least 3 different kinds, one of them scroll-linked (kind \"scroll\" or \"pin\") and one the signature moment. Each has a job; do not fade-up every element. Say what reduced motion shows for each",
+    "A motion may name its \"technique\": a technique id from design/reference/craft/techniques.json (for example gsap-scrolltrigger, motion-one, css-scroll-timeline, view-transitions, three-scene, spline-embed, glsl-shader, svg-draw). Together the named techniques stay within the approach's script budget; prefer CSS when it does the job. Every motion says what reduced motion shows",
+    "The file must match the \"motionPlan\" definition in design/reference/design-spec.schema.json",
+    "Read errors/rules/creative-director.md before you start: rules learned from this agent's past mistakes. Follow every one"
+  ],
+  "verify": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\sharm\\Downloads\\forge-harness\\src\\cli\\index.mjs\" check motion-plan",
+  "attempts": 1,
+  "heartbeat_at": "2026-11-12T19:07:52.748Z"
+}

@@ -1,0 +1,93 @@
+{
+  "buckets": {
+    "about": {
+      "items": [
+        { "text": "16-phase website production pipeline (P0 to P15) with 7 human approval gates (B1 to B7)", "source": "brief" },
+        { "text": "14 automated quality gates checking accessibility, SEO, speed, CSS states, and content parity", "source": "brief" },
+        { "text": "Astro static starter capped at 150 KB JavaScript with 8 selectable approaches (APP-01 to APP-08)", "source": "brief" },
+        { "text": "Built-in Anti-AI Slop checks, 6-step page hierarchy, and Remember My Error agent memory", "source": "brief" },
+        { "text": "Forge Harness is an AI website production harness that turns client briefs into verified Astro websites with human approval gates, anti-AI slop checks, TAYA growth content, and error memory", "source": "brief" },
+        { "text": "Promise: agents write the plan, copy, design and code; automated gates verify every claim; nothing important happens without the operator approving it", "source": "getting-started" },
+        { "text": "Value: quality is verified, never claimed; a builder saying 'fixed' closes nothing until QA re-tests it with fresh evidence", "source": "getting-started" },
+        { "text": "Value: approvals belong to the operator alone, and the ledger decides whether one was given", "source": "getting-started" }
+      ],
+      "gaps": [
+        "Who is behind Forge Harness: founders or team names, and may the site name them?",
+        "What is the origin story: why was Forge built, and what problem made it necessary?",
+        "Is there a mission statement in the client's own words?"
+      ]
+    },
+    "whatWeDo": {
+      "items": [
+        { "text": "Intake asks the client's questions in rounds and records accepted recommendations as assumptions, ending in a brief, plan and estimate", "source": "getting-started" },
+        { "text": "`forge run <project> --advance` works phase after phase (research, design directions, copy, build), stopping only where an approval is due", "source": "getting-started" },
+        { "text": "Approvals: B1 brief, plan and estimate; B2 design direction; B3 copy locked word for word; B4 paid assets and plugins; B5 integrations; B6 preview; B7 production deploy", "source": "getting-started" },
+        { "text": "`forge qa <project> --repair` reviews the site with every gate, hands defects to the builder, re-tests fixes and runs a full regression review before saying 'passed'", "source": "getting-started" },
+        { "text": "Each project produces a brief and estimate, a design direction, sourced copy, a built static site, QA evidence and reports, and an append-only ledger", "source": "getting-started" },
+        { "text": "Eight approaches with modules, including APP-02 Cinematic Scroll, APP-03 Interactive 3D, APP-04 Spline, APP-05 Shader, APP-06 Game-Like, APP-07 composite and APP-08 Frame Animation", "source": "readme" },
+        { "text": "Plugins: git, local-preview, vercel, form-function and spline, off until enabled", "source": "readme" },
+        { "text": "Runs with Claude Code (headless workers limited to their task contract) or from Cursor in step mode", "source": "readme" },
+        { "text": "Secrets stay out: agents never read .env, a pre-commit scan guards every project repository, and the secrets gate scans the built site", "source": "getting-started" },
+        { "text": "Deploys to a Vercel preview, and to production only after B7", "source": "getting-started" },
+        { "text": "TAYA growth content as part of the harness", "source": "brief" }
+      ],
+      "gaps": [
+        "The brief says 14 quality gates; the getting-started guide names 13 checks in the QA step. Which 14 gates should the Features page list, by name?",
+        "What do 'TAYA growth content' and the '6-step page hierarchy' produce for a client, in one sentence each, for the Features page?"
+      ]
+    },
+    "ourWork": {
+      "items": [
+        { "text": "`forge demo` replays a finished sample project to a local preview with no model or paid API", "source": "readme" }
+      ],
+      "gaps": [
+        "Are there real sites built with Forge we may show, with the owner's permission, and their gate results?",
+        "Are there any measured results (build time, QA pass rates, Lighthouse scores) from real projects, with their source?",
+        "Do any early users or testers agree to be quoted, by name?"
+      ]
+    },
+    "resourceHub": {
+      "items": [
+        { "text": "QUICKSTART.md: the full worked walkthrough from brief to a gated, QA-reviewed site", "source": "readme" },
+        { "text": "Getting started guide: the short tour of the journey and the approvals", "source": "getting-started" },
+        { "text": "Reference docs: approaches, gates, QA and repair loop, intake, design, starter, plugins, security, troubleshooting", "source": "readme" }
+      ],
+      "gaps": [
+        "Will the docs be public at launch, and at what URL, so the site can link to them?",
+        "Is there an FAQ the client wants published, beyond the buyer questions below?"
+      ]
+    },
+    "reachUs": {
+      "items": [
+        { "text": "Primary call to action on every page: Join the waitlist (email only)", "source": "brief" }
+      ],
+      "gaps": [
+        "Is there a contact email, GitHub repository or community channel to list on the site?",
+        "What does someone on the waitlist receive, and when (a confirmation email, an invite, a launch date)?",
+        "Which privacy notice covers the waitlist emails, and who is the data controller?"
+      ]
+    }
+  },
+  "buyerQuestions": [
+    { "question": "How much does Forge cost?", "category": "pricing", "gap": "The client has given no price or plan. Will Forge be free, open source, paid, or tiered at launch?" },
+    { "question": "What will I spend on AI model calls to build one site?", "category": "pricing", "gap": "Real runs need Claude Code and B4 does not cover model calls (readme); the client must say what a typical project costs in model usage, if it has measured it." },
+    { "question": "Can I cap what a run spends?", "category": "pricing", "source": "getting-started" },
+    { "question": "Can I try it without paying for AI?", "category": "pricing", "source": "readme" },
+    { "question": "What happens if the AI invents a fact on my client's site?", "category": "problems", "source": "getting-started" },
+    { "question": "What if the builder says a defect is fixed but it is not?", "category": "problems", "source": "getting-started" },
+    { "question": "Could my API keys or secrets leak into the site or a commit?", "category": "problems", "source": "getting-started" },
+    { "question": "What happens if a run is interrupted halfway?", "category": "problems", "source": "readme" },
+    { "question": "How is Forge different from AI builders like Relume or Durable?", "category": "comparisons", "gap": "Our research shows they sell speed and Forge sells verification and approval gates; the client must confirm this comparison and say whether naming competitors on the site is acceptable." },
+    { "question": "Why use Forge instead of prompting Claude Code or Cursor directly?", "category": "comparisons", "gap": "The client must say, in their words, what the harness adds over raw Claude Code or Cursor sessions, with any measured difference." },
+    { "question": "Why Astro and a static site, rather than WordPress, Webflow or Next.js?", "category": "comparisons", "gap": "The brief names the Astro starter and 150 KB cap but not the reason; the client must give the reasoning to publish." },
+    { "question": "Who has used Forge, and what do they say about it?", "category": "reviews", "gap": "There are no testimonials, users or case studies in the client material. Who can be quoted, with permission?" },
+    { "question": "What are the best practices for shipping AI-built websites safely?", "category": "best", "gap": "Does the client want a guide (approval gates, sourced claims, quality gates) on the site or blog, and who will author it?" },
+    { "question": "Which website approach suits which kind of project (APP-01 to APP-08)?", "category": "best", "gap": "Is the approach registry and selection matrix public material we can turn into a guide?" },
+    { "question": "Do I need Claude Code, or does it work with Cursor alone?", "category": "edge", "source": "readme" },
+    { "question": "What do I need installed to run Forge?", "category": "edge", "source": "readme" },
+    { "question": "Can Forge deploy to production without my approval?", "category": "edge", "source": "getting-started" },
+    { "question": "What licence is Forge released under?", "category": "edge", "gap": "The licence has not been chosen yet (readme). Which licence applies at launch?" },
+    { "question": "Where can the finished site be hosted besides Vercel?", "category": "edge", "gap": "The material names only the vercel plugin; the client must say whether other hosts are supported." },
+    { "question": "When does Forge launch, and what does joining the waitlist get me?", "category": "edge", "gap": "No launch date or waitlist benefit is in the brief; the client must give both or tell us to leave them out." }
+  ]
+}

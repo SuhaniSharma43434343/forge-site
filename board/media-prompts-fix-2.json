@@ -1,0 +1,82 @@
+{
+  "approach_modules": [],
+  "depends_on": [],
+  "evidence": [
+    "design/media-prompts.json",
+    "evidence/tasks/media-prompts-fix-2/attempt-1-verify.log"
+  ],
+  "status": "done",
+  "idempotency_key": "forge-site:media-prompts-fix-2:v1",
+  "budget": {
+    "minutes": 20,
+    "retries": 1
+  },
+  "id": "media-prompts-fix-2",
+  "agent": "asset-rights",
+  "inputs": [
+    "intake/brief.json",
+    "intake/material/**",
+    "research/positioning.json",
+    "research/crux.json",
+    "research/summary.md",
+    "design/reference/design-spec.schema.json",
+    "design/directions.json",
+    "design/direction.json",
+    "design/direction.md",
+    "design/design-system.json",
+    "design/section-plan.json",
+    "design/asset-plan.json",
+    "design/reference/craft/**",
+    "errors/rules/asset-rights.md"
+  ],
+  "owns_files": [
+    "design/media-prompts.json"
+  ],
+  "must_not_touch": [
+    "design/direction.json",
+    "design/design-system.json",
+    "design/section-plan.json",
+    "design/asset-plan.json",
+    "content/**",
+    "site/**",
+    "intake/**",
+    "research/**"
+  ],
+  "acceptance": [
+    "Fix: design/media-prompts.json: home-stage needs a prompt for gate-lamp-set",
+    "Fix: design/media-prompts.json: home-stage needs a prompt for compare-slate",
+    "Fix: design/media-prompts.json: home-stage needs a prompt for source-chip",
+    "Fix: design/media-prompts.json: home-what-forge-is needs a prompt for compare-slate",
+    "Fix: design/media-prompts.json: home-what-forge-is needs a prompt for source-chip",
+    "Fix: design/media-prompts.json: home-what-forge-is needs a prompt for gate-lamp-set",
+    "Fix: design/media-prompts.json: home-into-the-screen needs a prompt for track-diagram",
+    "Fix: design/media-prompts.json: home-into-the-screen needs a prompt for compare-slate",
+    "Fix: design/media-prompts.json: home-reel-opens needs a prompt for rail-diagram-16",
+    "Fix: design/media-prompts.json: home-reel-opens needs a prompt for poster-seven",
+    "Fix: design/media-prompts.json: home-seven-frames needs a prompt for form-panel",
+    "Fix: design/media-prompts.json: home-seven-frames needs a prompt for poster-sixteen",
+    "Fix: design/media-prompts.json: home-seven-frames needs a prompt for terminal-readout",
+    "Fix: design/media-prompts.json: home-seven-frames needs a prompt for failure-track-scenes",
+    "Fix: design/media-prompts.json: home-seven-frames needs a prompt for source-chip",
+    "Fix: design/media-prompts.json: home-one-brief-four-films needs a prompt for approach-strip",
+    "Fix: design/media-prompts.json: home-one-brief-four-films needs a prompt for compare-slate",
+    "Fix: design/media-prompts.json: features-hero needs a prompt for failure-track-scenes",
+    "Fix: design/media-prompts.json: features-pipeline needs a prompt for rail-diagram-16",
+    "Fix: design/media-prompts.json: features-pipeline needs a prompt for form-panel",
+    "Fix: design/media-prompts.json: features-pipeline needs a prompt for poster-sixteen",
+    "Fix: design/media-prompts.json: features-pipeline needs a prompt for source-chip",
+    "Fix: design/media-prompts.json: features-gates needs a prompt for form-panel",
+    "Fix: design/media-prompts.json: features-gates needs a prompt for poster-sixteen",
+    "Fix: design/media-prompts.json: features-approaches needs a prompt for approach-strip",
+    "Fix: design/media-prompts.json: features-approaches needs a prompt for poster-seven",
+    "Keep what is already right in the file, and change only what these findings need",
+    "You write with the Creative Director's eye. Read the B2 direction (design/directions.json, the chosen one, and design/direction.md) and the design system first: every prompt is locked to that look",
+    "design/media-prompts.json \"styleLock\" states the look every prompt shares: palette (the B2 colours by name), light, lens, grain and mood, in a sentence or two",
+    "For every section whose media is \"photo\" or \"video\", write one prompt for each photo or video asset it uses: the subject, the place, the light, the composition and the crop, as this real business would be photographed, in 25 words or more. Give its \"aspect\" (such as 3:2) and, for a video, \"durationSeconds\"",
+    "Each prompt has a \"negative\": AI artefacts, warped hands or text, plastic skin, uncanny faces, off-brand colours, stock-photo cliches. Never ask for orbs, blobs, purple light or decorative 3D, and never show the client's product, people or premises as if they were real photographs of them",
+    "Read errors/rules/asset-rights.md before you start: rules learned from this agent's past mistakes. Follow every one"
+  ],
+  "verify": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\sharm\\Downloads\\forge-harness\\src\\cli\\index.mjs\" check media-prompts",
+  "attempts": 1,
+  "heartbeat_at": "2026-11-13T08:52:06.809Z"
+}
